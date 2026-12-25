@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f4e79">
+<title>Καφεμαντεία</title>
+<style>
+  :root { --blue:#1f4e79; --marble:#eef1f2; --card:#fff; --ink:#1d2429; --quiet:#55636c; --line:#cfd7da; --coffee:#43291c; --copper:#a34a1f; --good:#2c6e49; }
+  @media (prefers-color-scheme:dark) { :root { --blue:#143651; --marble:#12181c; --card:#1c252b; --ink:#e9eef0; --quiet:#a3b1b9; --line:#35434b; --coffee:#c9a58c; --copper:#e08a58; --good:#7cc79b; } }
+  * { box-sizing:border-box; } [hidden] { display:none !important; }
+  body { margin:0; font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--marble); }
+  header { background:var(--blue); color:#fff; padding:max(1rem,env(safe-area-inset-top)) 1.1rem 1rem; display:flex; justify-content:space-between; align-items:center; }
+  h1 { font-size:1.25rem; margin:0; font-weight:650; } h2 { font-size:1.15rem; margin:1.6rem 0 .6rem; }
+  main { max-width:34rem; margin:auto; padding:1.1rem 1.1rem calc(2rem + env(safe-area-inset-bottom)); }
+  button, input { font:inherit; } button { cursor:pointer; }
+  :focus-visible, .tile:focus-within { outline:3px solid var(--copper); outline-offset:2px; }
+  .main { width:100%; min-height:3.2rem; border:0; border-radius:.7rem; background:var(--copper); color:#fff; font-weight:650; font-size:1.05rem; }
+  @media (prefers-color-scheme:dark) { .main { color:#1b0f08; } }
+  .main:disabled { background:var(--line); color:var(--quiet); cursor:default; }
+  .plain { background:none; border:1px solid currentColor; border-radius:.5rem; color:inherit; padding:.3rem .7rem; min-height:2.5rem; }
+  .text { width:100%; min-height:3rem; padding:.5rem .8rem; border:1px solid var(--line); border-radius:.6rem; background:var(--card); color:inherit; }
+  .tiles { display:grid; grid-template-columns:1fr 1fr; gap:.8rem; }
+  .tile { position:relative; display:flex; flex-direction:column; background:var(--card); border:1px solid var(--line); border-radius:.8rem; overflow:hidden; cursor:pointer; }
+  .tile input { position:absolute; opacity:0; width:1px; height:1px; }
+  .tile .picture { aspect-ratio:4/3; display:grid; place-items:center; } .tile svg { width:58%; } .tile img { width:100%; height:100%; object-fit:cover; }
+  .tile p { margin:0; padding:.5rem .7rem .7rem; font-size:.92rem; line-height:1.35; } .tile .state { display:block; font-weight:650; color:var(--quiet); }
+  .tile.good { border-color:var(--good); } .tile.good .state { color:var(--good); } .tile.bad { border-color:var(--copper); } .tile.bad .state { color:var(--copper); }
+  .option { display:flex; gap:.7rem; align-items:center; min-height:2.8rem; } .option input { width:1.3rem; height:1.3rem; flex:none; accent-color:var(--copper); }
+  .quiet { color:var(--quiet); font-size:.9rem; } .stack > * + * { margin-top:.9rem; }
+  #text p { font-size:1.12rem; line-height:1.7; margin:0 0 1.1rem; }
+  .note { border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:.6rem 0; }
+  .map { display:block; width:min(17rem,80%); margin:0 auto 1rem; }
+  #saw { list-style:none; margin:0; padding:0; } #saw li { display:grid; grid-template-columns:1.9rem 1fr auto; gap:.6rem; padding:.6rem 0; border-bottom:1px solid var(--line); }
+  #saw .n { width:1.7rem; height:1.7rem; border-radius:50%; display:grid; place-items:center; font-size:.85rem; font-weight:650; border:1px solid var(--quiet); }
+  #saw .used .n { background:var(--copper); border-color:var(--copper); color:#fff; } #saw small { display:block; color:var(--quiet); font-size:.88rem; }
+  .cup-ring { animation:turn 2.4s linear infinite; transform-origin:50px 50px; } @keyframes turn { to { transform:rotate(360deg); } }
+  @media (prefers-reduced-motion:reduce) { .cup-ring { animation:none; } }
+  #wait { text-align:center; padding-top:3rem; } #wait svg { width:8rem; }
+  .problem { color:var(--copper); font-weight:600; }
+</style>
+</head>
+<body>
+<header><h1 data-t="title"></h1><button class="plain" id="lang" type="button"></button></header>
+<main>
+  <form id="door" class="stack" hidden>
+    <p data-t="door"></p>
+    <label><span data-t="passcode"></span><input class="text" id="passcode" inputmode="numeric" autocomplete="off" required></label>
+    <button class="main" data-t="enter"></button><p class="problem" id="door-problem" role="alert"></p>
+  </form>
+
+  <section id="shoot" class="stack" hidden>
+    <p data-t="intro"></p>
+    <div class="tiles" id="tiles"></div>
+    <label class="option"><input type="checkbox" id="gallery"><span data-t="gallery"></span></label>
+    <label><span data-t="name"></span><input class="text" id="name" maxlength="40" autocomplete="off"></label>
+    <label class="option"><input type="checkbox" id="keep"><span data-t="keep"></span></label>
+    <p class="quiet" data-t="privacy"></p>
+    <p class="problem" id="problem" role="alert"></p>
+    <button class="main" id="read" type="button" disabled></button>
+    <p class="quiet" data-t="fun"></p>
+  </section>
+
+  <section id="wait" hidden>
+    <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="none" stroke="var(--line)" stroke-width="5"/><path class="cup-ring" d="M50 10a40 40 0 0 1 40 40" fill="none" stroke="var(--copper)" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="50" r="24" fill="var(--coffee)"/></svg>
+    <p id="stage" role="status"></p><p class="quiet" data-t="patience"></p>
+  </section>
+
+  <article id="done" hidden>
+    <div id="text"></div>
+    <p class="quiet note" id="note"></p>
+    <h2 data-t="saw"></h2>
+    <div id="map"></div>
+    <ul id="saw"></ul>
+    <p class="quiet" data-t="saw_help"></p><p class="quiet" id="backup" data-t="backup" hidden></p>
+    <button class="main" id="again" type="button" data-t="again"></button>
+  </article>
+</main>
+<script>
+const T = {
+  title:["Καφεμαντεία","Kafemanteia"], other:["English","Ελληνικά"],
+  door:["Γράψε τον κωδικό που φαίνεται στον υπολογιστή.","Enter the passcode shown on the computer."], passcode:["Κωδικός","Passcode"], enter:["Έλα μέσα","Come in"], wrong:["Δεν είναι αυτός ο κωδικός.","That is not the passcode."],
+  intro:["Κράτα το φλιτζάνι ακίνητο, με το χερούλι προς το μέρος σου, και βγάλε 4 έως 6 φωτογραφίες. Η πρώτη χρειάζεται πάντα.","Keep the cup still, handle towards you, and take 4 to 6 photos. The first one is always needed."],
+  gallery:["Έχω ήδη τις φωτογραφίες στο κινητό","My photos are already on the phone"], name:["Πώς σε λένε; (αν θέλεις)","Your name (optional)"], keep:["Κράτα τις φωτογραφίες στον υπολογιστή","Keep my photos on the computer"],
+  privacy:["Οι φωτογραφίες πάνε στην Anthropic για ανάλυση, και τις κρατά έως 30 ημέρες. Στον υπολογιστή δεν αποθηκεύονται, εκτός αν το ζητήσεις.","Photos go to Anthropic for analysis, which keeps them for up to 30 days. They are not saved on the computer unless you ask."],
+  fun:["Για διασκέδαση. Λαϊκή παράδοση, όχι πρόβλεψη.","For entertainment. Folklore, not prediction."],
+  take:["Βγάλε φωτογραφία","Take photo"], checking:["Την κοιτάζω…","Checking…"], good:["Καλή","Good"], retake:["Ξανά","Retake"],
+  read:["Διάβασε το φλιτζάνι","Read the cup"], need_above:["Λείπει η φωτογραφία από ψηλά","The photo from above is missing"], need_more:["Θέλω ακόμη {n}","{n} more needed"],
+  waiting:["Περιμένω να τελειώσει ένα άλλο φλιτζάνι.","Waiting for another cup to finish."], looking:["Κοιτάζω το φλιτζάνι σου τρεις φορές.","Looking at your cup three times."], writing:["Βρήκα τα σχήματα. Σκέφτομαι τι θα σου πω.","Shapes found. Thinking about what to tell you."], patience:["Θέλει λίγα λεπτά. Μπορείς να αφήσεις το κινητό.","This takes a few minutes. You can put the phone down."],
+  saw:["Τι είδα","What I saw"], saw_help:["Τα χρωματιστά μπήκαν στην ανάγνωση. Το ποσοστό λέει πόσο καθαρά ξεχώρισα το σχήμα, όχι αν θα συμβεί κάτι.","Coloured ones were used in the reading. The percentage is how clearly I made out the shape, not how likely anything is."], maybe:["ή ίσως","or maybe"],
+  backup:["Σημείωση: ένα εφεδρικό μοντέλο έδωσε κάποια απάντηση.","Note: a backup model gave one of the answers."], again:["Άλλο φλιτζάνι","Another cup"],
+  retake_some:["Κάποιες φωτογραφίες θέλουν ξανά.","Some photos need a retake."], failed:["Κάτι δεν πήγε καλά. Δοκίμασε ξανά σε λίγο.","Something went wrong. Please try again soon."], offline:["Δεν βρίσκω τον υπολογιστή. Είσαι στο ίδιο Wi-Fi;","I cannot reach the computer. Are you on the same Wi-Fi?"], big:["Το αρχείο είναι πολύ μεγάλο.","The file is too large."],
+};
+const $ = id => document.getElementById(id), VIEWS = ["above","handle","opposite","left","right","saucer"];
+let lang = "el", cup = null, labels = {}, tiles = {}, timer = null;
+const t = (key, v = {}) => T[key][lang === "el" ? 0 : 1].replace(/\{(\w+)\}/g, (_, k) => v[k]);
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+const show = id => { for (const s of ["door","shoot","wait","done"]) $(s).hidden = s !== id; };
+class Failed extends Error { constructor(status) { super(status); this.status = status; } }
+async function api(path, options = {}) {
+  let r; try { r = await fetch("/api/" + path, options); } catch { throw new Failed(0); }
+  if (r.status === 401) { show("door"); $("passcode").focus(); }
+  if (!r.ok) throw new Failed(r.status);
+  return r.json();
+}
+const post = (path, body) => api(path, {method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify(body)});
+const why = e => t(e.status === 0 ? "offline" : e.status === 413 ? "big" : "failed");
+
+// A cup seen from above, handle at the bottom.
+const around = (clock, r) => { const a = (clock * 30 - 90) * Math.PI / 180; return [50 + r * Math.cos(a), 46 + r * Math.sin(a)]; };
+function drawing(view) {
+  const clock = {handle:6, opposite:12, left:9, right:3}[view], hot = "var(--copper)", cold = "var(--line)";
+  if (view === "saucer") return `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="${hot}" opacity=".3"/><circle cx="50" cy="50" r="42" fill="none" stroke="${hot}" stroke-width="4"/><circle cx="50" cy="50" r="17" fill="none" stroke="${hot}" stroke-width="2"/></svg>`;
+  const [x1, y1] = around(clock - 1.4, 30), [x2, y2] = around(clock + 1.4, 30);
+  const wall = clock ? `<path d="M${x1} ${y1}A30 30 0 0 1 ${x2} ${y2}" fill="none" stroke="${hot}" stroke-width="15"/>` : `<circle cx="50" cy="46" r="38" fill="${hot}" opacity=".3"/>`;
+  return `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 82v14" stroke="${clock ? cold : hot}" stroke-width="9" stroke-linecap="round"/>${wall}<circle cx="50" cy="46" r="38" fill="none" stroke="${clock ? cold : hot}" stroke-width="4"/><circle cx="50" cy="46" r="15" fill="var(--coffee)" opacity=".55"/></svg>`;
+}
+function map(items) {
+  const dots = items.map((s, i) => {
+    if (s.zone === "saucer") return "";
+    const r = s.clock ? {rim:34, walls:25, bottom:9, handle:29}[s.zone] : 0, [x, y] = r ? around(s.clock, r) : [50, 46];
+    return `<g><circle cx="${x}" cy="${y}" r="4.6" fill="${s.used ? "var(--copper)" : "var(--card)"}" stroke="${s.used ? "var(--copper)" : "var(--quiet)"}" stroke-width=".7"/><text x="${x}" y="${y + 1.7}" font-size="4.8" text-anchor="middle" fill="${s.used ? "#fff" : "var(--ink)"}">${i + 1}</text></g>`;
+  }).join("");
+  return `<svg class="map" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 84v11" stroke="var(--line)" stroke-width="9" stroke-linecap="round"/><circle cx="50" cy="46" r="40" fill="var(--card)" stroke="var(--line)" stroke-width="2.5"/><circle cx="50" cy="46" r="15" fill="none" stroke="var(--line)" stroke-width="1.2"/>${dots}</svg>`;
+}
+
+function words() {
+  document.documentElement.lang = lang; document.title = t("title"); $("lang").textContent = t("other");
+  document.querySelectorAll("[data-t]").forEach(e => e.textContent = t(e.dataset.t));
+  for (const v of VIEWS) if (tiles[v]) paint(v);
+  ready();
+}
+function paint(view) {
+  const s = tiles[view], state = {empty:"take", checking:"checking", good:"good", bad:"retake"}[s.state];
+  s.card.className = "tile " + s.state; s.text.replaceChildren(el("span", {className:"state", textContent:t(state)}), s.state === "bad" ? s.problems.join(" ") : labels[view][lang]);
+}
+function ready() {
+  const good = VIEWS.filter(v => tiles[v]?.state === "good").length, above = tiles.above?.state === "good", busy = VIEWS.some(v => tiles[v]?.state === "checking");
+  $("read").disabled = busy || !above || good < 4;
+  $("read").textContent = !$("read").disabled || busy ? t("read") : good >= 4 && !above ? t("need_above") : t("need_more", {n:Math.max(1, 4 - good)});
+}
+async function begin() {
+  const fresh = await post("cups", {}); cup = fresh.id; labels = fresh.views; tiles = {}; sessionStorage.setItem("cup", cup);
+  $("tiles").replaceChildren(...VIEWS.map(v => {
+    const input = el("input", {type:"file", accept:"image/*", onchange:() => input.files[0] && send(v, input.files[0], input)}), picture = el("span", {className:"picture", innerHTML:drawing(v)}), text = el("p");
+    if (!$("gallery").checked) input.setAttribute("capture", "environment");
+    const card = el("label", {}, input, picture, text); tiles[v] = {state:"empty", problems:[], card, picture, text, input}; return card; }));
+  $("problem").textContent = ""; show("shoot"); words();
+}
+async function send(view, file, input) {
+  const s = tiles[view], img = el("img", {alt:"", src:URL.createObjectURL(file), onerror:() => s.picture.innerHTML = drawing(view)});
+  s.picture.replaceChildren(img); s.state = "checking"; paint(view); ready(); $("problem").textContent = "";
+  try { s.problems = (await api(`cups/${cup}/photos/${view}?lang=${lang}`, {method:"PUT", body:file})).problems; s.state = s.problems.length ? "bad" : "good"; }
+  catch (e) { s.problems = [why(e)]; s.state = "bad"; if (e.status === 404) begin(); }
+  input.value = ""; paint(view); ready();
+}
+async function follow() {
+  clearTimeout(timer);
+  try {
+    const {stage, answer} = await api("cups/" + cup);
+    if (stage === "done") return finish(answer);
+    if (stage === "error") { sessionStorage.removeItem("cup"); await begin(); $("problem").textContent = `${t("failed")} ${answer.error}`; return; }
+    if (stage === "retake") {
+      for (const [v, problems] of Object.entries(answer)) if (tiles[v]) { tiles[v].state = "bad"; tiles[v].problems = problems; paint(v); }
+      show("shoot"); $("problem").textContent = t("retake_some"); return ready();
+    }
+    show("wait"); $("stage").textContent = t(stage);
+  } catch (e) { if (e.status === 401) return; if (e.status === 404) return begin(); $("stage").textContent = why(e); }
+  timer = setTimeout(follow, 2000);
+}
+function finish(a) {
+  $("text").replaceChildren(...a.text.split("\n\n").map(p => el("p", {textContent:p})));
+  $("note").textContent = a.note; $("backup").hidden = !a.backup_model; $("map").innerHTML = map(a.saw);
+  $("saw").replaceChildren(...a.saw.map((s, i) => el("li", {className:s.used ? "used" : ""}, el("span", {className:"n", textContent:i + 1}),
+    el("span", {}, s.name, el("small", {textContent:s.place + (s.or_maybe.length ? `. ${t("maybe")}: ${s.or_maybe.join(", ")}` : "")})), el("span", {textContent:s.confidence === null ? "–" : Math.round(s.confidence * 100) + "%"}))));
+  show("done"); scrollTo(0, 0);
+}
+$("read").onclick = async () => {
+  $("read").disabled = true;
+  try { await post(`cups/${cup}/read`, {lang, name:$("name").value, keep_photos:$("keep").checked}); follow(); } catch (e) { $("problem").textContent = why(e); ready(); }
+};
+$("gallery").onchange = () => { for (const v of VIEWS) $("gallery").checked ? tiles[v].input.removeAttribute("capture") : tiles[v].input.setAttribute("capture", "environment"); };
+$("lang").onclick = () => { lang = lang === "el" ? "en" : "el"; words(); };
+$("again").onclick = () => { $("name").value = ""; $("keep").checked = false; begin(); };
+$("door").onsubmit = async e => { e.preventDefault(); $("door-problem").textContent = ""; try { await post("sign-in", {guess:$("passcode").value}); start(); } catch (x) { $("door-problem").textContent = x.status === 403 ? t("wrong") : why(x); } };
+async function start() {
+  cup = sessionStorage.getItem("cup");
+  try {
+    if (cup) { const s = await api("cups/" + cup).catch(e => { if (e.status === 401) throw e; }); if (s && !["photos","retake","error"].includes(s.stage)) return follow(); }
+    await begin();
+  } catch (e) { if (e.status !== 401) { show("door"); $("door-problem").textContent = why(e); } }
+}
+words(); start();
+</script>
+</body>
+</html>

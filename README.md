@@ -6,16 +6,19 @@ Reads Greek coffee cups from photos and tells the drinker's fortune in the Greek
 
 ## Status
 
-| Step | What | State |
-|---|---|---|
-| 0 | Rules, config, skeleton | done |
-| 1 | Knowledge base of symbols and cup zones | done |
-| 2 | Photo intake and quality checks | built; thresholds provisional until tried on real cups |
-| 3 | Pattern detection | built; **never run on a real cup yet** (needs an API key and a full photo set) |
-| 4 | Interpretation strategy | done |
-| 5 | The reading | built; **no reading by the model yet** (needs an API key) |
-| 6 | Evaluation and labelling tool | built; **no results yet**, needs your labelled cups |
-| 7 | Mobile web page | next |
+All seven steps are built. **The app has not read a real cup yet**: it was built without an API key and without
+photos of a full cup. The tests use drawn cups and hand-written answers, so they prove the plumbing and the rules, not
+the quality.
+
+| Step | What | Tested so far | Still open |
+|---|---|---|---|
+| 1 | Knowledge base | every quote found on its source page | a second independent source for most symbols |
+| 2 | Photo intake | on drawn cups and one real photo | thresholds are provisional |
+| 3 | Shape detection | merging, cleaning, request format | whether it sees shapes well |
+| 4 | Interpretation strategy | fully | the weights are a guess to be tuned |
+| 5 | The reading | checks and rewrite | the voice, judged by a Greek ear |
+| 6 | Evaluation | arithmetic, locking, labelling page | 30 labelled cups |
+| 7 | Phone page | in an emulated phone browser | on a real phone |
 
 ## The knowledge base
 
@@ -35,10 +38,43 @@ To photograph a cup, see [docs/shooting-guide.md](docs/shooting-guide.md).
 
 ## Setup
 
+Needs Python 3.12 or newer. The app runs on your own computer.
+
 ```
-python3 -m venv .venv && . .venv/bin/activate
+python3 -m venv .venv
+. .venv/bin/activate            # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
-pytest
+pytest                          # needs no API key
+export ANTHROPIC_API_KEY=...    # Windows: set ANTHROPIC_API_KEY=...
 ```
 
-From Step 2 on, the app also needs a Claude API key in the `ANTHROPIC_API_KEY` environment variable.
+## Use
+
+| Command | What it does |
+|---|---|
+| `kafemanteia check FOLDER` | Are these photos good enough? With `--no-framing` it needs no API key |
+| `kafemanteia read FOLDER` | Photos in, reading out. `--trace` shows the symbol and source behind each sentence, `--lang en` for English |
+| `kafemanteia detect FOLDER --out shapes.json` | Only the shapes, as JSON |
+| `kafemanteia explain shapes.json` | The scoring table for saved shapes. No API key, no cost |
+| `kafemanteia serve` | The page for phones on the same Wi-Fi. Prints an address and a passcode |
+| `kafemanteia eval --help` | Labels, test set, metrics. See [docs/evaluation.md](docs/evaluation.md) |
+
+Without `FOLDER`, `read` and `check` ask for each photo. Settings are in `config.toml`.
+
+**Cost.** Each command prints about what it spent. We expect roughly $1 per cup, but this has not been measured.
+
+## Privacy
+
+- Photos stay in memory. The app writes no copy to disk unless you ask (`--keep-photos`, or the box on the page). It
+  never touches your original files. The evaluation is the exception: `eval prepare` stores copies under `eval/photos/`.
+- Location data is removed before anything is sent.
+- Photos go to Anthropic's Claude API. For this model Anthropic keeps API inputs for up to 30 days. We cannot delete
+  that copy.
+- The phone page uses plain HTTP with a passcode. Use it on your home network only.
+
+## Good to know
+
+- If the model declines a request, the API retries it on another Claude model. The app says so when it happens, and
+  such cups are left out of the evaluation.
+- The readings stay away from death, illness, pregnancy, legal matters, investments and gambling. Meanings on
+  these topics are never passed on, and every sentence is checked again for such words.

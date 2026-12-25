@@ -4,10 +4,13 @@
     kafemanteia detect [FOLDER]    which shapes are in the cup? (JSON, no meanings)
     kafemanteia explain SHAPES     how the saved shapes would be scored and interpreted (no API key needed)
     kafemanteia read   [FOLDER]    the whole thing: photos in, reading out
+    kafemanteia serve              the web page for phones on the home network
     kafemanteia eval ...           labels, test set, metrics (see: kafemanteia eval --help)
 """
 
 import argparse
+import os
+import secrets
 import sys
 from collections import Counter
 from pathlib import Path
@@ -42,6 +45,10 @@ TEXT = {
     "or": {"el": "ή ίσως", "en": "or maybe"},
     "leftover": {"el": "Οι έλεγχοι βρήκαν ακόμη:", "en": "The checks still found:"},
     "trace": {"el": "ΑΠΟ ΠΟΥ ΒΓΑΙΝΕΙ ΚΑΘΕ ΠΡΟΤΑΣΗ", "en": "WHERE EACH SENTENCE COMES FROM"},
+    "serve": {
+        "el": "Άνοιξε στο κινητό (ίδιο Wi-Fi): {url}\nΚωδικός: {passcode}\nCtrl+C για τέλος.",
+        "en": "Open on your phone (same Wi-Fi): {url}\nPasscode: {passcode}\nCtrl+C to stop.",
+    },
     "no_framing": {"el": "Το κάδρο δεν ελέγχθηκε.", "en": "Framing was not checked."},
 }
 
@@ -157,7 +164,8 @@ def show_reading(result: Result, kb: KnowledgeBase, lang: str, trace: bool) -> N
     print("\n" + say("saw", lang))
     for item in seen_list(result, kb):
         maybe = f" ({say('or', lang)}: {', '.join(item['or_maybe'])})" if item["or_maybe"] else ""
-        print(f" {'*' if item['used'] else ' '} {item['confidence']:4.0%}  {item['name']}{maybe}, {item['place']}")
+        sure = "" if item["confidence"] is None else f"{item['confidence']:.0%}"
+        print(f" {'*' if item['used'] else ' '} {sure:>4}  {item['name']}{maybe}, {item['place']}")
     print(say("saw_help", lang))
     if trace:
         print("\n" + say("trace", lang))
@@ -185,6 +193,16 @@ def read(args, config) -> int:
     if args.out:
         args.out.write_text(result.model_dump_json(indent=2), encoding="utf-8")
     print(cost(claude, args.lang), file=sys.stderr)
+    return 0
+
+
+def serve(args, config) -> int:
+    import uvicorn
+
+    from .web import cup_app, home_address
+    passcode = os.environ.get("KAFEMANTEIA_PASSCODE") or f"{secrets.randbelow(10**6):06}"
+    print(say("serve", args.lang, url=f"http://{home_address()}:{args.port}", passcode=passcode))
+    uvicorn.run(cup_app(config, passcode), host="0.0.0.0", port=args.port, log_level="warning")
     return 0
 
 
@@ -282,6 +300,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--out", type=Path, help="write everything except the photos to this JSON file")
     p.add_argument("--keep-photos", type=Path, metavar="DIR", help="keep the checked photos here (default: nothing is saved)")
     p.set_defaults(run=read)
+    p = commands.add_parser("serve", help="open the web page for phones on the same Wi-Fi")
+    p.add_argument("--port", type=int, default=8000)
+    p.set_defaults(run=serve)
     p = commands.add_parser("explain", help="show the scoring table for saved shapes")
     p.add_argument("shapes", type=Path, help="JSON written by: kafemanteia detect --out")
     p.set_defaults(run=explain)

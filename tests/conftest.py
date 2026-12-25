@@ -50,7 +50,7 @@ def api_server(monkeypatch):
                 self.end_headers()
                 self.wfile.write(json.dumps({"type": "error", "error": {"type": "x", "message": "no"}}).encode())
                 return
-            text, stop = reply
+            text, stop = reply(body) if callable(reply) else reply
             usage = {"input_tokens": 1000, "output_tokens": 100, "cache_read_input_tokens": 500, "cache_creation_input_tokens": 0}
             message = {"id": "m", "type": "message", "role": "assistant", "model": body["model"], "content": [],
                        "stop_reason": None, "stop_sequence": None, "usage": usage}

@@ -69,23 +69,28 @@ Python, the Claude API with vision, key from `ANTHROPIC_API_KEY`. Model and tuna
 ## Structure
 
 ```
-config.toml              model, weights, thresholds
-data/                    symbols.json zones.json combinations.json sources.json   (Step 1)
+config.toml              model, weights, thresholds (values marked PROVISIONAL were set without real cups)
+data/                    symbols.json zones.json combinations.json sources.json
+                         learned.json: hints from the owner's corrections, written by `eval learn`
 kafemanteia/
   __init__.py            load_config()
-  knowledge.py           load and validate data, meaning-free vocabulary          (Step 1)
-  claude.py              the only place that calls the API                        (Step 2)
-  photos.py              quality checks, contrast copy; photos stay in memory     (Step 2)
-  cli.py                 command line                                             (Step 2)
-  detect.py              vision runs and merging: SEEING                          (Step 3)
-  strategy.py            scoring, timing, conflicts: INTERPRETING                 (Step 4)
-  reading.py             Greek text and its checks                                (Step 5)
-  cup.py                 one cup from start to finish, shared by all front ends      (Step 5)
-  evaluate.py            metrics                                                  (Step 6)
-  web.py                 labelling page (Step 6), mobile page (Step 7)
-web/                     HTML pages                                               (Steps 6-7)
-tools/check_sources.py   reopens every source page and confirms each quote            (Step 1)
-docs/shooting-guide.md   how to photograph a cup                                  (Step 1)
-eval/                    split.json, labels/, results/; photos/ is gitignored     (Step 6)
-tests/                   run with `pytest`; no API key needed
+  knowledge.py           load and validate data, meaning-free vocabulary
+  claude.py              the only place that calls the API
+  photos.py              quality checks, contrast copy; photos stay in memory
+  detect.py              vision runs and merging: SEEING
+  strategy.py            scoring, timing, conflicts: INTERPRETING
+  reading.py             Greek text and its checks
+  cup.py                 one cup from start to finish, shared by all front ends
+  evaluate.py            labels, locked test set, metrics, learning
+  cli.py                 command line
+  web.py                 servers for the two pages in web/ (index.html for phones, label.html)
+tools/check_sources.py   reopens every source page and confirms each quote
+docs/                    shooting-guide.md, evaluation.md
+eval/                    split.json, labels/, results/; photos/ is gitignored
+tests/                   run with `pytest`; no API key needed. Drawn cups and hand-written answers only
 ```
+
+## Still open
+
+- Nothing has run against the real API or a real cup yet. Do that before tuning anything.
+- Thresholds in `[photos]` and `[detection]` need real cups.
