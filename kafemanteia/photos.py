@@ -68,11 +68,16 @@ def load(view: str, source: Path | bytes, limits: dict) -> Photo:
     except (UnidentifiedImageError, OSError, ValueError, Image.DecompressionBombError):
         return Photo(view, Image.new("RGB", (28, 28)), {}, ["unreadable"])
     measured = measure(image)
-    size = resized_size(*image.size, limits["max_edge_px"], limits["max_visual_tokens"])
     # A new image carries over pixels only, so location and other metadata are gone.
-    clean = Image.new("RGB", size)
-    clean.paste(image.resize(size, Image.Resampling.LANCZOS) if size != image.size else image)
+    small = fit(image, limits)
+    clean = Image.new("RGB", small.size)
+    clean.paste(small)
     return Photo(view, clean, measured, judge(measured, limits))
+
+
+def fit(image: Image.Image, limits: dict) -> Image.Image:
+    size = resized_size(*image.size, limits["max_edge_px"], limits["max_visual_tokens"])
+    return image if size == image.size else image.resize(size, Image.Resampling.LANCZOS)
 
 
 def measure(image: Image.Image) -> dict[str, float]:
@@ -167,7 +172,7 @@ For each photo, in the order given, report:
   the picture, 3 = right). null for every other view, or if the handle is not visible."""
 
 
-def check_framing(photos: list[Photo], claude: Claude) -> None:
+def check_framing(photos: list[Photo], claude: Claude, limits: dict) -> None:
     """Adds framing problems to the photos, and turns the view from above so that the handle is at 6."""
     content = []
     for photo in photos:
@@ -188,7 +193,7 @@ def check_framing(photos: list[Photo], claude: Claude) -> None:
         elif framing.problem != "none":
             photo.problems.append(framing.problem)
         if photo.view == "above" and framing.handle_clock and 2 <= abs(framing.handle_clock - 6):
-            photo.image = rotate_handle_to_six(photo.image, framing.handle_clock)
+            photo.image = fit(rotate_handle_to_six(photo.image, framing.handle_clock), limits)
 
 
 # --- the set as a whole ---------------------------------------------------------------------------

@@ -1,14 +1,19 @@
 """Command line.
 
     kafemanteia check  [FOLDER]    are these photos good enough?
+    kafemanteia detect [FOLDER]    which shapes are in the cup? (JSON, no meanings)
 """
 
 import argparse
 import sys
+from collections import Counter
 from pathlib import Path
 
 from . import load_config, photos
 from .claude import Claude, KafemanteiaError
+from .detect import Detection
+from .detect import detect as run_detection
+from .knowledge import KnowledgeBase
 from .photos import VIEWS
 
 TEXT = {
@@ -19,6 +24,10 @@ TEXT = {
     "count": {"el": "Χρειάζομαι τουλάχιστον 4 φωτογραφίες. Λείπουν: {missing}", "en": "I need at least 4 photos. Missing: {missing}"},
     "good": {"el": "καλή", "en": "good"},
     "retake": {"el": "ξανά", "en": "retake"},
+    "looking": {"el": "Κοιτάζω το φλιτζάνι τρεις φορές. Παίρνει λίγα λεπτά.", "en": "Looking at the cup three times. This takes a few minutes."},
+    "agreement": {"el": "Σχήματα: {all} και στις {runs} ματιές, {some} σε λιγότερες, {once} μόνο σε μία (δεν μετράνε).", "en": "Shapes: {all} in all {runs} runs, {some} in fewer, {once} in one run only (left out)."},
+    "cost": {"el": "Κόστος περίπου ${usd:.2f} ({calls} κλήσεις).", "en": "Cost about ${usd:.2f} ({calls} calls)."},
+    "fallback": {"el": "Σημείωση: κάποια απάντηση την έδωσε εφεδρικό μοντέλο.", "en": "Note: a backup model gave at least one of the answers."},
     "no_framing": {"el": "Το κάδρο δεν ελέγχθηκε.", "en": "Framing was not checked."},
 }
 
@@ -48,7 +57,7 @@ def intake(paths: dict[str, Path], config: dict, claude: Claude | None, lang: st
     """Load and check the photos, print a verdict for each. None if something must be retaken."""
     loaded = [photos.load(view, paths[view], config["photos"]) for view in VIEWS if view in paths]
     if claude and all(not p.problems for p in loaded):
-        photos.check_framing(loaded, claude)
+        photos.check_framing(loaded, claude, config["photos"])
     for photo in loaded:
         print(f"  {photo.view:9} {say('retake' if photo.problems else 'good', lang)}")
         for line in photos.advice(photo, lang):
@@ -67,6 +76,39 @@ def check(args, config) -> int:
     return 0 if ok else 1
 
 
+def seen(args, config, claude) -> Detection | None:
+    """Photos in, merged shapes out. None if photos must be retaken."""
+    loaded = intake(gather(args.folder, args.lang), config, claude, args.lang)
+    if not loaded:
+        return None
+    if args.keep_photos:
+        photos.keep(loaded, args.keep_photos)
+    print(say("looking", args.lang), file=sys.stderr)
+    return run_detection(loaded, KnowledgeBase().vision_vocabulary(), claude, config["detection"])
+
+
+def cost(claude, lang) -> str:
+    text = say("cost", lang, usd=claude.usd, calls=len(claude.calls))
+    return text + (" " + say("fallback", lang) if claude.fallback_used else "")
+
+
+def detect(args, config) -> int:
+    claude = Claude(config)
+    detection = seen(args, config, claude)
+    if detection is None:
+        return 1
+    result = detection.model_dump_json(indent=2)
+    if args.out:
+        args.out.write_text(result, encoding="utf-8")
+    else:
+        print(result)
+    found = Counter(s.runs_found for s in detection.shapes)
+    print(say("agreement", args.lang, all=found[detection.runs], some=len(detection.shapes) - found[detection.runs],
+              once=detection.single_run_shapes, runs=detection.runs), file=sys.stderr)
+    print(cost(claude, args.lang), file=sys.stderr)
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="kafemanteia", description="Reads Greek coffee cups. For entertainment only.")
     commands = parser.add_subparsers(required=True)
@@ -74,6 +116,11 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("folder", type=Path, nargs="?")
     p.add_argument("--no-framing", action="store_true", help="only the checks that need no API key")
     p.set_defaults(run=check)
+    p = commands.add_parser("detect", help="list the shapes in the cup as JSON")
+    p.add_argument("folder", type=Path, nargs="?")
+    p.add_argument("--out", type=Path, help="write the JSON to this file")
+    p.set_defaults(run=detect)
+    p.add_argument("--keep-photos", type=Path, metavar="DIR", help="keep the checked photos here (default: nothing is saved)")
     for p in commands.choices.values():
         p.add_argument("--lang", choices=["el", "en"], default="el")
     args = parser.parse_args(argv)

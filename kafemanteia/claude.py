@@ -101,4 +101,5 @@ def image_block(jpeg: bytes) -> dict:
     return {
         "type": "image",
         "source": {"type": "base64", "media_type": "image/jpeg", "data": base64.b64encode(jpeg).decode()},
+        "transformations": {"oversized_image": "error"},  # a silent resize would shift every pixel box
     }

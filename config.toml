@@ -25,6 +25,8 @@ max_visual_tokens = 4784
 runs = 3             # vision runs per cup
 min_runs = 2         # keep a shape only if at least this many runs found it
 clock_tolerance = 1  # hours; two runs may disagree by this much on position
+min_overlap = 0.2    # PROVISIONAL: two boxes in one photo are the same shape from this overlap (0-1)
+min_confidence = 0.3 # PROVISIONAL: below this, averaged over all runs, a shape stays "unclear"
 
 # Weights are design choices of this app. They do not come from the tradition.
 [weights.size]

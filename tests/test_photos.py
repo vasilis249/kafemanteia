@@ -87,7 +87,7 @@ def test_framing_problems(cup, config):
     photos.check_framing(loaded, FakeClaude({"photos": [
         framing("above", "whole_cup_from_above", "cut_off", 6), framing("left", "whole_cup_from_above"),
         framing("right", "something_else"), framing("saucer", "saucer"),
-    ]}))
+    ]}), config["photos"])
     assert [p.problems for p in loaded] == [["cut_off"], ["wrong_view"], ["not_a_cup"], []]
 
 
@@ -109,3 +109,11 @@ def test_check_command(cup, tmp_path, capsys):
     before[tmp_path / "Saucer.JPG"] = (tmp_path / "Saucer.JPG").read_bytes()
     assert cli.main(["check", str(tmp_path), "--no-framing"]) == 0
     assert {p: p.read_bytes() for p in tmp_path.iterdir()} == before  # originals untouched, nothing added
+
+
+def test_turning_the_photo_keeps_it_within_the_model_limits(config):
+    limits = config["photos"]
+    photo = photos.load("above", as_bytes(drawn_cup((4032, 3024), handle_clock=10)), limits)
+    photos.check_framing([photo], FakeClaude({"photos": [framing("above", "whole_cup_from_above", clock=10)]}), limits)
+    size = photo.image.size
+    assert size == photos.resized_size(*size, limits["max_edge_px"], limits["max_visual_tokens"])
