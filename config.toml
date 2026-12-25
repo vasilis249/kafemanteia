@@ -54,3 +54,6 @@ min_symbols = 3
 max_symbols = 5
 min_words = 200
 max_words = 300
+# A quiet cup has fewer than min_symbols usable symbols. It gets a shorter reading instead of padding.
+quiet_min_words = 80
+quiet_max_words = 180

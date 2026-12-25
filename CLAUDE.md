@@ -80,6 +80,7 @@ kafemanteia/
   detect.py              vision runs and merging: SEEING                          (Step 3)
   strategy.py            scoring, timing, conflicts: INTERPRETING                 (Step 4)
   reading.py             Greek text and its checks                                (Step 5)
+  cup.py                 one cup from start to finish, shared by all front ends      (Step 5)
   evaluate.py            metrics                                                  (Step 6)
   web.py                 labelling page (Step 6), mobile page (Step 7)
 web/                     HTML pages                                               (Steps 6-7)

@@ -13,8 +13,8 @@ Reads Greek coffee cups from photos and tells the drinker's fortune in the Greek
 | 2 | Photo intake and quality checks | built; thresholds provisional until tried on real cups |
 | 3 | Pattern detection | built; **never run on a real cup yet** (needs an API key and a full photo set) |
 | 4 | Interpretation strategy | done |
-| 5 | The reading | next |
-| 6 | Evaluation and labelling tool | |
+| 5 | The reading | built; **no reading by the model yet** (needs an API key) |
+| 6 | Evaluation and labelling tool | next |
 | 7 | Mobile web page | |
 
 ## The knowledge base

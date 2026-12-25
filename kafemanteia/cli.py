@@ -3,6 +3,7 @@
     kafemanteia check  [FOLDER]    are these photos good enough?
     kafemanteia detect [FOLDER]    which shapes are in the cup? (JSON, no meanings)
     kafemanteia explain SHAPES     how the saved shapes would be scored and interpreted (no API key needed)
+    kafemanteia read   [FOLDER]    the whole thing: photos in, reading out
 """
 
 import argparse
@@ -12,10 +13,11 @@ from pathlib import Path
 
 from . import load_config, photos
 from .claude import Claude, KafemanteiaError
+from .cup import Result, see, seen_list, tell
 from .detect import Detection
-from .detect import detect as run_detection
 from .knowledge import KnowledgeBase
 from .photos import VIEWS
+from .reading import NOTE, SILENT
 from .strategy import Strategy, interpret
 
 TEXT = {
@@ -30,6 +32,15 @@ TEXT = {
     "agreement": {"el": "Σχήματα: {all} και στις {runs} ματιές, {some} σε λιγότερες, {once} μόνο σε μία (δεν μετράνε).", "en": "Shapes: {all} in all {runs} runs, {some} in fewer, {once} in one run only (left out)."},
     "cost": {"el": "Κόστος περίπου ${usd:.2f} ({calls} κλήσεις).", "en": "Cost about ${usd:.2f} ({calls} calls)."},
     "fallback": {"el": "Σημείωση: κάποια απάντηση την έδωσε εφεδρικό μοντέλο.", "en": "Note: a backup model gave at least one of the answers."},
+    "privacy": {
+        "el": "Οι φωτογραφίες πάνε στο Claude API της Anthropic, που τις κρατά έως 30 ημέρες. Εμείς δεν αποθηκεύουμε αντίγραφο.",
+        "en": "Photos go to Anthropic's Claude API, which keeps them for up to 30 days. We save no copy.",
+    },
+    "saw": {"el": "ΤΙ ΕΙΔΑ", "en": "WHAT I SAW"},
+    "saw_help": {"el": "* = μπήκε στην ανάγνωση. Το ποσοστό λέει πόσο σίγουρα ξεχώρισα το σχήμα, όχι αν θα συμβεί κάτι.", "en": "* = used in the reading. The percentage is how clearly I made out the shape, not how likely anything is."},
+    "or": {"el": "ή ίσως", "en": "or maybe"},
+    "leftover": {"el": "Οι έλεγχοι βρήκαν ακόμη:", "en": "The checks still found:"},
+    "trace": {"el": "ΑΠΟ ΠΟΥ ΒΓΑΙΝΕΙ ΚΑΘΕ ΠΡΟΤΑΣΗ", "en": "WHERE EACH SENTENCE COMES FROM"},
     "no_framing": {"el": "Το κάδρο δεν ελέγχθηκε.", "en": "Framing was not checked."},
 }
 
@@ -86,7 +97,7 @@ def seen(args, config, claude) -> Detection | None:
     if args.keep_photos:
         photos.keep(loaded, args.keep_photos)
     print(say("looking", args.lang), file=sys.stderr)
-    return run_detection(loaded, KnowledgeBase().vision_vocabulary(), claude, config["detection"])
+    return see(loaded, KnowledgeBase(), claude, config)
 
 
 def cost(claude, lang) -> str:
@@ -139,6 +150,43 @@ def load_shapes(path: Path) -> Detection:
         raise KafemanteiaError(f"Cannot read shapes from {path}: {error}") from error
 
 
+def show_reading(result: Result, kb: KnowledgeBase, lang: str, trace: bool) -> None:
+    print("\n" + (result.reading.text or SILENT[lang]) + "\n")
+    print(NOTE[lang])
+    print("\n" + say("saw", lang))
+    for item in seen_list(result, kb):
+        maybe = f" ({say('or', lang)}: {', '.join(item['or_maybe'])})" if item["or_maybe"] else ""
+        print(f" {'*' if item['used'] else ' '} {item['confidence']:4.0%}  {item['name']}{maybe}, {item['place']}")
+    print(say("saw_help", lang))
+    if trace:
+        print("\n" + say("trace", lang))
+        names = {r.shape_id: r for r in result.strategy.symbols}
+        for s in result.reading.sentences:
+            print(f" - {s.text}\n     " + "; ".join(names[i].name_el if i in names else i for i in s.shape_ids))
+        for r in result.strategy.symbols:
+            for m in r.meanings:
+                print(f"   {r.name_el}: «{m.text_el}» {kb.sources[m.source].url}")
+    if result.reading.leftover_problems:
+        print(say("leftover", lang), *result.reading.leftover_problems, sep="\n - ", file=sys.stderr)
+
+
+def read(args, config) -> int:
+    claude, kb = Claude(config), KnowledgeBase()
+    if args.shapes:
+        detection = load_shapes(args.shapes)
+    else:
+        print(say("privacy", args.lang), file=sys.stderr)
+        detection = seen(args, config, claude)
+        if detection is None:
+            return 1
+    result = tell(detection, kb, claude, config, args.lang, args.name)
+    show_reading(result, kb, args.lang, args.trace)
+    if args.out:
+        args.out.write_text(result.model_dump_json(indent=2), encoding="utf-8")
+    print(cost(claude, args.lang), file=sys.stderr)
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="kafemanteia", description="Reads Greek coffee cups. For entertainment only.")
     commands = parser.add_subparsers(required=True)
@@ -151,6 +199,14 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--out", type=Path, help="write the JSON to this file")
     p.set_defaults(run=detect)
     p.add_argument("--keep-photos", type=Path, metavar="DIR", help="keep the checked photos here (default: nothing is saved)")
+    p = commands.add_parser("read", help="read a cup")
+    p.add_argument("folder", type=Path, nargs="?")
+    p.add_argument("--name", help="what to call the drinker")
+    p.add_argument("--shapes", type=Path, help="start from saved shapes instead of photos")
+    p.add_argument("--trace", action="store_true", help="show the symbol and source behind every sentence")
+    p.add_argument("--out", type=Path, help="write everything except the photos to this JSON file")
+    p.add_argument("--keep-photos", type=Path, metavar="DIR", help="keep the checked photos here (default: nothing is saved)")
+    p.set_defaults(run=read)
     p = commands.add_parser("explain", help="show the scoring table for saved shapes")
     p.add_argument("shapes", type=Path, help="JSON written by: kafemanteia detect --out")
     p.set_defaults(run=explain)
