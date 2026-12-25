@@ -47,6 +47,7 @@ saucer = 0.7
 #   height_is_time  bottom = past, middle = present, rim = near future (two independent sources)
 #   rim_is_now      rim = current affairs, bottom = wishes and aims (one source)
 zone_convention = "height_is_time"
+neighbour_hours = 1   # shapes in the same zone, at most this far apart on the clock, count as neighbours
 
 [reading]
 min_symbols = 3

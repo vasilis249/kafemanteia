@@ -2,6 +2,7 @@
 
     kafemanteia check  [FOLDER]    are these photos good enough?
     kafemanteia detect [FOLDER]    which shapes are in the cup? (JSON, no meanings)
+    kafemanteia explain SHAPES     how the saved shapes would be scored and interpreted (no API key needed)
 """
 
 import argparse
@@ -15,6 +16,7 @@ from .detect import Detection
 from .detect import detect as run_detection
 from .knowledge import KnowledgeBase
 from .photos import VIEWS
+from .strategy import Strategy, interpret
 
 TEXT = {
     "ask_view": {"el": "{n}. {view}\n   Αρχείο (κενό για παράλειψη): ", "en": "{n}. {view}\n   File (empty to skip): "},
@@ -109,6 +111,34 @@ def detect(args, config) -> int:
     return 0
 
 
+def show_strategy(s: Strategy) -> None:
+    print(f"{'shape':6}{'symbol':18}{'conf':>6}{'size':>6}{'zone':>6}{'score':>7}  outcome")
+    for r in s.table:
+        print(f"{r.shape_id:6}{r.symbol:18}{r.confidence:6.2f}{r.size_weight:6.1f}{r.zone_weight:6.1f}{r.score:7.3f}  {r.outcome}")
+    print(f"\nmood: {s.mood}   zones: {s.convention}   quiet cup: {s.quiet_cup}")
+    for r in s.symbols:
+        extra = ", ".join(x for x in [r.life_area_el, "emphasised" if r.emphasised else "", "contradicts itself" if r.tension != "none" else ""] if x)
+        print(f"\n{r.shape_id} {r.name_el} | {r.zone}, clock {r.clock or 'centre'} | {r.timing or 'no sourced timing'}{' | ' + extra if extra else ''}")
+        for m in r.meanings:
+            print(f"    [{m.tone}] {m.text_el} ({m.source})")
+    for c in s.combinations:
+        print(f"\ncombined {' + '.join(c.shape_ids)}: [{c.tone}] {c.text_el} ({c.source})")
+    for good, bad in s.tensions:
+        print(f"\ntension: {good} against {bad}")
+
+
+def explain(args, config) -> int:
+    show_strategy(interpret(load_shapes(args.shapes), KnowledgeBase(), config))
+    return 0
+
+
+def load_shapes(path: Path) -> Detection:
+    try:
+        return Detection.model_validate_json(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as error:
+        raise KafemanteiaError(f"Cannot read shapes from {path}: {error}") from error
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="kafemanteia", description="Reads Greek coffee cups. For entertainment only.")
     commands = parser.add_subparsers(required=True)
@@ -121,6 +151,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--out", type=Path, help="write the JSON to this file")
     p.set_defaults(run=detect)
     p.add_argument("--keep-photos", type=Path, metavar="DIR", help="keep the checked photos here (default: nothing is saved)")
+    p = commands.add_parser("explain", help="show the scoring table for saved shapes")
+    p.add_argument("shapes", type=Path, help="JSON written by: kafemanteia detect --out")
+    p.set_defaults(run=explain)
     for p in commands.choices.values():
         p.add_argument("--lang", choices=["el", "en"], default="el")
     args = parser.parse_args(argv)
