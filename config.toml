@@ -3,6 +3,23 @@
 [api]
 model = "claude-opus-5-6"   # key comes from the ANTHROPIC_API_KEY environment variable
 effort = "high"             # low | medium | high | xhigh | max
+max_tokens = 32000          # includes the model's thinking
+
+# Used only to show what a cup cost. US dollars per million tokens, December 2026.
+[api.usd_per_million_tokens]
+input = 4.0
+cache_write = 5.0
+cache_read = 0.2
+output = 20.0
+
+# PROVISIONAL: set without real cup photos. Revisit once there are some.
+[photos]
+min_short_side_px = 800
+min_light = 110        # 0-255, brightness of the brightest tenth of the picture
+max_burnt_out = 0.25   # share of pure white pixels
+min_sharpness = 60     # variance of the Laplacian in the sharpest parts of the middle
+max_edge_px = 2576         # the model's own image limits; larger photos are shrunk before sending
+max_visual_tokens = 4784
 
 [detection]
 runs = 3             # vision runs per cup

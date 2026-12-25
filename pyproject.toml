@@ -6,14 +6,25 @@ build-backend = "setuptools.build_meta"
 name = "kafemanteia"
 version = "0.1.0"
 description = "Reads Greek coffee cups from photos. Folklore entertainment, not prediction."
-requires-python = ">=3.11"
-dependencies = ["pydantic>=2"]
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic>=2.25",
+    "numpy>=2",
+    "opencv-python-headless>=4.10",
+    "pillow>=11",
+    "pillow-heif>=0.20",
+    "pydantic>=2",
+]
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
+
+[project.scripts]
+kafemanteia = "kafemanteia.cli:main"
 
 [tool.setuptools]
 packages = ["kafemanteia"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["tests"]

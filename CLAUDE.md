@@ -54,7 +54,7 @@ Python, the Claude API with vision, key from `ANTHROPIC_API_KEY`. Model and tuna
   kept in the data, flagged `restricted`, and never reach a reading.
 - Negative symbols become gentle caution, never fear.
 - Always show the short "for entertainment" note.
-- Delete the app's photo copies after the reading unless the user opts in. Never delete the user's originals.
+- Photos stay in memory; the app writes no copy to disk unless the user opts in. Never touch the originals.
 - The privacy note must say that Anthropic keeps API inputs for up to 30 days for this model. We cannot delete
   that copy.
 - Never commit photos or keys.
@@ -74,7 +74,8 @@ data/                    symbols.json zones.json combinations.json sources.json 
 kafemanteia/
   __init__.py            load_config()
   knowledge.py           load and validate data, meaning-free vocabulary          (Step 1)
-  photos.py              quality checks, contrast copy, cleanup                   (Step 2)
+  claude.py              the only place that calls the API                        (Step 2)
+  photos.py              quality checks, contrast copy; photos stay in memory     (Step 2)
   cli.py                 command line                                             (Step 2)
   detect.py              vision runs and merging: SEEING                          (Step 3)
   strategy.py            scoring, timing, conflicts: INTERPRETING                 (Step 4)
