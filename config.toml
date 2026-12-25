@@ -1,0 +1,30 @@
+# Settings you can change without touching code.
+
+[api]
+model = "claude-opus-5-6"   # key comes from the ANTHROPIC_API_KEY environment variable
+effort = "high"             # low | medium | high | xhigh | max
+
+[detection]
+runs = 3             # vision runs per cup
+min_runs = 2         # keep a shape only if at least this many runs found it
+clock_tolerance = 1  # hours; two runs may disagree by this much on position
+
+# Weights are design choices of this app. They do not come from the tradition.
+[weights.size]
+small = 0.7
+medium = 1.0
+large = 1.3
+
+# All equal until a zone convention is chosen at the end of Step 1.
+[weights.zone]
+rim = 1.0
+walls = 1.0
+bottom = 1.0
+handle = 1.0
+saucer = 1.0
+
+[reading]
+min_symbols = 3
+max_symbols = 5
+min_words = 200
+max_words = 300

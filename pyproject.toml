@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kafemanteia"
+version = "0.1.0"
+description = "Reads Greek coffee cups from photos. Folklore entertainment, not prediction."
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools]
+packages = ["kafemanteia"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
