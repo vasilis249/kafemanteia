@@ -1,0 +1,143 @@
+{
+ "zones": {
+  "rim": {
+   "name_el": "χείλος",
+   "where": "top quarter of the inner wall, up to the lip"
+  },
+  "walls": {
+   "name_el": "τοιχώματα",
+   "where": "middle of the inner wall"
+  },
+  "bottom": {
+   "name_el": "πάτος",
+   "where": "the floor of the cup and the curve just above it"
+  },
+  "handle": {
+   "name_el": "χερούλι",
+   "where": "inner wall right behind the handle, clock 5 to 7, any height except the bottom"
+  },
+  "saucer": {
+   "name_el": "πιατάκι",
+   "where": "the saucer"
+  }
+ },
+ "zone_boundaries_basis": "editorial: no source gives exact limits",
+ "conventions": [
+  {
+   "id": "height_is_time",
+   "title": "Bottom is the past, the middle the present, the rim the future",
+   "tradition": "Greek",
+   "usable": true,
+   "rules": {
+    "bottom": [
+     {
+      "text": "Όσα βρίσκονται κοντά στον πάτο του συνδέονται με το παρελθόν, όσα είναι στο μέσον του με το παρόν και τα σχήματα που βλέπεις κοντύτερα στο χείλος με το μέλλον.",
+      "source": "myastro",
+      "timing": "past"
+     },
+     {
+      "text": "the bottom part of the cup represents people, situations, or ideas from your past, the middle part on the sides of the cup represents the present whilst the top part indicates what's approaching in the future.",
+      "source": "athensguide",
+      "timing": "past"
+     },
+     {
+      "text": "Αυτά που βρίσκονται στο βάθος αφορούν επιθυμίες, επιδιώξεις και καλά κρυμμένους εχθρούς!",
+      "source": "hkafetzou",
+      "life_area_el": "επιθυμίες, επιδιώξεις"
+     }
+    ],
+    "walls": [
+     {
+      "text": "Όσα βρίσκονται κοντά στον πάτο του συνδέονται με το παρελθόν, όσα είναι στο μέσον του με το παρόν και τα σχήματα που βλέπεις κοντύτερα στο χείλος με το μέλλον.",
+      "source": "myastro",
+      "timing": "present"
+     },
+     {
+      "text": "the bottom part of the cup represents people, situations, or ideas from your past, the middle part on the sides of the cup represents the present whilst the top part indicates what's approaching in the future.",
+      "source": "athensguide",
+      "timing": "present"
+     }
+    ],
+    "rim": [
+     {
+      "text": "Όσα βρίσκονται κοντά στον πάτο του συνδέονται με το παρελθόν, όσα είναι στο μέσον του με το παρόν και τα σχήματα που βλέπεις κοντύτερα στο χείλος με το μέλλον.",
+      "source": "myastro",
+      "timing": "near_future"
+     },
+     {
+      "text": "the bottom part of the cup represents people, situations, or ideas from your past, the middle part on the sides of the cup represents the present whilst the top part indicates what's approaching in the future.",
+      "source": "athensguide",
+      "timing": "near_future"
+     }
+    ]
+   },
+   "note": "Default: the only scheme that two independent sources share. hkafetzou adds what the bottom is about."
+  },
+  {
+   "id": "rim_is_now",
+   "title": "The rim is current affairs, the depth is wishes, aims and hidden enemies",
+   "tradition": "Greek",
+   "usable": true,
+   "rules": {
+    "rim": [
+     {
+      "text": "Ό,τι βρίσκεται ψηλά, κοντά στο χείλος του φλιτζανιού είναι της επικαιρότητας, τα προλαβαίνετε δεν τα προλαβαίνετε!",
+      "source": "hkafetzou",
+      "timing": "present"
+     }
+    ],
+    "bottom": [
+     {
+      "text": "Αυτά που βρίσκονται στο βάθος αφορούν επιθυμίες, επιδιώξεις και καλά κρυμμένους εχθρούς!",
+      "source": "hkafetzou",
+      "life_area_el": "επιθυμίες, επιδιώξεις"
+     }
+    ]
+   },
+   "note": "Conflicts with height_is_time about the rim. Gives no time for the bottom."
+  },
+  {
+   "id": "right_left",
+   "title": "Right side is positive or yes, left side is negative or no",
+   "tradition": "Greek (\"in some traditions\")",
+   "usable": false,
+   "rules": {
+    "walls": [
+     {
+      "text": "Ό,τι διαβάζεται από τη δεξιά πλευρά έχει θετικό νόημα ή δίνει την απάντηση «ναι», σε αντίθεση με ό,τι είναι στα αριστερά, που εκλαμβάνεται με το αρνητικό νόημά του.",
+      "source": "myastro"
+     }
+    ]
+   },
+   "note": "Recorded, not used: the source does not say where the handle must be, so right and left are undefined."
+  },
+  {
+   "id": "turkish_halves",
+   "title": "Bottom half is the past, top half the future",
+   "tradition": "Turkish",
+   "usable": false,
+   "rules": {
+    "bottom": [
+     {
+      "text": "symbols appearing on the bottom half are interpreted as messages regarding the past, and symbols on the top half are messages regarding the future.",
+      "source": "enwiki",
+      "timing": "past"
+     }
+    ],
+    "rim": [
+     {
+      "text": "symbols appearing on the bottom half are interpreted as messages regarding the past, and symbols on the top half are messages regarding the future.",
+      "source": "enwiki",
+      "timing": "near_future"
+     }
+    ]
+   },
+   "note": "For comparison only."
+  }
+ ],
+ "gaps": {
+  "saucer": "unverified: no source we opened gives the saucer a time or a life area",
+  "handle": "unverified as a zone: sources only say that some symbols change meaning near the handle, and those cases do not share one theme. They are stored with the symbols",
+  "life_areas": "unverified for rim, walls, handle and saucer. One source mentions parts of the cup for work and for health but does not say where they are"
+ }
+}

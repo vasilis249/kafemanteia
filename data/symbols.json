@@ -1,0 +1,6528 @@
+[
+ {
+  "id": "cow",
+  "name_el": "Αγελάδα",
+  "name_en": "Cow",
+  "visual": "heavy four-legged body with short horns and a deep belly",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "bull",
+   "donkey",
+   "horse"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Αφθονία, πλούτος, ευημερία.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Γονιμότητα σωματική ή πνευματική δημιουργικότητα.",
+    "source": "myastro",
+    "tone": "positive",
+    "restricted": "pregnancy"
+   },
+   {
+    "text_el": "πνευματική δημιουργικότητα",
+    "source": "myastro",
+    "tone": "positive"
+   }
+  ]
+ },
+ {
+  "id": "eagle",
+  "name_el": "Αετός",
+  "name_en": "Eagle",
+  "visual": "large bird with broad spread wings and a hooked beak",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "bird",
+   "hawk",
+   "vulture"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Δύναμη και υπέρβαση.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Μια αλλαγή προς το καλύτερο.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Οι επιθυμίες σας θα υλοποιηθούν, αλλά θα χρειαστεί κάποιος χρόνος, υπομονή και προσπάθεια από την πλευρά σας.",
+    "source": "myastro",
+    "tone": "positive"
+   }
+  ]
+ },
+ {
+  "id": "fox",
+  "name_el": "Αλεπού",
+  "name_en": "Fox",
+  "visual": "slim four-legged animal, pointed muzzle and ears, long bushy tail",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "dog",
+   "wolf",
+   "cat"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Απατηλός φίλος.",
+    "source": "myastro",
+    "tone": "negative"
+   },
+   {
+    "text_el": "Ένα πονηρό άτομο ίσως προσπαθεί να σε ξεγελάσει.",
+    "source": "myastro",
+    "tone": "negative"
+   }
+  ]
+ },
+ {
+  "id": "horse",
+  "name_el": "Άλογο",
+  "name_en": "Horse",
+  "visual": "long-legged animal with arched neck and mane, or only the long head",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "donkey",
+   "deer",
+   "dog"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Αν καλπάζει, θα έχετε καλά νέα από εραστή ή αγαπημένο πρόσωπο.",
+    "source": "myastro",
+    "tone": "positive",
+    "attribute": "running"
+   },
+   {
+    "text_el": "Επίσης σημαίνει καλές εξελίξεις, ένα ευχάριστο ταξίδι ή μια νέα συνεργασία.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Το κεφάλι αλόγου σημαίνει ερωτική ιστορία.",
+    "source": "myastro",
+    "tone": "positive",
+    "attribute": "head_only"
+   }
+  ]
+ },
+ {
+  "id": "spider",
+  "name_el": "Αράχνη",
+  "name_en": "Spider",
+  "visual": "small round body with several thin legs spreading to both sides",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "crab",
+   "octopus",
+   "insect"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Αποφασιστικότητα, υπομονή και επιμονή.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Μυστικοπάθεια.",
+    "source": "myastro",
+    "tone": "neutral"
+   },
+   {
+    "text_el": "Χρήματα καθ΄ οδόν.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Μια μικρή ανταμοιβή ή νίκη.",
+    "source": "myastro",
+    "tone": "positive"
+   }
+  ]
+ },
+ {
+  "id": "bear",
+  "name_el": "Αρκούδα",
+  "name_en": "Bear",
+  "visual": "bulky rounded animal, small round ears, no visible tail",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "dog",
+   "pig",
+   "sheep"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Δύσκολο και δύστροπο άτομο.",
+    "source": "myastro",
+    "tone": "negative"
+   },
+   {
+    "text_el": "Δύναμη, θάρρος και αντοχή.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Το αρκουδάκι-παιχνίδι δείχνει παιδιά ή παιδική ηλικία.",
+    "source": "myastro",
+    "tone": "neutral",
+    "attribute": "unchecked"
+   },
+   {
+    "text_el": "Αν η αρκούδα κοιτάει προς το χερούλι του φλιτζανιού, παράλογες αποφάσεις φέρνουν δυσκολίες.",
+    "source": "myastro",
+    "tone": "negative",
+    "attribute": "unchecked"
+   },
+   {
+    "text_el": "Αν κοιτάει αντίθετα, ένα ταξίδι.",
+    "source": "myastro",
+    "tone": "neutral",
+    "attribute": "unchecked"
+   }
+  ]
+ },
+ {
+  "id": "frog",
+  "name_el": "Βάτραχος",
+  "name_en": "Frog",
+  "visual": "squat body with bent hind legs and bulging eyes on top",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "turtle",
+   "crab"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Αφθονία, γονιμότητα.",
+    "source": "myastro",
+    "tone": "positive",
+    "restricted": "pregnancy"
+   },
+   {
+    "text_el": "Αφθονία",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Ένας εραστής μπορεί να αποκαλύψει τα κρυφά του χαρίσματα.",
+    "source": "myastro",
+    "tone": "neutral"
+   },
+   {
+    "text_el": "Επιτυχία μέσα από αλλαγή σπιτιού ή δουλειάς.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Απόφυγε να δείχνεις έπαρση.",
+    "source": "myastro",
+    "tone": "neutral",
+    "kind": "advice"
+   },
+   {
+    "text_el": "Προσοχή στην κολακεία.",
+    "source": "myastro",
+    "tone": "neutral",
+    "kind": "advice"
+   }
+  ]
+ },
+ {
+  "id": "donkey",
+  "name_el": "Γάιδαρος",
+  "name_en": "Donkey",
+  "visual": "four-legged animal with very long upright ears",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "horse",
+   "rabbit",
+   "cow"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Πείσμα και αντοχή.",
+    "source": "myastro",
+    "tone": "neutral"
+   },
+   {
+    "text_el": "Να έχεις υπομονή και αισιοδοξία.",
+    "source": "myastro",
+    "tone": "neutral",
+    "kind": "advice"
+   }
+  ]
+ },
+ {
+  "id": "cat",
+  "name_el": "Γάτα",
+  "name_en": "Cat",
+  "visual": "small animal with triangular ears and a long, often curled tail",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "fox",
+   "dog",
+   "rabbit"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html",
+   "https://www.oroskopos.gr/nea/kafemanteia-gia-arxarioys-18-symbola-kai-i-ermineia-toy-flitzanioy-19824",
+   "https://hkafetzou.blogspot.com/2014/04/blog-post_3823.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Απάτη.",
+    "source": "myastro",
+    "tone": "negative"
+   },
+   {
+    "text_el": "Φίλος ανάξιος εμπιστοσύνης.",
+    "source": "myastro",
+    "tone": "negative"
+   },
+   {
+    "text_el": "Καβγάς, ψέματα, εξαπάτηση.",
+    "source": "myastro",
+    "tone": "negative"
+   },
+   {
+    "text_el": "Απιστία.",
+    "source": "myastro",
+    "tone": "negative"
+   },
+   {
+    "text_el": "Καβγάς, Ζήλεια, Ψεύτικη Φιλία.",
+    "source": "oroskopos",
+    "tone": "negative"
+   },
+   {
+    "text_el": "Μια γάτα είναι ένας καλά καλυμμένος εχθρός, ιδιαίτερα αν έχει μεγάλη και στριφογυριστή ουρά.",
+    "source": "hkafetzou",
+    "tone": "negative"
+   }
+  ]
+ },
+ {
+  "id": "hawk",
+  "name_el": "Γεράκι",
+  "name_en": "Hawk",
+  "visual": "bird with narrow pointed wings, often diving",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "eagle",
+   "bird",
+   "swallow"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Ξαφνικός κίνδυνος.",
+    "source": "myastro",
+    "tone": "negative"
+   },
+   {
+    "text_el": "Ζήλια.",
+    "source": "myastro",
+    "tone": "negative"
+   }
+  ]
+ },
+ {
+  "id": "pig",
+  "name_el": "Γουρούνι",
+  "name_en": "Pig",
+  "visual": "round low body, blunt snout, short legs, small curly tail",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "bear",
+   "sheep",
+   "cow"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Υλικά αποκτήματα φέρνουν συναισθηματικά προβλήματα.",
+    "source": "myastro",
+    "tone": "negative"
+   },
+   {
+    "text_el": "Ζήλεια, προσοχή στα άτομα που συναναστρέφεσαι.",
+    "source": "myastro",
+    "tone": "negative"
+   }
+  ]
+ },
+ {
+  "id": "dolphin",
+  "name_el": "Δελφίνι",
+  "name_en": "Dolphin",
+  "visual": "smooth curved body with one back fin and a beak-like nose, as if leaping",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "fish",
+   "crescent"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Καλά νέα.",
+    "source": "myastro",
+    "tone": "positive"
+   }
+  ]
+ },
+ {
+  "id": "dragon",
+  "name_el": "Δράκος",
+  "name_en": "Dragon",
+  "visual": "long winding body with wings, claws or an open jaw",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "snake",
+   "lizard",
+   "crocodile"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Δύναμη.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Η εκπλήρωση μια επιθυμίας.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Δόλιο ή επιδεικτικό άτομο.",
+    "source": "myastro",
+    "tone": "negative"
+   }
+  ]
+ },
+ {
+  "id": "deer",
+  "name_el": "Ελάφι",
+  "name_en": "Deer",
+  "visual": "slender long-legged animal with branching antlers",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "horse",
+   "goat",
+   "branch"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Διαφωνία ή καβγάς.",
+    "source": "myastro",
+    "tone": "negative"
+   },
+   {
+    "text_el": "Ένα ντροπαλό άτομο.",
+    "source": "myastro",
+    "tone": "neutral"
+   },
+   {
+    "text_el": "Πρέπει να είσαι πιο διεκδικητικός και να ξεπεράσεις τη δειλία σου.",
+    "source": "myastro",
+    "tone": "neutral",
+    "kind": "advice"
+   }
+  ]
+ },
+ {
+  "id": "elephant",
+  "name_el": "Ελέφαντας",
+  "name_en": "Elephant",
+  "visual": "massive body with a long hanging trunk",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "cow",
+   "bear"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Σοφία, δύναμη, επιτυχία με διάρκεια, έμπιστος φίλος.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Έχε υπομονή, θα δεχτείς ευγενική υποστήριξη.",
+    "source": "myastro",
+    "tone": "neutral",
+    "kind": "advice"
+   }
+  ]
+ },
+ {
+  "id": "insect",
+  "name_el": "Έντομα",
+  "name_en": "Insects",
+  "visual": "one or more tiny bodies with short legs or wings",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "fly",
+   "ant",
+   "dot"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Πράγματα που διασπούν την προσοχή σου.",
+    "source": "myastro",
+    "tone": "negative"
+   },
+   {
+    "text_el": "Μη χάνεις την αυτοσυγκέντρωσή σου.",
+    "source": "myastro",
+    "tone": "neutral",
+    "kind": "advice"
+   },
+   {
+    "text_el": "Μικροπροβλήματα που θα ξεπεραστούν σύντομα.",
+    "source": "myastro",
+    "tone": "negative"
+   }
+  ]
+ },
+ {
+  "id": "crab",
+  "name_el": "Καβούρι",
+  "name_en": "Crab",
+  "visual": "wide flat body with two raised claws and side legs",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "spider",
+   "frog",
+   "turtle"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Εχθρός.",
+    "source": "myastro",
+    "tone": "negative"
+   },
+   {
+    "text_el": "Πρέπει να συμπεριφέρεσαι με μεγαλύτερη αμεσότητα.",
+    "source": "myastro",
+    "tone": "neutral",
+    "kind": "advice"
+   },
+   {
+    "text_el": "Άτομο από το ζώδιο του Καρκίνου.",
+    "source": "myastro",
+    "tone": "neutral"
+   }
+  ]
+ },
+ {
+  "id": "camel",
+  "name_el": "Καμήλα",
+  "name_en": "Camel",
+  "visual": "long-necked animal with one or two humps on its back",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "horse",
+   "hills"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Χρήσιμα νέα.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Θα ξεπεράσεις το φορτίο και την πίεση και θα φτάσεις στην όαση.",
+    "source": "myastro",
+    "tone": "positive"
+   }
+  ]
+ },
+ {
+  "id": "goat",
+  "name_el": "Κατσίκα",
+  "name_en": "Goat",
+  "visual": "animal with backward-curving horns and often a small beard",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "deer",
+   "sheep",
+   "donkey"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Απειλή από εχθρούς.",
+    "source": "myastro",
+    "tone": "negative"
+   },
+   {
+    "text_el": "Νέα σχετικά με ναυτικό ή κάποιον που είναι μακριά.",
+    "source": "myastro",
+    "tone": "neutral"
+   },
+   {
+    "text_el": "Η επιμονή σου θα ανταμειφθεί, αλλά φρόντισε να διασκεδάσεις και λίγο.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Άτομο που ανήκει στο ζώδιο του Αιγόκερω.",
+    "source": "myastro",
+    "tone": "neutral"
+   }
+  ]
+ },
+ {
+  "id": "rooster",
+  "name_el": "Κόκορας",
+  "name_en": "Rooster",
+  "visual": "upright bird with a jagged comb and a high curved tail",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "hen",
+   "peacock",
+   "bird"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Ευημερία, ευτυχία και πλούτος.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Επαγγελματική άνοδος.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Αλαζόνας άνθρωπος.",
+    "source": "myastro",
+    "tone": "negative"
+   },
+   {
+    "text_el": "Σήκω και άδραξε τη στιγμή.",
+    "source": "myastro",
+    "tone": "neutral",
+    "kind": "advice"
+   }
+  ]
+ },
+ {
+  "id": "raven",
+  "name_el": "Κοράκι",
+  "name_en": "Raven",
+  "visual": "solid dark bird with a strong straight beak",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "bird",
+   "hawk",
+   "vulture"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html",
+   "https://www.oroskopos.gr/nea/kafemanteia-gia-arxarioys-18-symbola-kai-i-ermineia-toy-flitzanioy-19824"
+  ],
+  "meanings": [
+   {
+    "text_el": "Κακές ειδήσεις.",
+    "source": "myastro",
+    "tone": "negative"
+   },
+   {
+    "text_el": "Κακός οιωνός, προειδοποίηση.",
+    "source": "myastro",
+    "tone": "negative"
+   },
+   {
+    "text_el": "Καιρός να χαλαρώσεις.",
+    "source": "myastro",
+    "tone": "neutral",
+    "kind": "advice"
+   },
+   {
+    "text_el": "Δυσάρεστα νέα",
+    "source": "oroskopos",
+    "tone": "negative"
+   }
+  ]
+ },
+ {
+  "id": "hen",
+  "name_el": "Κότα",
+  "name_en": "Hen",
+  "visual": "plump low bird with a small head and short tail",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "rooster",
+   "duck",
+   "dove"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Ευτυχισμένη οικογενειακή ζωή ή σχέση.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Γονιμότητα.",
+    "source": "myastro",
+    "tone": "positive",
+    "restricted": "pregnancy"
+   }
+  ]
+ },
+ {
+  "id": "owl",
+  "name_el": "Κουκουβάγια",
+  "name_en": "Owl",
+  "visual": "upright rounded body, two large round eyes, sometimes ear tufts",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "cat",
+   "face"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Κουτσομπολιό, σκάνδαλο, αποτυχία.",
+    "source": "myastro",
+    "tone": "negative"
+   },
+   {
+    "text_el": "Σοφία, μάθηση και γνώση.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Προβλήματα υγείας.",
+    "source": "myastro",
+    "tone": "negative",
+    "restricted": "health"
+   },
+   {
+    "text_el": "Ειδήσεις για κάποιο θάνατο.",
+    "source": "myastro",
+    "tone": "negative",
+    "restricted": "death"
+   },
+   {
+    "text_el": "Στον πάτο του φλιτζανιού, δείχνει επαγγελματική αποτυχία.",
+    "source": "myastro",
+    "tone": "negative",
+    "zones": [
+     "bottom"
+    ]
+   },
+   {
+    "text_el": "Κοντά στο χερούλι, δυσκολία στα οικογενειακά.",
+    "source": "myastro",
+    "tone": "negative",
+    "zones": [
+     "handle"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "rabbit",
+  "name_el": "Κουνέλι",
+  "name_en": "Rabbit",
+  "visual": "small crouching body with two long ears",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "hare",
+   "donkey",
+   "cat"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html",
+   "https://hkafetzou.blogspot.com/2014/04/blog-post_3823.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Θα έχετε νέα από ένα φιλικό ή γνωστό πρόσωπο, που μπορεί να συνδέονται με επαγγελματική σταδιοδρομία ή προσωπική δημιουργία.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Ένα κουνέλι είναι ο πολυπόθητος απόγονος.",
+    "source": "hkafetzou",
+    "tone": "positive",
+    "restricted": "pregnancy"
+   }
+  ]
+ },
+ {
+  "id": "crocodile",
+  "name_el": "Κροκόδειλος",
+  "name_en": "Crocodile",
+  "visual": "long low body with a long toothed jaw and thick tail",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "lizard",
+   "dragon",
+   "fence"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Προδοσία, ατύχημα.",
+    "source": "myastro",
+    "tone": "negative",
+    "restricted": "health"
+   },
+   {
+    "text_el": "Προδοσία",
+    "source": "myastro",
+    "tone": "negative"
+   },
+   {
+    "text_el": "Ψεύτικη φιλία στον χώρο της δουλειάς σου, προσοχή.",
+    "source": "myastro",
+    "tone": "negative"
+   }
+  ]
+ },
+ {
+  "id": "swan",
+  "name_el": "Κύκνος",
+  "name_en": "Swan",
+  "visual": "floating bird with a long S-shaped neck",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "duck",
+   "goose",
+   "snake"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Ομαλή πρόοδος, ικανοποιημένη ζωή.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Ρομάντζο.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Όμορφος και χαριτωμένος άνθρωπος.",
+    "source": "myastro",
+    "tone": "neutral"
+   }
+  ]
+ },
+ {
+  "id": "hare",
+  "name_el": "Λαγός",
+  "name_en": "Hare",
+  "visual": "lean running animal with long ears laid back",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "rabbit",
+   "dog"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Δειλία.",
+    "source": "myastro",
+    "tone": "negative"
+   },
+   {
+    "text_el": "Νέα από φίλο.",
+    "source": "myastro",
+    "tone": "neutral"
+   }
+  ]
+ },
+ {
+  "id": "lion",
+  "name_el": "Λιοντάρι",
+  "name_en": "Lion",
+  "visual": "strong four-legged animal with a full mane around the head",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "dog",
+   "sun",
+   "bear"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Φίλοι, συγγενείς ή γνωστοί με επιρροή, έτοιμοι να παράσχουν σημαντική βοήθεια.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Το αρσενικό λιοντάρι σημαίνει μια ισχυρή επαφή ή ένα σημαντικό άντρα.",
+    "source": "myastro",
+    "tone": "neutral",
+    "attribute": "unchecked"
+   },
+   {
+    "text_el": "Το θηλυκό, μια δεμένη οικογένεια και καλούς φίλους.",
+    "source": "myastro",
+    "tone": "positive",
+    "attribute": "unchecked"
+   },
+   {
+    "text_el": "Με τη δική σας γενναιότητα και προσπάθεια θα επιτύχετε στους στόχους σας.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Επίσης, το λιοντάρι μπορεί να δείχνει ένα άτομο με το ζώδιο του Λέοντα.",
+    "source": "myastro",
+    "tone": "neutral"
+   }
+  ]
+ },
+ {
+  "id": "wolf",
+  "name_el": "Λύκος",
+  "name_en": "Wolf",
+  "visual": "lean dog-like animal, pointed ears, tail hanging low",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "dog",
+   "fox"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Ζήλια, εγωισμός.",
+    "source": "myastro",
+    "tone": "negative"
+   },
+   {
+    "text_el": "Θα προκληθείς ή θα προδοθείς από κάποιον.",
+    "source": "myastro",
+    "tone": "negative"
+   }
+  ]
+ },
+ {
+  "id": "monkey",
+  "name_el": "Μαϊμού",
+  "name_en": "Monkey",
+  "visual": "crouching figure with long arms and a long thin tail",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "man",
+   "cat"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Άνθρωπος κόλακας και «ανακατωσούρας».",
+    "source": "myastro",
+    "tone": "negative"
+   },
+   {
+    "text_el": "Κάποιος θα προσπαθήσει να σε ξεγελάσει.",
+    "source": "myastro",
+    "tone": "negative"
+   },
+   {
+    "text_el": "Κρυφός εχθρός, κάποιος που σε ζηλεύει ή άτομο που προσπαθεί να σε εκμεταλλευτεί.",
+    "source": "myastro",
+    "tone": "negative"
+   }
+  ]
+ },
+ {
+  "id": "bee",
+  "name_el": "Μέλισσα",
+  "name_en": "Bee",
+  "visual": "small oval body with two pairs of wings",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "fly",
+   "insect",
+   "butterfly"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Κοινωνική επιτυχία, καλές ειδήσεις.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Σκληρή δουλειά που αποδίδει καρπούς, ευόδωση των κόπων σου.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Κοντά στο χερούλι του φλιτζανιού, σημαίνει συνάθροιση φίλων.",
+    "source": "myastro",
+    "tone": "positive",
+    "zones": [
+     "handle"
+    ]
+   },
+   {
+    "text_el": "Σμήνος από μέλισσες σημαίνει επιτυχία σε κοινό.",
+    "source": "myastro",
+    "tone": "positive",
+    "attribute": "several"
+   },
+   {
+    "text_el": "Κυψέλη μελισσών ή μέλι σημαίνει ευημερία.",
+    "source": "myastro",
+    "tone": "positive",
+    "attribute": "unchecked"
+   }
+  ]
+ },
+ {
+  "id": "fly",
+  "name_el": "Μύγα",
+  "name_en": "Fly",
+  "visual": "tiny body with two short wings",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "bee",
+   "insect",
+   "dot"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Εκνευρισμός στο σπίτι.",
+    "source": "myastro",
+    "tone": "negative"
+   },
+   {
+    "text_el": "Ενοχλητικό άτομο.",
+    "source": "myastro",
+    "tone": "negative"
+   },
+   {
+    "text_el": "Όσο πιο πολλές μύγες, τόσο περισσότερα μικροπροβλήματα.",
+    "source": "myastro",
+    "tone": "negative",
+    "attribute": "several"
+   }
+  ]
+ },
+ {
+  "id": "ant",
+  "name_el": "Μυρμήγκι",
+  "name_en": "Ant",
+  "visual": "tiny body in three beads with thin legs",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "insect",
+   "dot",
+   "spider"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Επιτυχία μετά από επίμονη προσπάθεια.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Σκληρή δουλειά θα έχει παραγωγικό αποτέλεσμα.",
+    "source": "myastro",
+    "tone": "positive"
+   }
+  ]
+ },
+ {
+  "id": "bat",
+  "name_el": "Νυχτερίδα",
+  "name_en": "Bat",
+  "visual": "spread scalloped wings with a small body in the middle",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "bird",
+   "butterfly",
+   "umbrella"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Μια παραγωγική πολυάσχολη φάση.",
+    "source": "myastro",
+    "tone": "neutral"
+   },
+   {
+    "text_el": "Ψεύτικοι φίλοι, ταξίδι που τελειώνει με απογοήτευση.",
+    "source": "myastro",
+    "tone": "negative"
+   }
+  ]
+ },
+ {
+  "id": "vulture",
+  "name_el": "Όρνιο",
+  "name_en": "Vulture",
+  "visual": "hunched large bird with a bare bent neck",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "eagle",
+   "raven"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Απώλεια, κλοπή.",
+    "source": "myastro",
+    "tone": "negative"
+   },
+   {
+    "text_el": "Εχθρός με εξουσία.",
+    "source": "myastro",
+    "tone": "negative"
+   },
+   {
+    "text_el": "Κράτα χαμηλούς τόνους και πρόσεξε τους εχθρούς.",
+    "source": "myastro",
+    "tone": "neutral",
+    "kind": "advice"
+   }
+  ]
+ },
+ {
+  "id": "peacock",
+  "name_el": "Παγόνι",
+  "name_en": "Peacock",
+  "visual": "bird with a long trailing or wide fan-shaped tail",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "rooster",
+   "palm",
+   "shell"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Εύνοια στα οικονομικά, περηφάνια και επίδειξη.",
+    "source": "myastro",
+    "tone": "neutral"
+   },
+   {
+    "text_el": "Αν έχει ανοιχτή ουρά, δείχνει πλούτη ή κτήματα.",
+    "source": "myastro",
+    "tone": "positive",
+    "attribute": "open"
+   },
+   {
+    "text_el": "Αν περιβάλλεται από κουκίδες, δείχνει μια ζωή πολυτέλειας.",
+    "source": "myastro",
+    "tone": "positive",
+    "attribute": "dots_around"
+   },
+   {
+    "text_el": "Κοντά σε ένα κύκλο, πλούσιο γάμο ή σχέση με εύπορο άτομο.",
+    "source": "myastro",
+    "tone": "positive",
+    "attribute": "unchecked"
+   }
+  ]
+ },
+ {
+  "id": "parrot",
+  "name_el": "Παπαγάλος",
+  "name_en": "Parrot",
+  "visual": "upright bird with a thick curved beak and long straight tail",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "bird",
+   "hawk"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Προσοχή στο κουτσομπολιό.",
+    "source": "myastro",
+    "tone": "neutral",
+    "kind": "advice"
+   },
+   {
+    "text_el": "Σκάνδαλο.",
+    "source": "myastro",
+    "tone": "negative"
+   },
+   {
+    "text_el": "Ταξίδι.",
+    "source": "myastro",
+    "tone": "neutral"
+   }
+  ]
+ },
+ {
+  "id": "duck",
+  "name_el": "Πάπια",
+  "name_en": "Duck",
+  "visual": "low floating bird with a flat beak and short neck",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "goose",
+   "swan",
+   "hen"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Αφοσιωμένος σύντροφος.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Χρήμα, ιδίως αν το περιμένεις.",
+    "source": "myastro",
+    "tone": "positive"
+   }
+  ]
+ },
+ {
+  "id": "dove",
+  "name_el": "Περιστέρι",
+  "name_en": "Dove",
+  "visual": "small rounded bird with a small head and fanned tail",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "bird",
+   "hen"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Ειρήνη και αγάπη.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Καλοτυχία.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Καθισμένο, δείχνει βελτίωση σε επιχειρήσεις.",
+    "source": "myastro",
+    "tone": "positive",
+    "attribute": "sitting"
+   },
+   {
+    "text_el": "Αν πετάει, σημαντικές ειδήσεις.",
+    "source": "myastro",
+    "tone": "neutral",
+    "attribute": "flying"
+   }
+  ]
+ },
+ {
+  "id": "butterfly",
+  "name_el": "Πεταλούδα",
+  "name_en": "Butterfly",
+  "visual": "two pairs of rounded wings, symmetrical around a thin body",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "ribbon",
+   "bat",
+   "bee"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Φλερτ.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Μετάβαση, μεταμόρφωση.",
+    "source": "myastro",
+    "tone": "neutral"
+   },
+   {
+    "text_el": "Επιπολαιότητα, ασυνέπεια.",
+    "source": "myastro",
+    "tone": "negative"
+   },
+   {
+    "text_el": "Μια ασταθής φιλία ή θα πρέπει να δείξετε αποφασιστικότητα απέναντι στους άλλους.",
+    "source": "myastro",
+    "tone": "negative"
+   },
+   {
+    "text_el": "Αν περιβάλλεται από κουκκίδες, σπατάλη ή απώλεια χρημάτων.",
+    "source": "myastro",
+    "tone": "negative",
+    "attribute": "dots_around"
+   },
+   {
+    "text_el": "Καθυστερημένη ευτυχία.",
+    "source": "myastro",
+    "tone": "neutral"
+   }
+  ]
+ },
+ {
+  "id": "mouse",
+  "name_el": "Ποντίκι",
+  "name_en": "Mouse",
+  "visual": "tiny rounded body with a long thin tail",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "insect",
+   "cat"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Κλοπή.",
+    "source": "myastro",
+    "tone": "negative"
+   },
+   {
+    "text_el": "Προσοχή στις οικονομικές συμφωνίες με πίστωση.",
+    "source": "myastro",
+    "tone": "neutral",
+    "kind": "advice",
+    "restricted": "gambling"
+   }
+  ]
+ },
+ {
+  "id": "bird",
+  "name_el": "Πουλί",
+  "name_en": "Bird",
+  "visual": "small body with wings or a beak and tail; in flight often a simple V or M",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "dove",
+   "swallow",
+   "butterfly",
+   "raven"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html",
+   "https://www.oroskopos.gr/nea/kafemanteia-gia-arxarioys-18-symbola-kai-i-ermineia-toy-flitzanioy-19824"
+  ],
+  "meanings": [
+   {
+    "text_el": "Καλά νέα ή μήνυμα.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Πουλί που κάθεται, δείχνει καθυστέρηση.",
+    "source": "myastro",
+    "tone": "negative",
+    "attribute": "sitting"
+   },
+   {
+    "text_el": "Πουλί που πετάει, καλά νέα.",
+    "source": "myastro",
+    "tone": "positive",
+    "attribute": "flying"
+   },
+   {
+    "text_el": "συναρπαστικά νέα.",
+    "source": "myastro",
+    "tone": "positive",
+    "attribute": "several"
+   },
+   {
+    "text_el": "ΧαρούμεναΝέα",
+    "source": "oroskopos",
+    "tone": "positive"
+   }
+  ]
+ },
+ {
+  "id": "sheep",
+  "name_el": "Πρόβατο",
+  "name_en": "Sheep",
+  "visual": "woolly cloud-like body on short legs",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "clouds",
+   "pig",
+   "goat"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Ένα ήρεμο και ειρηνικό άτομο.",
+    "source": "myastro",
+    "tone": "neutral"
+   },
+   {
+    "text_el": "Καλή τύχη.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Μια προειδοποίηση να ελέγξεις τις παρορμήσεις σου.",
+    "source": "myastro",
+    "tone": "neutral",
+    "kind": "advice"
+   }
+  ]
+ },
+ {
+  "id": "snail",
+  "name_el": "Σαλιγκάρι",
+  "name_en": "Snail",
+  "visual": "spiral shell on a flat body with two feelers",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "shell",
+   "wheel"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Θα επιτύχεις αυτό που θέλεις, αλλά με καθυστέρηση.",
+    "source": "myastro",
+    "tone": "positive"
+   }
+  ]
+ },
+ {
+  "id": "lizard",
+  "name_el": "Σαύρα",
+  "name_en": "Lizard",
+  "visual": "slim body, four splayed legs, long tapering tail",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "crocodile",
+   "snake",
+   "dragon"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Κάποιος που γνωρίζεις σε ζηλεύει.",
+    "source": "myastro",
+    "tone": "negative"
+   }
+  ]
+ },
+ {
+  "id": "squirrel",
+  "name_el": "Σκίουρος",
+  "name_en": "Squirrel",
+  "visual": "small upright animal with a large tail curling over its back",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "fox",
+   "rabbit",
+   "question_mark"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Ευημερία μετά από δυσκολίες.",
+    "source": "myastro",
+    "tone": "positive"
+   }
+  ]
+ },
+ {
+  "id": "dog",
+  "name_el": "Σκύλος",
+  "name_en": "Dog",
+  "visual": "four-legged animal with a muzzle, ears hanging or raised, tail up",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "wolf",
+   "fox",
+   "horse"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html",
+   "https://www.oroskopos.gr/nea/kafemanteia-gia-arxarioys-18-symbola-kai-i-ermineia-toy-flitzanioy-19824"
+  ],
+  "meanings": [
+   {
+    "text_el": "Καλοί φίλοι.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Αν τρέχει, καλά νέα, ευχάριστες συναντήσεις.",
+    "source": "myastro",
+    "tone": "positive",
+    "attribute": "running"
+   },
+   {
+    "text_el": "Αν είναι κοντά στον πάτο του φλιτζανιού, κάποιος φίλος θα έχει πρόβλημα.",
+    "source": "myastro",
+    "tone": "negative",
+    "zones": [
+     "bottom"
+    ]
+   },
+   {
+    "text_el": "Αν γαυγίζει, σημαίνει φίλο ανάξιο εμπιστοσύνης.",
+    "source": "myastro",
+    "tone": "negative",
+    "attribute": "aggressive"
+   },
+   {
+    "text_el": "Αν είναι άγριος, κάποιος θα σε στενοχωρέσει με τη στάση του.",
+    "source": "myastro",
+    "tone": "negative",
+    "attribute": "aggressive"
+   },
+   {
+    "text_el": "Αληθινήφιλία",
+    "source": "oroskopos",
+    "tone": "positive"
+   }
+  ]
+ },
+ {
+  "id": "bull",
+  "name_el": "Ταύρος",
+  "name_en": "Bull",
+  "visual": "broad heavy animal, lowered head with two wide horns",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "cow",
+   "goat"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Καβγάδες, εχθρότητα.",
+    "source": "myastro",
+    "tone": "negative"
+   }
+  ]
+ },
+ {
+  "id": "snake",
+  "name_el": "Φίδι",
+  "name_en": "Snake",
+  "visual": "one long winding line, thicker at the head",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "line",
+   "rope_loop",
+   "dragon"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Κάποιος που δεν αξίζει την εμπιστοσύνη σου.",
+    "source": "myastro",
+    "tone": "negative"
+   },
+   {
+    "text_el": "Μίσος, εχθρός, συκοφαντίες εναντίον σου.",
+    "source": "myastro",
+    "tone": "negative"
+   }
+  ]
+ },
+ {
+  "id": "swallow",
+  "name_el": "Χελιδόνι",
+  "name_en": "Swallow",
+  "visual": "flying bird with a deeply forked tail and pointed wings",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "bird",
+   "arrow",
+   "hawk"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Αγάπη.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Νέα ξεκινήματα.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Αποφασιστικότητα.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Απροσδόκητα ταξίδια.",
+    "source": "myastro",
+    "tone": "positive"
+   }
+  ]
+ },
+ {
+  "id": "turtle",
+  "name_el": "Χελώνα",
+  "name_en": "Turtle",
+  "visual": "domed oval shell with small head and four short legs",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "frog",
+   "crab",
+   "hills"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Επιτυχία που θα διαρκέσει μέσα από αργές, αποφασιστικές και υπομονετικές προσπάθειες.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Κριτική.",
+    "source": "myastro",
+    "tone": "negative"
+   }
+  ]
+ },
+ {
+  "id": "goose",
+  "name_el": "Χήνα",
+  "name_en": "Goose",
+  "visual": "large bird with a long straight neck and heavy body",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "swan",
+   "duck"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Επιτυχία σε επαγγελματικό εγχείρημα.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Προσκλήσεις, απρόσμενοι επισκέπτες.",
+    "source": "myastro",
+    "tone": "positive"
+   }
+  ]
+ },
+ {
+  "id": "octopus",
+  "name_el": "Χταπόδι",
+  "name_en": "Octopus",
+  "visual": "round head with many wavy arms hanging down",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "spider",
+   "sun",
+   "tree"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Κίνδυνος.",
+    "source": "myastro",
+    "tone": "negative"
+   },
+   {
+    "text_el": "Μην κάνεις πολλά πράγματα ταυτόχρονα.",
+    "source": "myastro",
+    "tone": "neutral",
+    "kind": "advice"
+   }
+  ]
+ },
+ {
+  "id": "fish",
+  "name_el": "Ψάρι",
+  "name_en": "Fish",
+  "visual": "pointed oval body with a forked or triangular tail",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "dolphin",
+   "leaf",
+   "eye"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html",
+   "https://www.oroskopos.gr/nea/kafemanteia-gia-arxarioys-18-symbola-kai-i-ermineia-toy-flitzanioy-19824"
+  ],
+  "meanings": [
+   {
+    "text_el": "Καλοτυχία σε όλα τα θέματα, υγεία, πλούτος και ευτυχία.",
+    "source": "myastro",
+    "tone": "positive",
+    "restricted": "health"
+   },
+   {
+    "text_el": "Καλοτυχία σε όλα τα θέματα",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Μετάδοση γνώσης.",
+    "source": "myastro",
+    "tone": "neutral"
+   },
+   {
+    "text_el": "Ένας δάσκαλος, πιθανόν και εσύ, θα βοηθήσει με τις γνώσεις του.",
+    "source": "myastro",
+    "tone": "neutral"
+   },
+   {
+    "text_el": "Αν είναι δυο ψάρια, άτομο που ανήκει στο ζώδιο των Ιχθύων.",
+    "source": "myastro",
+    "tone": "neutral",
+    "attribute": "several"
+   },
+   {
+    "text_el": "Επαγγελματική Κατάκτηση",
+    "source": "oroskopos",
+    "tone": "positive"
+   }
+  ]
+ },
+ {
+  "id": "tree",
+  "name_el": "Δέντρο",
+  "name_en": "Tree",
+  "visual": "vertical trunk that opens into branches or a full crown",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "fir",
+   "bush",
+   "branch",
+   "mushroom"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Αλλαγές προς το καλύτερο, εκπλήρωση φιλοδοξιών.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Αν περιβάλλεται από κουκίδες, καλοτυχία που έχει σχέση με την εξοχή.",
+    "source": "myastro",
+    "tone": "positive",
+    "attribute": "dots_around"
+   },
+   {
+    "text_el": "Μόνο του, σημαίνει οικογένεια, ρίζες",
+    "source": "myastro",
+    "tone": "neutral"
+   },
+   {
+    "text_el": "Χωρίς φύλλα δείχνει οικογενειακή διαμάχη.",
+    "source": "myastro",
+    "tone": "negative",
+    "attribute": "leafless"
+   }
+  ]
+ },
+ {
+  "id": "fir",
+  "name_el": "Έλατο",
+  "name_en": "Fir tree",
+  "visual": "tall narrow triangle with jagged sides and a short trunk",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "tree",
+   "arrow",
+   "triangle"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Καλλιτεχνική επιτυχία.",
+    "source": "myastro",
+    "tone": "positive"
+   }
+  ]
+ },
+ {
+  "id": "acorn",
+  "name_el": "Βελανίδι",
+  "name_en": "Acorn",
+  "visual": "small smooth oval sitting in a rough cap",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "egg",
+   "mushroom",
+   "bell"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Ευτυχία και ικανοποίηση.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Αν είναι κοντά στο χείλος του φλιτζανιού, δείχνει επαγγελματική επιτυχία.",
+    "source": "myastro",
+    "tone": "positive",
+    "zones": [
+     "rim"
+    ]
+   },
+   {
+    "text_el": "Στον πάτο του, καλή υγεία.",
+    "source": "myastro",
+    "tone": "positive",
+    "zones": [
+     "bottom"
+    ],
+    "restricted": "health"
+   }
+  ]
+ },
+ {
+  "id": "bush",
+  "name_el": "Θάμνος",
+  "name_en": "Bush",
+  "visual": "low rounded leafy mass without a trunk",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "tree",
+   "clouds"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Νέοι φίλοι, καινούργιες ευκαιρίες.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Καλές εξελίξεις στα αισθηματικά.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Αλλά μπορεί να σημαίνει και εμπόδιο που θα ξεπεραστεί.",
+    "source": "myastro",
+    "tone": "negative"
+   },
+   {
+    "text_el": "Αν ο θάμνος έχει πολλά κλαδιά, σημαίνει ότι θα έχεις διαφορετικές επιλογές και θα κληθείς να πάρεις μια απόφαση.",
+    "source": "myastro",
+    "tone": "neutral",
+    "attribute": "unchecked"
+   }
+  ]
+ },
+ {
+  "id": "branch",
+  "name_el": "Κλαδί με φύλλα",
+  "name_en": "Branch",
+  "visual": "thin stem with side shoots or leaves, no trunk or roots",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "tree",
+   "forked_line",
+   "fern"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Γέννηση.",
+    "source": "myastro",
+    "tone": "positive",
+    "restricted": "pregnancy"
+   },
+   {
+    "text_el": "Χωρίς φύλλα, απογοήτευση.",
+    "source": "myastro",
+    "tone": "negative",
+    "attribute": "leafless"
+   }
+  ]
+ },
+ {
+  "id": "flower",
+  "name_el": "Λουλούδι",
+  "name_en": "Flower",
+  "visual": "petals around a centre, often on a stem",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "rose",
+   "daisy",
+   "sun",
+   "star"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html",
+   "https://www.oroskopos.gr/nea/kafemanteia-gia-arxarioys-18-symbola-kai-i-ermineia-toy-flitzanioy-19824"
+  ],
+  "meanings": [
+   {
+    "text_el": "Μια ευχή πραγματοποιείται.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Θα ακούσεις παινέματα και φιλοφρονήσεις.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Ευτυχία",
+    "source": "oroskopos",
+    "tone": "positive"
+   }
+  ]
+ },
+ {
+  "id": "mushroom",
+  "name_el": "Μανιτάρι",
+  "name_en": "Mushroom",
+  "visual": "wide domed cap on a short thick stem",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "umbrella",
+   "tree",
+   "hammer"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Γρήγορη εξέλιξη, επιτυχία, γονιμότητα και ανάπτυξη.",
+    "source": "myastro",
+    "tone": "positive",
+    "restricted": "pregnancy"
+   },
+   {
+    "text_el": "Γρήγορη εξέλιξη, επιτυχία",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Ευχάριστο ταξίδι με απρόσμενες εξελίξεις.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Αν είναι κοντά στο χερούλι του φλιτζανιού, δείχνει σπίτι στην εξοχή.",
+    "source": "myastro",
+    "tone": "positive",
+    "zones": [
+     "handle"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "daisy",
+  "name_el": "Μαργαρίτα",
+  "name_en": "Daisy",
+  "visual": "many thin petals in a ring around a clear round centre",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "flower",
+   "sun",
+   "wheel"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Ευτυχία στον έρωτα.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Καινούργιος έρωτας.",
+    "source": "myastro",
+    "tone": "positive"
+   }
+  ]
+ },
+ {
+  "id": "rose",
+  "name_el": "Τριαντάφυλλο",
+  "name_en": "Rose",
+  "visual": "dense layered or spiral bloom on a stem",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "flower",
+   "snail"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Θα είσαι δημοφιλής.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Καινούργιος έρωτας.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Μια αγάπη γίνεται πιο βαθιά.",
+    "source": "myastro",
+    "tone": "positive"
+   }
+  ]
+ },
+ {
+  "id": "clover",
+  "name_el": "Τριφύλλι",
+  "name_en": "Three-leaf clover",
+  "visual": "three rounded leaves joined at one point",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "four_leaf_clover",
+   "leaf",
+   "flower"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Ευημερία.",
+    "source": "myastro",
+    "tone": "positive"
+   }
+  ]
+ },
+ {
+  "id": "four_leaf_clover",
+  "name_el": "Τριφύλλι τετράφυλλο",
+  "name_en": "Four-leaf clover",
+  "visual": "four rounded or heart-shaped leaves joined at one point",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "clover",
+   "cross",
+   "butterfly"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Καλοτυχία και ευτυχής έκβαση για την οποία έχεις δουλέψει σκληρά.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Ευχή που πραγματοποιείται.",
+    "source": "myastro",
+    "tone": "positive"
+   }
+  ]
+ },
+ {
+  "id": "palm",
+  "name_el": "Φοινικιά",
+  "name_en": "Palm tree",
+  "visual": "long bare trunk with a burst of drooping leaves at the top",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "tree",
+   "umbrella",
+   "peacock"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Επιτυχία, τιμές, ευτυχία στον έρωτα.",
+    "source": "myastro",
+    "tone": "positive"
+   }
+  ]
+ },
+ {
+  "id": "fern",
+  "name_el": "Φτέρη",
+  "name_en": "Fern",
+  "visual": "curved stem with many small even leaflets on both sides",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "wings",
+   "branch",
+   "comb"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Απιστία, εραστής που απατά.",
+    "source": "myastro",
+    "tone": "negative"
+   }
+  ]
+ },
+ {
+  "id": "leaf",
+  "name_el": "Φύλλο δέντρου",
+  "name_en": "Leaf",
+  "visual": "flat pointed oval with a central vein or a short stalk",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "fish",
+   "eye",
+   "heart"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Ευημερία, καλοτυχία.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Γυρίζεις καινούργια σελίδα.",
+    "source": "myastro",
+    "tone": "neutral"
+   },
+   {
+    "text_el": "Αναπόφευκτες αλλαγές στην πορεία της ζωής.",
+    "source": "myastro",
+    "tone": "neutral"
+   }
+  ]
+ },
+ {
+  "id": "apple",
+  "name_el": "Μήλο",
+  "name_en": "Apple",
+  "visual": "round fruit with a dip at the top and a short stem",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "heart",
+   "circle",
+   "pear"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Επίτευξη γνώσης, ολοκλήρωση σπουδών, αποφοίτηση.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Επιτυχία στη δουλειά.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Δημιουργικό ή καλλιτεχνικό επίτευγμα.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Αφθονία.",
+    "source": "myastro",
+    "tone": "positive"
+   }
+  ]
+ },
+ {
+  "id": "pear",
+  "name_el": "Αχλάδι",
+  "name_en": "Pear",
+  "visual": "rounded base narrowing to a short neck with a stem",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "apple",
+   "bell",
+   "lamp"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Οικονομική άνεση, χαρά, αρμονία.",
+    "source": "myastro",
+    "tone": "positive"
+   }
+  ]
+ },
+ {
+  "id": "cherries",
+  "name_el": "Κεράσια",
+  "name_en": "Cherries",
+  "visual": "two small balls joined by thin stems",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "dot",
+   "scales",
+   "grapes"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Ευτυχισμένη ερωτική ιστορία.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Αν έχει σχέση, θα έχεις μια ευχάριστη έκπληξη.",
+    "source": "myastro",
+    "tone": "positive",
+    "attribute": "unchecked"
+   },
+   {
+    "text_el": "Αν δεν είσαι σχέση, σύντομα θα έχεις μια ευχάριστη γνωριμία.",
+    "source": "myastro",
+    "tone": "positive",
+    "attribute": "unchecked"
+   }
+  ]
+ },
+ {
+  "id": "grapes",
+  "name_el": "Σταφύλια",
+  "name_en": "Grapes",
+  "visual": "triangular cluster of many small round dots",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "dot",
+   "cherries",
+   "triangle"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Αφθονία και απολαύσεις.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Ευτυχία.",
+    "source": "myastro",
+    "tone": "positive"
+   }
+  ]
+ },
+ {
+  "id": "lily",
+  "name_el": "Κρίνο",
+  "name_en": "Lily",
+  "visual": "trumpet-shaped bloom with curled pointed petals",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "flower",
+   "glass"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Θηλυκότητα.",
+    "source": "myastro",
+    "tone": "neutral"
+   },
+   {
+    "text_el": "Ερωτευμένη γυναίκα.",
+    "source": "myastro",
+    "tone": "neutral"
+   }
+  ]
+ },
+ {
+  "id": "bouquet",
+  "name_el": "Ανθοδέσμη",
+  "name_en": "Bouquet",
+  "visual": "several blooms gathered on stems that meet at one point",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "flower",
+   "tree",
+   "broom"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Αγάπη και ευτυχία.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Ρομαντικό ενδιαφέρον.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Εκτίμηση για τη δουλειά ή τα ταλέντα σου.",
+    "source": "myastro",
+    "tone": "positive"
+   }
+  ]
+ },
+ {
+  "id": "wreath",
+  "name_el": "Στεφάνι λουλουδιών",
+  "name_en": "Wreath",
+  "visual": "ring made of leaves or flowers, uneven outline",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "circle",
+   "ring"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Ευτυχία καθ’ οδόν.",
+    "source": "myastro",
+    "tone": "positive"
+   }
+  ]
+ },
+ {
+  "id": "angel",
+  "name_el": "Άγγελος",
+  "name_en": "Angel",
+  "visual": "human figure with two wings, sometimes a halo",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "bird",
+   "woman",
+   "butterfly"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html",
+   "https://www.oroskopos.gr/nea/kafemanteia-gia-arxarioys-18-symbola-kai-i-ermineia-toy-flitzanioy-19824"
+  ],
+  "meanings": [
+   {
+    "text_el": "Σημαίνει πως θα έχετε καλά νέα.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Επίσης, έχετε ισχυρή προστασία και κάποιος σας βοηθά να μην σας συμβεί κακό.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Προστασία και καλά νέα",
+    "source": "oroskopos",
+    "tone": "positive"
+   }
+  ]
+ },
+ {
+  "id": "man",
+  "name_el": "Άντρας",
+  "name_en": "Man",
+  "visual": "standing human figure with straight outline and legs apart",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "woman",
+   "monkey",
+   "forked_line"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Επισκέπτης ανεξαρτήτως φύλου.",
+    "source": "myastro",
+    "tone": "neutral"
+   },
+   {
+    "text_el": "Αν είναι κοντά στο χερούλι, κάποιο κοντινό σου πρόσωπο.",
+    "source": "myastro",
+    "tone": "neutral",
+    "zones": [
+     "handle"
+    ]
+   },
+   {
+    "text_el": "Αν η φιγούρα είναι ξεκάθαρη, ο επισκέπτης είναι μελαχρινός.",
+    "source": "myastro",
+    "tone": "neutral",
+    "attribute": "unchecked"
+   },
+   {
+    "text_el": "Αν είναι κάπως ασαφής, θα έχει ανοιχτά χρώματα.",
+    "source": "myastro",
+    "tone": "neutral",
+    "attribute": "unchecked"
+   },
+   {
+    "text_el": "Αν έχει τεντωμένο χέρι, φέρνει δώρα.",
+    "source": "myastro",
+    "tone": "positive",
+    "attribute": "unchecked"
+   }
+  ]
+ },
+ {
+  "id": "woman",
+  "name_el": "Γυναίκα",
+  "name_en": "Woman",
+  "visual": "human figure with long hair or a wide skirt",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "man",
+   "bell",
+   "bride"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Ικανοποίηση.",
+    "source": "myastro",
+    "tone": "positive"
+   }
+  ]
+ },
+ {
+  "id": "face",
+  "name_el": "Πρόσωπο",
+  "name_en": "Face",
+  "visual": "profile with forehead, nose and chin, or a front view with eyes",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "head",
+   "owl",
+   "mountain"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Αν είναι κοντά στο χείλος ή στο χερούλι του φλιτζανιού, δείχνει υπερβολική ενδοσκόπηση.",
+    "source": "myastro",
+    "tone": "neutral",
+    "zones": [
+     "rim",
+     "handle"
+    ]
+   },
+   {
+    "text_el": "Αν αντικρίζει κάποιο άλλο σύμβολο, δείχνει τη σπουδαιότητά του.",
+    "source": "myastro",
+    "tone": "neutral",
+    "attribute": "unchecked"
+   },
+   {
+    "text_el": "Αν είναι ένα, έρχεται μια αλλαγή ή ανατροπή.",
+    "source": "myastro",
+    "tone": "neutral"
+   },
+   {
+    "text_el": "Πολλά πρόσωπα, σημαίνουν ένα πάρτι.",
+    "source": "myastro",
+    "tone": "positive",
+    "attribute": "several"
+   }
+  ]
+ },
+ {
+  "id": "head",
+  "name_el": "Κεφάλι",
+  "name_en": "Head",
+  "visual": "rounded head outline with neck, no clear features",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "face",
+   "circle",
+   "balloon"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Νέες ευκαιρίες.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Καινοτόμες ιδέες.",
+    "source": "myastro",
+    "tone": "positive"
+   }
+  ]
+ },
+ {
+  "id": "hand",
+  "name_el": "Χέρι",
+  "name_en": "Hand",
+  "visual": "palm with several fingers",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "branch",
+   "comb",
+   "palm"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Φιλία, επωφελής συνεργασία, θα δώσεις ή θα έχεις ένα χέρι βοήθειας.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Αν δείχνει προς τα πάνω, σημαίνει νέες κατευθύνσεις.",
+    "source": "myastro",
+    "tone": "neutral",
+    "attribute": "points_up"
+   },
+   {
+    "text_el": "Προς τα κάτω, σημαίνει να κινητοποιήσεις τον εαυτό σου.",
+    "source": "myastro",
+    "tone": "neutral",
+    "kind": "advice",
+    "attribute": "points_down"
+   },
+   {
+    "text_el": "Οριζόντιο, σημαίνει πως πρέπει να βοηθήσεις άλλους ή να δεχτείς τη βοήθειά τους.",
+    "source": "myastro",
+    "tone": "neutral",
+    "attribute": "points_sideways"
+   },
+   {
+    "text_el": "Αν είναι ανοιχτό, σημαίνει το κάρμα ή τη μοίρα.",
+    "source": "myastro",
+    "tone": "neutral",
+    "attribute": "open"
+   },
+   {
+    "text_el": "Κλειστό, δείχνει καβγά.",
+    "source": "myastro",
+    "tone": "negative",
+    "attribute": "closed"
+   }
+  ]
+ },
+ {
+  "id": "foot",
+  "name_el": "Πόδι",
+  "name_en": "Foot",
+  "visual": "sole outline or a leg ending in a foot",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "boot",
+   "shoe"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Κίνηση στον έρωτα, στην καριέρα ή στη διαμονή.",
+    "source": "myastro",
+    "tone": "neutral"
+   },
+   {
+    "text_el": "Μια σημαντική απόφαση.",
+    "source": "myastro",
+    "tone": "neutral"
+   }
+  ]
+ },
+ {
+  "id": "eye",
+  "name_el": "Μάτι",
+  "name_en": "Eye",
+  "visual": "pointed oval with a dot or circle inside",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "fish",
+   "leaf",
+   "ring"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Προστασία.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Ενορατική ματιά σε ένα μακροχρόνιο πρόβλημα.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Ξεπέρασμα δυσκολιών.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Δείξε όμως προσοχή, γιατί υπάρχει ζήλια και φθόνος Κάποιο κακόβουλο άτομο έχει τα μάτια του πάνω σου.",
+    "source": "myastro",
+    "tone": "negative"
+   }
+  ]
+ },
+ {
+  "id": "ear",
+  "name_el": "Αυτί",
+  "name_en": "Ear",
+  "visual": "curved C-shaped outline with an inner fold",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "crescent",
+   "shell",
+   "question_mark"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Απρόσμενα νέα.",
+    "source": "myastro",
+    "tone": "neutral"
+   },
+   {
+    "text_el": "Θα ακούσεις κάτι, προσωπικά ή από το τηλέφωνο που θα σου φανεί χρήσιμο.",
+    "source": "myastro",
+    "tone": "neutral"
+   },
+   {
+    "text_el": "Να μην πιστεύεις ό,τι σου λένε χωρίς να το εξετάζεις προηγουμένως σε βάθος.",
+    "source": "myastro",
+    "tone": "neutral",
+    "kind": "advice"
+   }
+  ]
+ },
+ {
+  "id": "baby",
+  "name_el": "Μωρό",
+  "name_en": "Baby",
+  "visual": "small figure with a large head, lying or wrapped",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "child",
+   "snail"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Εγκυμοσύνη.",
+    "source": "myastro",
+    "tone": "positive",
+    "restricted": "pregnancy"
+   },
+   {
+    "text_el": "Νέες ελπίδες.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Νέα σχέδια.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Μια σειρά από μικρές ανησυχίες.",
+    "source": "myastro",
+    "tone": "negative"
+   }
+  ]
+ },
+ {
+  "id": "child",
+  "name_el": "Παιδί",
+  "name_en": "Child",
+  "visual": "small human figure with a proportionally large head",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "man",
+   "baby"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Νέα ιδέα.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Οικογένεια.",
+    "source": "myastro",
+    "tone": "neutral"
+   }
+  ]
+ },
+ {
+  "id": "bride",
+  "name_el": "Νύφη",
+  "name_en": "Bride",
+  "visual": "woman in a long widening dress with a veil",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "woman",
+   "bell",
+   "mountain"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Αν είναι κανονικά ντυμένη, σημαίνει επερχόμενο γάμο.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Αν της λείπει το πέπλο, ο γάμος αναβάλλεται.",
+    "source": "myastro",
+    "tone": "neutral",
+    "attribute": "unchecked"
+   }
+  ]
+ },
+ {
+  "id": "rider",
+  "name_el": "Καβαλάρης",
+  "name_en": "Rider",
+  "visual": "human figure sitting on a horse",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "horse",
+   "camel"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Επείγοντα νέα, συνήθως καλά.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Γνωριμία με έναν άντρα.",
+    "source": "myastro",
+    "tone": "neutral"
+   },
+   {
+    "text_el": "Αρραβώνας.",
+    "source": "myastro",
+    "tone": "positive"
+   }
+  ]
+ },
+ {
+  "id": "devil",
+  "name_el": "Διάβολος",
+  "name_en": "Devil",
+  "visual": "human figure or head with two horns and sometimes a tail",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "bull",
+   "cat",
+   "man"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html",
+   "https://www.oroskopos.gr/nea/kafemanteia-gia-arxarioys-18-symbola-kai-i-ermineia-toy-flitzanioy-19824"
+  ],
+  "meanings": [
+   {
+    "text_el": "Κακές παρέες και επιρροές.",
+    "source": "myastro",
+    "tone": "negative"
+   },
+   {
+    "text_el": "Κίνδυνος και Δυσάρεστα Νέα",
+    "source": "oroskopos",
+    "tone": "negative"
+   }
+  ]
+ },
+ {
+  "id": "mermaid",
+  "name_el": "Γοργόνα",
+  "name_en": "Mermaid",
+  "visual": "woman's upper body that ends in a fish tail",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "fish",
+   "woman"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Πειρασμός.",
+    "source": "myastro",
+    "tone": "negative"
+   },
+   {
+    "text_el": "Μια προσφορά που δεν είναι αυτό που φαίνεται.",
+    "source": "myastro",
+    "tone": "negative"
+   }
+  ]
+ },
+ {
+  "id": "king",
+  "name_el": "Βασιλιάς",
+  "name_en": "King",
+  "visual": "human figure or head wearing a crown",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "crown",
+   "man"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Ένας ισχυρός σύμμαχος.",
+    "source": "myastro",
+    "tone": "positive"
+   }
+  ]
+ },
+ {
+  "id": "priest",
+  "name_el": "Παπάς",
+  "name_en": "Priest",
+  "visual": "robed figure with a tall flat hat and often a beard",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "man",
+   "bride",
+   "column"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Αν κρατά σταυρό, προοιωνίζει σοβαρό θέμα υγείας.",
+    "source": "myastro",
+    "tone": "negative",
+    "restricted": "health"
+   },
+   {
+    "text_el": "Αν βρίσκεται στα αριστερά του φλυτζανιού, όπως το κρατάμε από το χερούλι, σημαίνει σοβαρό πρόβλημα υγείας κάποιου μακρινού συγγενή ή γνωστού μας.",
+    "source": "myastro",
+    "tone": "negative",
+    "restricted": "health"
+   },
+   {
+    "text_el": "Αν βρίσκεται στο δεξί μέρος του φλιτζανιού αφορά στενό συγγενικό ή πολύ αγαπητό μας προσώπου.",
+    "source": "myastro",
+    "tone": "negative",
+    "restricted": "health"
+   },
+   {
+    "text_el": "Αν ο ιερέας δεν κρατά σταυρό, σημαίνει ευλογία και προστασία.",
+    "source": "myastro",
+    "tone": "positive",
+    "attribute": "unchecked"
+   }
+  ]
+ },
+ {
+  "id": "wings",
+  "name_el": "Φτερούγες",
+  "name_en": "Wings",
+  "visual": "one or two feathered wings without a clear body",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "bird",
+   "butterfly",
+   "fern"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Μηνύματα.",
+    "source": "myastro",
+    "tone": "neutral"
+   },
+   {
+    "text_el": "Μην εγκλωβίζεσαι ή αυτοπεριορίζεσαι χωρίς λόγο.",
+    "source": "myastro",
+    "tone": "neutral",
+    "kind": "advice"
+   }
+  ]
+ },
+ {
+  "id": "sun",
+  "name_el": "Ήλιος",
+  "name_en": "Sun",
+  "visual": "circle with rays all around",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "star",
+   "daisy",
+   "wheel"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Μια νέα αρχή, ευτυχία, επιτυχία, δύναμη.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Όσο πιο πολλές ακτίνες φαίνονται γύρω από το ήλιο, τόσο πιο μεγάλη επιτυχία θα έχεις.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Αν το φλυτζάνι δείχνει Ήλιο που ανατέλλει, θα εκπληρωθούν αναπάντεχα οι προσδοκίες σου.",
+    "source": "myastro",
+    "tone": "positive",
+    "attribute": "unchecked"
+   }
+  ]
+ },
+ {
+  "id": "moon",
+  "name_el": "Φεγγάρι",
+  "name_en": "Moon",
+  "visual": "clean full disc or half disc without rays",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "circle",
+   "crescent"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html",
+   "https://www.oroskopos.gr/nea/kafemanteia-gia-arxarioys-18-symbola-kai-i-ermineia-toy-flitzanioy-19824"
+  ],
+  "meanings": [
+   {
+    "text_el": "Γεμάτο, δείχνει ερωτική ιστορία.",
+    "source": "myastro",
+    "tone": "positive",
+    "attribute": "full"
+   },
+   {
+    "text_el": "Μισό, καινούργια σχέδια.",
+    "source": "myastro",
+    "tone": "neutral",
+    "attribute": "half"
+   },
+   {
+    "text_el": "Αν περιβάλλεται από κουκίδες, γάμος για το χρήμα.",
+    "source": "myastro",
+    "tone": "neutral",
+    "attribute": "dots_around"
+   },
+   {
+    "text_el": "Ερωτική Ένωση / κορύφωση συναισθημάτων",
+    "source": "oroskopos",
+    "tone": "positive",
+    "attribute": "full"
+   }
+  ]
+ },
+ {
+  "id": "crescent",
+  "name_el": "Μισοφέγγαρο",
+  "name_en": "Crescent",
+  "visual": "thin curved sickle shape with two points",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "moon",
+   "sickle",
+   "ear",
+   "boat"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Ταξίδι ή και κάποια προσφορά!",
+    "source": "myastro",
+    "tone": "neutral"
+   },
+   {
+    "text_el": "Υλοποίηση κάποιου σχεδίου.",
+    "source": "myastro",
+    "tone": "positive"
+   }
+  ]
+ },
+ {
+  "id": "star",
+  "name_el": "Αστέρι",
+  "name_en": "Star",
+  "visual": "four or more points spreading from a centre",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "sun",
+   "flower",
+   "cross"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Επιτυχία, αναγνώριση και έπαινος.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Καλή υγεία, ευτυχία.",
+    "source": "myastro",
+    "tone": "positive",
+    "restricted": "health"
+   },
+   {
+    "text_el": "ευτυχία",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Ενα ευχάριστο ταξίδι θα ανοίξει νέες προοπτικές στη ζωή σου.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Πεντάκτινο αστέρι, καλοτυχία.",
+    "source": "myastro",
+    "tone": "positive",
+    "attribute": "unchecked"
+   },
+   {
+    "text_el": "Οκτάκτινο αστέρι, ατυχήματα.",
+    "source": "myastro",
+    "tone": "negative",
+    "restricted": "health"
+   }
+  ]
+ },
+ {
+  "id": "clouds",
+  "name_el": "Σύννεφα",
+  "name_en": "Clouds",
+  "visual": "soft lumpy patches without a clear edge",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "sheep",
+   "bush",
+   "sea"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Απογοητεύσεις που όμως δεν θα κρατήσουν πολύ.",
+    "source": "myastro",
+    "tone": "negative"
+   },
+   {
+    "text_el": "Μικρά και ελαφριά, σημαίνουν χαρά και αισιοδοξία.",
+    "source": "myastro",
+    "tone": "positive",
+    "attribute": "unchecked"
+   },
+   {
+    "text_el": "Βαριά, σημαίνουν θλίψη.",
+    "source": "myastro",
+    "tone": "negative",
+    "attribute": "unchecked"
+   },
+   {
+    "text_el": "Αν περιβάλλονται από κουκίδες, οικονομικό πρόβλημα που θα το ξεπεράσετε.",
+    "source": "myastro",
+    "tone": "negative",
+    "attribute": "dots_around"
+   }
+  ]
+ },
+ {
+  "id": "lightning",
+  "name_el": "Κεραυνός",
+  "name_en": "Lightning",
+  "visual": "sharp zigzag line",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "line",
+   "ladder"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Γεγονότα που θα σε εκπλήξουν.",
+    "source": "myastro",
+    "tone": "neutral"
+   },
+   {
+    "text_el": "Ξαφνικές εμπνεύσεις.",
+    "source": "myastro",
+    "tone": "positive"
+   }
+  ]
+ },
+ {
+  "id": "rainbow",
+  "name_el": "Ουράνιο τόξο",
+  "name_en": "Rainbow",
+  "visual": "several parallel curved bands forming an arch",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "arch",
+   "bridge"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Ευτυχία, ευημερία.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Μια ευχή σου θα πραγματοποιηθεί.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Εκπροσωπεί τη γέφυρα που ενώνει το παρόν με το ριζικό σου.",
+    "source": "myastro",
+    "tone": "neutral"
+   }
+  ]
+ },
+ {
+  "id": "mountain",
+  "name_el": "Βουνό",
+  "name_en": "Mountain",
+  "visual": "one or more tall peaks with a broad base",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "hills",
+   "pyramid",
+   "volcano",
+   "triangle"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html",
+   "https://www.oroskopos.gr/nea/kafemanteia-gia-arxarioys-18-symbola-kai-i-ermineia-toy-flitzanioy-19824"
+  ],
+  "meanings": [
+   {
+    "text_el": "Εμπόδιο, αλλά επιτυχία μετά από μεγάλη προσπάθεια.",
+    "source": "myastro",
+    "tone": "neutral"
+   },
+   {
+    "text_el": "Μεγάλη φιλοδοξία.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Ένας δύσκολος αλλά πραγματοποιήσιμος στόχος.",
+    "source": "myastro",
+    "tone": "neutral"
+   },
+   {
+    "text_el": "Εμπόδια",
+    "source": "oroskopos",
+    "tone": "negative"
+   }
+  ]
+ },
+ {
+  "id": "hills",
+  "name_el": "Λόφοι",
+  "name_en": "Hills",
+  "visual": "row of low rounded bumps",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "mountain",
+   "sea",
+   "camel"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Εμπόδια, ανατροπές.",
+    "source": "myastro",
+    "tone": "negative"
+   },
+   {
+    "text_el": "Μικρές προκλήσεις που θα σε βελτιώσουν.",
+    "source": "myastro",
+    "tone": "neutral"
+   }
+  ]
+ },
+ {
+  "id": "rocks",
+  "name_el": "Βράχια",
+  "name_en": "Rocks",
+  "visual": "cluster of rough angular lumps",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "mountain",
+   "clouds"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Δυσκολίες.",
+    "source": "myastro",
+    "tone": "negative"
+   }
+  ]
+ },
+ {
+  "id": "volcano",
+  "name_el": "Ηφαίστειο",
+  "name_en": "Volcano",
+  "visual": "cone with an open top and something rising from it",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "mountain",
+   "tree",
+   "fire"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html",
+   "https://www.oroskopos.gr/nea/kafemanteia-gia-arxarioys-18-symbola-kai-i-ermineia-toy-flitzanioy-19824"
+  ],
+  "meanings": [
+   {
+    "text_el": "Συναισθήματα εκτός ελέγχου.",
+    "source": "myastro",
+    "tone": "negative"
+   },
+   {
+    "text_el": "Υπάρχει ένα εμπόδιο στη ζωή σου και πρέπει να το αντιμετωπίσεις πριν δημιουργηθούν εκρηκτικές καταστάσεις.",
+    "source": "myastro",
+    "tone": "negative"
+   },
+   {
+    "text_el": "Θα χάσεις τον έλεγχο και θα εκνευριστείς",
+    "source": "oroskopos",
+    "tone": "negative"
+   }
+  ]
+ },
+ {
+  "id": "sea",
+  "name_el": "Θάλασσα",
+  "name_en": "Sea",
+  "visual": "broad even spread of grounds, smooth or with ripples",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "clouds",
+   "hills"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Το απλωμένο κατακάθι του καφέ όταν είναι λείο και ομοιόμορφο σημαίνει ήρεμη θάλασσα, οπότε σημαίνει πως θα έχετε ένα ταξίδι ή θα αντιμετωπίσετε μια δυσκολία που θα την ξεπεράσετε εύκολα.",
+    "source": "myastro",
+    "tone": "neutral",
+    "attribute": "smooth"
+   },
+   {
+    "text_el": "Αν όμως το κατακάθι έχει εξογκώματα δείχνει τρικυμία και μεγάλες δυσκολίες.",
+    "source": "myastro",
+    "tone": "negative",
+    "attribute": "rough"
+   }
+  ]
+ },
+ {
+  "id": "waterfall",
+  "name_el": "Καταρράκτης",
+  "name_en": "Waterfall",
+  "visual": "many vertical streaks falling from one edge",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "line",
+   "comb"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Σημάδι αφθονίας.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Πλούτος και ευημερία.",
+    "source": "myastro",
+    "tone": "positive"
+   }
+  ]
+ },
+ {
+  "id": "fire",
+  "name_el": "Φωτιά",
+  "name_en": "Fire",
+  "visual": "upward-pointing flickering tongues",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "tree",
+   "candle",
+   "volcano"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Πάθος, καυτά συναισθήματα",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Επιτεύγματα.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Απόφυγε τις βιαστικές και υπερβολικές αντιδράσεις.",
+    "source": "myastro",
+    "tone": "neutral",
+    "kind": "advice"
+   },
+   {
+    "text_el": "Προσοχή με ηλεκτρικές συσκευές.",
+    "source": "myastro",
+    "tone": "neutral",
+    "kind": "advice"
+   }
+  ]
+ },
+ {
+  "id": "drops",
+  "name_el": "Σταγόνες",
+  "name_en": "Drops",
+  "visual": "small teardrop shapes, rounded below and pointed above",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "dot",
+   "pear"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Δάκρυα, θλίψη.",
+    "source": "myastro",
+    "tone": "negative"
+   }
+  ]
+ },
+ {
+  "id": "shell",
+  "name_el": "Κοχύλι",
+  "name_en": "Seashell",
+  "visual": "fan with ridges or a small spiral cone",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "snail",
+   "peacock",
+   "ear"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Καλά νέα.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Θα βρεις έναν μικρό θησαυρό.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Θα σου έλθουν χρήματα που δεν περίμενες.",
+    "source": "myastro",
+    "tone": "positive"
+   }
+  ]
+ },
+ {
+  "id": "comet",
+  "name_el": "Κομήτης",
+  "name_en": "Comet",
+  "visual": "bright head or dot with one long trailing tail",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "star",
+   "arrow",
+   "mouse"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Ένας απροσδόκητος επισκέπτης.",
+    "source": "myastro",
+    "tone": "neutral"
+   },
+   {
+    "text_el": "Επίκειται μια σημαντική αλλαγή ή ένα σπουδαίο γεγονός στη ζωή σου.",
+    "source": "myastro",
+    "tone": "neutral"
+   }
+  ]
+ },
+ {
+  "id": "circle",
+  "name_el": "Κύκλος",
+  "name_en": "Circle",
+  "visual": "closed round outline, or round with a gap",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "ring",
+   "moon",
+   "wheel",
+   "wreath"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Επιτυχία.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Γάμος.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Αν συνοδεύεται από κουκίδες, μωρό.",
+    "source": "myastro",
+    "tone": "positive",
+    "restricted": "pregnancy"
+   },
+   {
+    "text_el": "Αν υπάρχουν μικρές γραμμούλες εκεί κοντά, εμπόδια στις προσπάθειές σου.",
+    "source": "myastro",
+    "tone": "negative",
+    "attribute": "unchecked"
+   },
+   {
+    "text_el": "Ολόκληρος σημαίνει ολοκλήρωση.",
+    "source": "myastro",
+    "tone": "positive",
+    "attribute": "whole"
+   },
+   {
+    "text_el": "Αν του λείπει κομμάτι, δείχνει μια προσφορά που δεν θα είναι αξιόπιστη.",
+    "source": "myastro",
+    "tone": "negative",
+    "attribute": "broken"
+   },
+   {
+    "text_el": "Αν έχει μια τελεία στη μέση, θα εκπληρωθεί η επιθυμία σου για παιδιά.",
+    "source": "myastro",
+    "tone": "positive",
+    "restricted": "pregnancy"
+   }
+  ]
+ },
+ {
+  "id": "square",
+  "name_el": "Τετράγωνο",
+  "name_en": "Square",
+  "visual": "four equal straight sides with corners",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "rectangle",
+   "box",
+   "window"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html",
+   "https://www.oroskopos.gr/nea/kafemanteia-gia-arxarioys-18-symbola-kai-i-ermineia-toy-flitzanioy-19824",
+   "https://hkafetzou.blogspot.com/2014/04/blog-post_3823.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Σύμβολο προστασίας, άνεσης, γαλήνης.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Μέσω δυσκολιών εύρεση λύσεων. Σταθεροποίηση και δομή στην σχέση, ανακατατάξεις στο σπίτι και στην οικογένεια!",
+    "source": "oroskopos",
+    "tone": "neutral"
+   },
+   {
+    "text_el": "Πολλά τετράγωνα στη σειρά είναι κλεψιά, κοιτάμε γύρω-γύρω καχύποπτα και προσεκτικά.",
+    "source": "hkafetzou",
+    "tone": "negative",
+    "attribute": "several"
+   }
+  ]
+ },
+ {
+  "id": "triangle",
+  "name_el": "Τρίγωνο",
+  "name_en": "Triangle",
+  "visual": "three straight sides with three corners",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "mountain",
+   "pyramid",
+   "arrow"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Κάτι απροσδόκητο.",
+    "source": "myastro",
+    "tone": "neutral"
+   },
+   {
+    "text_el": "Μπλέξιμο σε ερωτικό τρίγωνο.",
+    "source": "myastro",
+    "tone": "negative"
+   },
+   {
+    "text_el": "Αν είναι σε σχήμα σφήνας, κάποιο πρόσωπο στέκεται εμπόδιο στη σχέση σου.",
+    "source": "myastro",
+    "tone": "negative",
+    "attribute": "unchecked"
+   },
+   {
+    "text_el": "Αν η κορφή του είναι προς τα πάνω, δείχνει επιτυχία.",
+    "source": "myastro",
+    "tone": "positive",
+    "attribute": "points_up"
+   },
+   {
+    "text_el": "Αν είναι ανεστραμμένο, δείχνει αποτυχία.",
+    "source": "myastro",
+    "tone": "negative",
+    "attribute": "points_down"
+   }
+  ]
+ },
+ {
+  "id": "rectangle",
+  "name_el": "Ορθογώνιο",
+  "name_en": "Rectangle",
+  "visual": "four-sided shape, clearly longer than wide",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "square",
+   "door",
+   "box"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Θα αντιμετωπίσεις μια πρόκληση ή δυσκολία.",
+    "source": "myastro",
+    "tone": "negative"
+   }
+  ]
+ },
+ {
+  "id": "pentagon",
+  "name_el": "Πεντάγωνο",
+  "name_en": "Pentagon",
+  "visual": "closed shape with five sides",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "house",
+   "circle",
+   "star"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Ισορροπία του νου.",
+    "source": "myastro",
+    "tone": "positive"
+   }
+  ]
+ },
+ {
+  "id": "cross",
+  "name_el": "Σταυρός",
+  "name_en": "Cross",
+  "visual": "two straight lines crossing, upright like + or slanted like X",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "star",
+   "sword",
+   "scissors"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Θυσία, προβλήματα, κακή υγεία.",
+    "source": "myastro",
+    "tone": "negative",
+    "restricted": "health"
+   },
+   {
+    "text_el": "Θυσία, προβλήματα",
+    "source": "myastro",
+    "tone": "negative"
+   },
+   {
+    "text_el": "Μια δοκιμασία θα ξεπεραστεί.",
+    "source": "myastro",
+    "tone": "neutral"
+   },
+   {
+    "text_el": "Αν είναι μέσα σε τετράγωνο, το πρόβλημα θα αποφευχθεί.",
+    "source": "myastro",
+    "tone": "neutral",
+    "attribute": "unchecked"
+   },
+   {
+    "text_el": "Αν έχει σχήμα «Τ», δηλαδή καθαρό σχήμα κάθετου σταυρού «+», σημαίνει δόξα, αναγνώριση, ευτυχία και επιτυχία που κερδήθηκε μετά από προσπάθεια.",
+    "source": "myastro",
+    "tone": "positive",
+    "attribute": "upright"
+   },
+   {
+    "text_el": "Αν έχει σχήμα πλάγιο «Χ» και είναι ολόκληρος, αποτελεί προειδοποίηση για κάτι σχετικό με τα κοντινά του σύμβολα.",
+    "source": "myastro",
+    "tone": "negative",
+    "attribute": "diagonal"
+   },
+   {
+    "text_el": "Αν έχει σχήμα «Χ» και είναι σπασμένος, σημαίνει εμπόδια και απώλειες εν όψει.",
+    "source": "myastro",
+    "tone": "negative",
+    "attribute": "broken"
+   },
+   {
+    "text_el": "Δυο ή περισσότεροι σταυροί σημαίνουν μακροζωία.",
+    "source": "myastro",
+    "tone": "positive",
+    "attribute": "several",
+    "restricted": "health"
+   }
+  ]
+ },
+ {
+  "id": "line",
+  "name_el": "Γραμμές",
+  "name_en": "Lines",
+  "visual": "one or more thin marks: straight, wavy or slanting",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "snake",
+   "lightning",
+   "path"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html",
+   "https://hkafetzou.blogspot.com/2014/04/blog-post_3823.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Αν είναι ευθείες και καθαρές, δείχνουν πρόοδο, ταξίδια.",
+    "source": "myastro",
+    "tone": "positive",
+    "attribute": "straight"
+   },
+   {
+    "text_el": "Κυματιστές, αβεβαιότητα και απογοήτευση.",
+    "source": "myastro",
+    "tone": "negative",
+    "attribute": "wavy"
+   },
+   {
+    "text_el": "Διαγώνιες, αποτυχία σε επιχειρήσεις.",
+    "source": "myastro",
+    "tone": "negative",
+    "attribute": "diagonal"
+   },
+   {
+    "text_el": "Αν είναι ευθείες και μακριές σημαίνουν μια εύκολη χωρίς δυσκολίες ζωή.",
+    "source": "hkafetzou",
+    "tone": "positive",
+    "attribute": "straight"
+   },
+   {
+    "text_el": "Αν η ευθεία διακόπτεται με μικρές γραμμές και μοιάζει με συρματόπλεγμα τα πράγματα δυσκολεύουν",
+    "source": "hkafetzou",
+    "tone": "negative",
+    "attribute": "broken"
+   },
+   {
+    "text_el": "Οι κυματιστές γραμμές αφορούν σκαμπανεβάσματα, και απαιτείται μεγαλύτερη προσοχή.",
+    "source": "hkafetzou",
+    "tone": "neutral",
+    "attribute": "wavy"
+   }
+  ]
+ },
+ {
+  "id": "forked_line",
+  "name_el": "Γραμμή διχαλωτή",
+  "name_en": "Forked line",
+  "visual": "single line that splits in two, like a Y",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "branch",
+   "line",
+   "path"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Πρέπει να παρθούν αποφάσεις.",
+    "source": "myastro",
+    "tone": "neutral"
+   }
+  ]
+ },
+ {
+  "id": "dot",
+  "name_el": "Κουκίδα",
+  "name_en": "Dots",
+  "visual": "one or more small round specks",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "drops",
+   "insect",
+   "grapes"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Αρκετές κουκίδες σημαίνουν χρήμα.",
+    "source": "myastro",
+    "tone": "positive",
+    "attribute": "several"
+   }
+  ]
+ },
+ {
+  "id": "heart",
+  "name_el": "Καρδιά",
+  "name_en": "Heart",
+  "visual": "two rounded lobes at the top meeting in a point below",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "apple",
+   "leaf",
+   "triangle"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html",
+   "https://www.oroskopos.gr/nea/kafemanteia-gia-arxarioys-18-symbola-kai-i-ermineia-toy-flitzanioy-19824"
+  ],
+  "meanings": [
+   {
+    "text_el": "Αγάπη και γάμος.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Ένας έμπιστος φίλος.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Καλή υγεία.",
+    "source": "myastro",
+    "tone": "positive",
+    "restricted": "health"
+   },
+   {
+    "text_el": "Εμπιστοσύνη.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Ευχάριστες στιγμές με αγαπημένους.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Αγάπη και Έρωτας.",
+    "source": "oroskopos",
+    "tone": "positive"
+   }
+  ]
+ },
+ {
+  "id": "arrow",
+  "name_el": "Βέλος",
+  "name_en": "Arrow",
+  "visual": "straight shaft with a pointed head at one end",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "line",
+   "triangle",
+   "sword"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Αν δείχνει προς τα πάνω, σημαίνει καλή κατεύθυνση και απάντηση «ναι» σε κάποιο ερώτημα.",
+    "source": "myastro",
+    "tone": "positive",
+    "attribute": "points_up"
+   },
+   {
+    "text_el": "Αν δείχνει προς τα κάτω, κακή κατεύθυνση και «όχι» στο ερώτημα.",
+    "source": "myastro",
+    "tone": "negative",
+    "attribute": "points_down"
+   },
+   {
+    "text_el": "Αν δείχνει δεξιά ή αριστερά, σημαίνει πως θα πάρετε ευχάριστα νέα ή θα αποφασίσετε κάτι που θα σας βγει σε καλό.",
+    "source": "myastro",
+    "tone": "positive",
+    "attribute": "points_sideways"
+   }
+  ]
+ },
+ {
+  "id": "question_mark",
+  "name_el": "Ερωτηματικό",
+  "name_en": "Question mark",
+  "visual": "hook curving over a short stem, with a dot below",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "ear",
+   "snake"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Δισταγμός, επιφυλακτικότητα.",
+    "source": "myastro",
+    "tone": "neutral"
+   }
+  ]
+ },
+ {
+  "id": "exclamation",
+  "name_el": "Θαυμαστικό",
+  "name_en": "Exclamation mark",
+  "visual": "short vertical stroke with a dot below",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "line",
+   "candle"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Δείξε προσοχή.",
+    "source": "myastro",
+    "tone": "neutral",
+    "kind": "advice"
+   },
+   {
+    "text_el": "Πρόσεξε τις παρορμητικές πράξεις.",
+    "source": "myastro",
+    "tone": "neutral",
+    "kind": "advice"
+   }
+  ]
+ },
+ {
+  "id": "number",
+  "name_el": "Αριθμοί",
+  "name_en": "Numbers",
+  "visual": "a shape that reads clearly as a digit",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "letter",
+   "snake"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Κάθε αριθμός δείχνει σε πόσες μέρες ή εβδομάδες ή μήνες θα συμβεί κάτι.",
+    "source": "myastro",
+    "tone": "neutral"
+   },
+   {
+    "text_el": "Επίσης, οι αριθμοί μπορεί να σου χρησιμεύσουν σε τυχερά παίχνια, δοκίμασε την τύχη σου.",
+    "source": "myastro",
+    "tone": "neutral",
+    "restricted": "gambling"
+   }
+  ]
+ },
+ {
+  "id": "letter",
+  "name_el": "Αρχικά γράμματα",
+  "name_en": "Letters",
+  "visual": "a shape that reads clearly as a letter",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "number",
+   "cross"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Συνήθως είναι από ονόματα γνωστών.",
+    "source": "myastro",
+    "tone": "neutral"
+   },
+   {
+    "text_el": "Τα γράμματα αφορούν ένα άτομο του οποίου το όνομα ή το επίθετο ξεκινά από το αντίστοιχο γράμμα.",
+    "source": "myastro",
+    "tone": "neutral"
+   }
+  ]
+ },
+ {
+  "id": "hole",
+  "name_el": "Τρύπα",
+  "name_en": "Hole",
+  "visual": "sharp clear white gap inside dark grounds",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "circle",
+   "moon"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Κάτι ξαφνικό θα συμβεί στη ζωή σου, που θα αλλάξει τον τρόπο που βλέπεις τα πράγματα μέχρι τώρα.",
+    "source": "myastro",
+    "tone": "neutral"
+   }
+  ]
+ },
+ {
+  "id": "arch",
+  "name_el": "Αψίδα",
+  "name_en": "Arch",
+  "visual": "curved opening standing on two legs",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "bridge",
+   "rainbow",
+   "door",
+   "horseshoe"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html",
+   "https://hkafetzou.blogspot.com/2014/04/blog-post_3823.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Θετικό άνοιγμα ή ευκαιρία.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Ταξίδι στο εξωτερικό, ένας γάμος.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Η αψίδα είναι ένας προσωπικός θρίαμβος",
+    "source": "hkafetzou",
+    "tone": "positive"
+   }
+  ]
+ },
+ {
+  "id": "anchor",
+  "name_el": "Άγκυρα",
+  "name_en": "Anchor",
+  "visual": "vertical shaft with a ring on top and two upturned hooks below",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "arrow",
+   "cross"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Αν βρίσκεται κοντά στο χείλος του φλιτζανιού δείχνει σταθερότητα και επιτυχία στην αγάπη και στις δουλειές.",
+    "source": "myastro",
+    "tone": "positive",
+    "zones": [
+     "rim"
+    ]
+   },
+   {
+    "text_el": "Στο μέσον του φλιτζανιού, θα έχετε ταξίδι με καλά αποτελέσματα αν είναι επαγγελματικό ή θα διασκεδάσετε αν είναι προσωπικό.",
+    "source": "myastro",
+    "tone": "positive",
+    "zones": [
+     "walls"
+    ]
+   },
+   {
+    "text_el": "Αν είναι σπασμένη ή στον πάτο, σημαίνει ότι θα υπάρξει μια αστάθεια ή μια απογοήτευση.",
+    "source": "myastro",
+    "tone": "negative",
+    "attribute": "broken"
+   },
+   {
+    "text_el": "Αν είναι σπασμένη ή στον πάτο, σημαίνει ότι θα υπάρξει μια αστάθεια ή μια απογοήτευση.",
+    "source": "myastro",
+    "tone": "negative",
+    "zones": [
+     "bottom"
+    ]
+   },
+   {
+    "text_el": "Επίσης μπορεί να δείχνει μια δυσάρεστη κατάσταση από την οποία θέλεις να απαγκιστρωθείς.",
+    "source": "myastro",
+    "tone": "negative"
+   },
+   {
+    "text_el": "Αν δεν έχει καθαρό σχήμα, θα αντιμετωπίσετε δυσκολίες.",
+    "source": "myastro",
+    "tone": "negative",
+    "attribute": "unchecked"
+   }
+  ]
+ },
+ {
+  "id": "airplane",
+  "name_el": "Αεροπλάνο",
+  "name_en": "Airplane",
+  "visual": "long body with two straight wings and a small tail",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "bird",
+   "cross"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Ξαφνικό ταξίδι, πιθανόν με κάποιο κίνδυνο ή απλά ένας σχεδιασμός ταξιδιού.",
+    "source": "myastro",
+    "tone": "neutral"
+   },
+   {
+    "text_el": "Αν είναι στραμμένο προς τα κάτω σαν να πέφτει, ίσως να έχετε μια απογοήτευση.",
+    "source": "myastro",
+    "tone": "negative",
+    "attribute": "points_down"
+   }
+  ]
+ },
+ {
+  "id": "chain",
+  "name_el": "Αλυσίδα",
+  "name_en": "Chain",
+  "visual": "row of small linked rings",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "ring",
+   "dot",
+   "snake"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Αν είναι ακέραιη, μια υποχρέωση διεκπεραιώνεται με επιτυχία.",
+    "source": "myastro",
+    "tone": "positive",
+    "attribute": "whole"
+   },
+   {
+    "text_el": "Μπορεί επίσης να σημαίνει σοβαρή αισθηματική δέσμευση, αρραβώνα ή γάμο.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Σπασμένη, σημαίνει μπελάδες και ρήξη.",
+    "source": "myastro",
+    "tone": "negative",
+    "attribute": "broken"
+   }
+  ]
+ },
+ {
+  "id": "car",
+  "name_el": "Αυτοκίνητο",
+  "name_en": "Car",
+  "visual": "low box shape with a raised cabin and two wheels",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "boat",
+   "turtle"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Καλοτυχία.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Ταξίδι.",
+    "source": "myastro",
+    "tone": "neutral"
+   },
+   {
+    "text_el": "Αν όμως δείχνει στραπατσαρισμένο, σημαίνει μπελάδες.",
+    "source": "myastro",
+    "tone": "negative",
+    "attribute": "broken"
+   }
+  ]
+ },
+ {
+  "id": "suitcase",
+  "name_el": "Βαλίτσα",
+  "name_en": "Suitcase",
+  "visual": "rectangle with a small handle on top",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "bag",
+   "box",
+   "rectangle"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Κρυμμένα γεγονότα ή μυστικά θα αποκαλυφθούν.",
+    "source": "myastro",
+    "tone": "neutral"
+   },
+   {
+    "text_el": "Επίσης, μπορεί να αφορά τον σχεδιασμό ενός ταξιδιού ή μιας μετακόμισης.",
+    "source": "myastro",
+    "tone": "neutral"
+   }
+  ]
+ },
+ {
+  "id": "boat",
+  "name_el": "Βάρκα",
+  "name_en": "Boat",
+  "visual": "small curved hull, with or without one sail",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "ship",
+   "crescent",
+   "shoe"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Επίσκεψη από φίλο, ασφαλές καταφύγιο.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Θα βρεις το λιμάνι σου.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Ταξίδι που αξίζει τον κόπο.",
+    "source": "myastro",
+    "tone": "positive"
+   }
+  ]
+ },
+ {
+  "id": "ship",
+  "name_el": "Πλοίο",
+  "name_en": "Ship",
+  "visual": "large hull with several masts, sails or a funnel",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "boat",
+   "castle"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Ξαφνικό ταξίδι, πιθανόν με δυσκολίες.",
+    "source": "myastro",
+    "tone": "neutral"
+   },
+   {
+    "text_el": "Ίσως να έχετε μια απογοήτευση.",
+    "source": "myastro",
+    "tone": "negative"
+   }
+  ]
+ },
+ {
+  "id": "book",
+  "name_el": "Βιβλίο",
+  "name_en": "Book",
+  "visual": "two joined panels like a flat V, or a thick closed rectangle",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "box",
+   "rectangle",
+   "butterfly"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Ανοιχτό δείχνει μελλοντική επιτυχία και απάντηση σε ένα ερώτημα.",
+    "source": "myastro",
+    "tone": "positive",
+    "attribute": "open"
+   },
+   {
+    "text_el": "Κλειστό, καθυστερήσεις και προβλήματα με σπουδές ή ένα ερώτημα που πρέπει να ερευνηθεί.",
+    "source": "myastro",
+    "tone": "negative",
+    "attribute": "closed"
+   }
+  ]
+ },
+ {
+  "id": "bridge",
+  "name_el": "Γέφυρα",
+  "name_en": "Bridge",
+  "visual": "horizontal band joining two sides over one or more arches",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "arch",
+   "rainbow",
+   "ladder"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Ένα γεγονός ή πρόσωπο σου αλλάζει τη ζωή.",
+    "source": "myastro",
+    "tone": "neutral"
+   },
+   {
+    "text_el": "Μια ευκαιρία για επιτυχία.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Μια περίοδος δυσκολιών.",
+    "source": "myastro",
+    "tone": "negative"
+   },
+   {
+    "text_el": "Αν η άλλη πλευρά της είναι καθαρή, οι δυσκολίες θα ξεπεραστούν.",
+    "source": "myastro",
+    "tone": "positive",
+    "attribute": "unchecked"
+   }
+  ]
+ },
+ {
+  "id": "ring",
+  "name_el": "Δαχτυλίδι",
+  "name_en": "Ring",
+  "visual": "clean round band with an empty centre, sometimes a stone on top",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "circle",
+   "wreath",
+   "wheel"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html",
+   "https://www.oroskopos.gr/nea/kafemanteia-gia-arxarioys-18-symbola-kai-i-ermineia-toy-flitzanioy-19824"
+  ],
+  "meanings": [
+   {
+    "text_el": "Ολοκλήρωση.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Αν είναι κοντά στο χείλος του φλιτζανιού, γάμος.",
+    "source": "myastro",
+    "tone": "positive",
+    "zones": [
+     "rim"
+    ]
+   },
+   {
+    "text_el": "Κοντά στο μέσον του, πρόταση γάμου.",
+    "source": "myastro",
+    "tone": "neutral",
+    "zones": [
+     "walls"
+    ]
+   },
+   {
+    "text_el": "Κοντά στον πάτο του, μακροχρόνια σχέση χωρίς γάμο.",
+    "source": "myastro",
+    "tone": "neutral",
+    "zones": [
+     "bottom"
+    ]
+   },
+   {
+    "text_el": "Ολόκληρος κύκλος, ευτυχισμένος γάμος.",
+    "source": "myastro",
+    "tone": "positive",
+    "attribute": "whole"
+   },
+   {
+    "text_el": "Σπασμένος κύκλος ή ένας σταυρός κοντά του, διάλυση σχέσης ή διαζύγιο.",
+    "source": "myastro",
+    "tone": "negative",
+    "attribute": "broken",
+    "restricted": "legal"
+   },
+   {
+    "text_el": "Δυο δαχτυλίδια δείχνουν σχέδια που πετυχαίνουν.",
+    "source": "myastro",
+    "tone": "positive",
+    "attribute": "several"
+   },
+   {
+    "text_el": "Νέα Αγάπη / Σχέση, Σταθερότητα και προοπτική στα αισθηματικά",
+    "source": "oroskopos",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Καβγάς σε σχέση, απομάκρυνση σχέσης, χωρισμός",
+    "source": "oroskopos",
+    "tone": "negative",
+    "attribute": "broken"
+   }
+  ]
+ },
+ {
+  "id": "net",
+  "name_el": "Δίχτυ",
+  "name_en": "Net",
+  "visual": "crossed lines making a regular mesh",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "spider_web",
+   "fence",
+   "cage"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Παγίδες για ανυποψίαστους.",
+    "source": "myastro",
+    "tone": "negative"
+   }
+  ]
+ },
+ {
+  "id": "sickle",
+  "name_el": "Δρεπάνι",
+  "name_en": "Sickle",
+  "visual": "curved blade on a short straight handle",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "crescent",
+   "question_mark"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Απογοήτευση στον έρωτα.",
+    "source": "myastro",
+    "tone": "negative"
+   },
+   {
+    "text_el": "Κίνδυνος.",
+    "source": "myastro",
+    "tone": "negative"
+   }
+  ]
+ },
+ {
+  "id": "church",
+  "name_el": "Εκκλησία",
+  "name_en": "Church",
+  "visual": "building with a dome or tower topped by a cross",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "house",
+   "castle",
+   "tower"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Τελετή.",
+    "source": "myastro",
+    "tone": "neutral"
+   },
+   {
+    "text_el": "Απροσδόκητα χρήματα.",
+    "source": "myastro",
+    "tone": "positive"
+   }
+  ]
+ },
+ {
+  "id": "scales",
+  "name_el": "Ζυγαριά",
+  "name_en": "Scales",
+  "visual": "vertical post with a crossbar and two hanging pans",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "cross",
+   "cherries",
+   "umbrella"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Μήνυση.",
+    "source": "myastro",
+    "tone": "neutral",
+    "restricted": "legal"
+   },
+   {
+    "text_el": "Ζυγαριά που ισορροπεί δείχνει δικαιοσύνη.",
+    "source": "myastro",
+    "tone": "neutral",
+    "restricted": "legal"
+   },
+   {
+    "text_el": "Ζυγαριά που γέρνει, αδικία.",
+    "source": "myastro",
+    "tone": "negative",
+    "restricted": "legal"
+   }
+  ]
+ },
+ {
+  "id": "rope_loop",
+  "name_el": "Θηλιά",
+  "name_en": "Rope loop",
+  "visual": "line that curls back over itself into a loop",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "ring",
+   "snake",
+   "ribbon"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Αν είναι κλειστή, σημαίνει σοβαρή δέσμευση, ακόμη και γάμο ή επιτυχία σε κάτι που αναλαμβάνεις.",
+    "source": "myastro",
+    "tone": "positive",
+    "attribute": "closed"
+   },
+   {
+    "text_el": "Αν είναι σπασμένη, σημαίνει προβλήματα και ρήξεις.",
+    "source": "myastro",
+    "tone": "negative",
+    "attribute": "broken"
+   },
+   {
+    "text_el": "Παρορμητικές πράξεις μπορεί να δημιουργήσουν δυσκολίες.",
+    "source": "myastro",
+    "tone": "neutral",
+    "kind": "advice"
+   }
+  ]
+ },
+ {
+  "id": "spider_web",
+  "name_el": "Ιστός αράχνης",
+  "name_en": "Spider web",
+  "visual": "lines from one centre joined by rings",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "net",
+   "wheel",
+   "sun"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Ισχυρό σύμβολο της μοίρας.",
+    "source": "myastro",
+    "tone": "neutral"
+   },
+   {
+    "text_el": "Προσοχή στις παγίδες.",
+    "source": "myastro",
+    "tone": "neutral",
+    "kind": "advice"
+   }
+  ]
+ },
+ {
+  "id": "basket",
+  "name_el": "Καλάθι",
+  "name_en": "Basket",
+  "visual": "wide open container with an arched handle",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "bag",
+   "glass",
+   "boat"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Αν είναι γεμάτο, θα λάβεις δώρο.",
+    "source": "myastro",
+    "tone": "positive",
+    "attribute": "full"
+   },
+   {
+    "text_el": "Άδειο δείχνει ανησυχίες για τα οικονομικά.",
+    "source": "myastro",
+    "tone": "negative",
+    "attribute": "empty"
+   },
+   {
+    "text_el": "Αν βρίσκεται κοντά στο χείλος του φλιτζανιού, φανερώνει ένα μωρό.",
+    "source": "myastro",
+    "tone": "positive",
+    "zones": [
+     "rim"
+    ],
+    "restricted": "pregnancy"
+   },
+   {
+    "text_el": "Με λουλούδια, κοινωνική επιτυχία.",
+    "source": "myastro",
+    "tone": "positive",
+    "attribute": "unchecked"
+   },
+   {
+    "text_el": "Αν έχει στίγματα γύρω γύρω, έρχονται χρήματα.",
+    "source": "myastro",
+    "tone": "positive",
+    "attribute": "dots_around"
+   },
+   {
+    "text_el": "Αν είναι κοντά στον πάτο του φλιτζανιού, θα ξεπεράσεις ένα εμπόδιο ή μια δυσκολία.",
+    "source": "myastro",
+    "tone": "positive",
+    "zones": [
+     "bottom"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bell",
+  "name_el": "Καμπάνα",
+  "name_en": "Bell",
+  "visual": "dome that flares at the lower edge, with a clapper",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "hat",
+   "pear",
+   "woman"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Απροσδόκητα καλά νέα στον έρωτα ή τη δουλειά.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Να είσαι σε εγρήγορση.",
+    "source": "myastro",
+    "tone": "neutral",
+    "kind": "advice"
+   },
+   {
+    "text_el": "Κοντά στο χείλος του φλιτζανιού σημαίνει προαγωγή.",
+    "source": "myastro",
+    "tone": "positive",
+    "zones": [
+     "rim"
+    ]
+   },
+   {
+    "text_el": "Κοντά στον πάτο, άσχημα νέα.",
+    "source": "myastro",
+    "tone": "negative",
+    "zones": [
+     "bottom"
+    ]
+   },
+   {
+    "text_el": "Δύο καμπάνες, μεγάλη χαρά.",
+    "source": "myastro",
+    "tone": "positive",
+    "attribute": "several"
+   }
+  ]
+ },
+ {
+  "id": "hat",
+  "name_el": "Καπέλο",
+  "name_en": "Hat",
+  "visual": "raised crown over a flat brim",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "bell",
+   "mushroom",
+   "hills"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Κάποιοι ρόλοι θα αλλάξουν.",
+    "source": "myastro",
+    "tone": "neutral"
+   },
+   {
+    "text_el": "Επαγγελματική επιτυχία.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Νέα απασχόληση, αλλαγή.",
+    "source": "myastro",
+    "tone": "neutral"
+   },
+   {
+    "text_el": "Στραπατσαρισμένο, σημαίνει αποτυχία.",
+    "source": "myastro",
+    "tone": "negative",
+    "attribute": "broken"
+   },
+   {
+    "text_el": "Αν βρίσκεται στον πάτο του φλιτζανιού, αντίζηλος.",
+    "source": "myastro",
+    "tone": "negative",
+    "zones": [
+     "bottom"
+    ]
+   },
+   {
+    "text_el": "Στο πλάι του φλιτζανιού, διπλωματία.",
+    "source": "myastro",
+    "tone": "neutral",
+    "zones": [
+     "walls"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "chair",
+  "name_el": "Καρέκλα",
+  "name_en": "Chair",
+  "visual": "seat with a tall back and legs, like a lowercase h",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "table",
+   "letter"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Απροσδόκητος επισκέπτης.",
+    "source": "myastro",
+    "tone": "neutral"
+   },
+   {
+    "text_el": "Νέο πρόσωπο προστίθεται στην οικογένεια.",
+    "source": "myastro",
+    "tone": "positive",
+    "restricted": "pregnancy"
+   },
+   {
+    "text_el": "Αν περιβάλλεται από κουκίδες, βελτίωση στα οικονομικά.",
+    "source": "myastro",
+    "tone": "positive",
+    "attribute": "dots_around"
+   }
+  ]
+ },
+ {
+  "id": "castle",
+  "name_el": "Κάστρο",
+  "name_en": "Castle",
+  "visual": "broad building with towers and a notched top edge",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "tower",
+   "crown",
+   "house"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Απροσδόκητα έσοδα.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Οικονομικό κέρδος μέσω ενός γάμου ή μιας σχέσης.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Ισχυρός χαρακτήρας που παίρνει μια εξέχουσα θέση.",
+    "source": "myastro",
+    "tone": "neutral"
+   },
+   {
+    "text_el": "Ανοίξου λίγο, επέκτεινε τους ορίζοντές σου και θα έχεις ευκαιρίες.",
+    "source": "myastro",
+    "tone": "neutral",
+    "kind": "advice"
+   }
+  ]
+ },
+ {
+  "id": "candle",
+  "name_el": "Κερί",
+  "name_en": "Candle",
+  "visual": "thin upright stick with a small flame on top",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "lighthouse",
+   "exclamation",
+   "column"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Βοήθεια από φίλους.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Επιδίωξη γνώσης.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Εκπλήρωση μιας ευχής.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Πέφτει φως σε ένα αβέβαιο μονοπάτι.",
+    "source": "myastro",
+    "tone": "positive"
+   }
+  ]
+ },
+ {
+  "id": "key",
+  "name_el": "Κλειδί",
+  "name_en": "Key",
+  "visual": "ring at one end of a shaft, small teeth at the other",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "sword",
+   "line",
+   "arrow"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Νέες ευκαιρίες, ανοίγουν πόρτες, κάτι θετικό ανοίγει.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Μπορεί να προμηνύει επίσης μετακόμιση ή μετακίνηση σε άλλο τόπο.",
+    "source": "myastro",
+    "tone": "neutral"
+   },
+   {
+    "text_el": "Σημαίνει επίσης ότι μπορεί να κερδίσετε την καρδιά κάποιου.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Διασταυρωμένα κλειδιά σημαίνουν επιτυχία.",
+    "source": "myastro",
+    "tone": "positive",
+    "attribute": "crossed"
+   },
+   {
+    "text_el": "Δυο κλειδιά κοντά στον πάτο του φλιτζανιού σημαίνουν κλοπή ή ότι θα χάσετε χρήματα.",
+    "source": "myastro",
+    "tone": "negative",
+    "attribute": "unchecked"
+   }
+  ]
+ },
+ {
+  "id": "cage",
+  "name_el": "Κλουβί",
+  "name_en": "Cage",
+  "visual": "domed or square frame with vertical bars",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "net",
+   "fence",
+   "bell"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Εμπόδια, καβγάδες.",
+    "source": "myastro",
+    "tone": "negative"
+   },
+   {
+    "text_el": "Μια πρόταση.",
+    "source": "myastro",
+    "tone": "neutral"
+   }
+  ]
+ },
+ {
+  "id": "hourglass",
+  "name_el": "Κλεψύδρα",
+  "name_en": "Hourglass",
+  "visual": "two triangles meeting at their points",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "butterfly",
+   "ribbon",
+   "glass"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Μια απόφαση θα πρέπει να παρθεί.",
+    "source": "myastro",
+    "tone": "neutral"
+   },
+   {
+    "text_el": "Προειδοποίηση να είσαι ακριβής στα ωράριά σου.",
+    "source": "myastro",
+    "tone": "neutral",
+    "kind": "advice"
+   }
+  ]
+ },
+ {
+  "id": "column",
+  "name_el": "Κολόνα",
+  "name_en": "Column",
+  "visual": "straight thick upright with a wider top and base",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "tower",
+   "candle",
+   "tree"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Προαγωγή, επιτυχία, αλαζονεία.",
+    "source": "myastro",
+    "tone": "neutral"
+   },
+   {
+    "text_el": "Υποστηρικτικοί φίλοι.",
+    "source": "myastro",
+    "tone": "positive"
+   }
+  ]
+ },
+ {
+  "id": "box",
+  "name_el": "Κουτί",
+  "name_en": "Box",
+  "visual": "block with visible edges, lid shut or raised",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "square",
+   "suitcase",
+   "book"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Ανοιχτό, σημαίνει λύση σε αισθηματικά προβλήματα.",
+    "source": "myastro",
+    "tone": "positive",
+    "attribute": "open"
+   },
+   {
+    "text_el": "Κλειστό, δείχνει πως κάτι χαμένο θα βρεθεί.",
+    "source": "myastro",
+    "tone": "neutral",
+    "attribute": "closed"
+   }
+  ]
+ },
+ {
+  "id": "lamp",
+  "name_el": "Λάμπα",
+  "name_en": "Lamp",
+  "visual": "rounded glass or shade on a stand",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "mushroom",
+   "pear",
+   "candle"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Μια ιδέα που δεν πρέπει να αγνοήσεις.",
+    "source": "myastro",
+    "tone": "neutral"
+   },
+   {
+    "text_el": "Κοντά στο χερούλι του φλιτζανιού, σημαίνει χρήματα.",
+    "source": "myastro",
+    "tone": "positive",
+    "zones": [
+     "handle"
+    ]
+   },
+   {
+    "text_el": "Κοντά στο χείλος, γιορτή για ευχάριστο γεγονός ή ένα γάμο.",
+    "source": "myastro",
+    "tone": "positive",
+    "zones": [
+     "rim"
+    ]
+   },
+   {
+    "text_el": "Στο πλάι, προσωπική απώλεια ή μυστικά που αποκαλύπτονται.",
+    "source": "myastro",
+    "tone": "negative",
+    "zones": [
+     "walls"
+    ]
+   },
+   {
+    "text_el": "Στον πάτο, αναβολή ενός κοινωνικού γεγονότος.",
+    "source": "myastro",
+    "tone": "negative",
+    "zones": [
+     "bottom"
+    ]
+   },
+   {
+    "text_el": "Δύο λάμπες δείχνουν δυο γάμους.",
+    "source": "myastro",
+    "tone": "neutral",
+    "attribute": "several"
+   }
+  ]
+ },
+ {
+  "id": "knife",
+  "name_el": "Μαχαίρι",
+  "name_en": "Knife",
+  "visual": "narrow blade with one pointed end and a short handle",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "sword",
+   "line",
+   "wings"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html",
+   "https://www.oroskopos.gr/nea/kafemanteia-gia-arxarioys-18-symbola-kai-i-ermineia-toy-flitzanioy-19824"
+  ],
+  "meanings": [
+   {
+    "text_el": "Παρορμητικότητα, κίνδυνος εν όψει, εχθροί.",
+    "source": "myastro",
+    "tone": "negative"
+   },
+   {
+    "text_el": "Πρόσεχε την κακογλωσσιά και κράτησε τη γλώσσα σου.",
+    "source": "myastro",
+    "tone": "neutral",
+    "kind": "advice"
+   },
+   {
+    "text_el": "Μην αποκαλύπτεις προσωπικές πληροφορίες.",
+    "source": "myastro",
+    "tone": "neutral",
+    "kind": "advice"
+   },
+   {
+    "text_el": "Προσοχή σε πισώπλατα μαχαιρώματα από άτομα που θεωρείς φίλους.",
+    "source": "myastro",
+    "tone": "neutral",
+    "kind": "advice"
+   },
+   {
+    "text_el": "Ρήξη σε σχέσεις.",
+    "source": "myastro",
+    "tone": "negative"
+   },
+   {
+    "text_el": "Οριστική ρήξη αν το μαχαίρι είναι όρθιο.",
+    "source": "myastro",
+    "tone": "negative",
+    "attribute": "upright"
+   },
+   {
+    "text_el": "Αν είαι στραμένο προς τα κάτω, θα χάσεις σε μια διαμάχη.",
+    "source": "myastro",
+    "tone": "negative",
+    "attribute": "points_down"
+   },
+   {
+    "text_el": "Αν βρίσκεται κοντά στο χερούλι του φλιτζανιού, σημαίνει χωρισμό, διαζύγιο.",
+    "source": "myastro",
+    "tone": "negative",
+    "zones": [
+     "handle"
+    ],
+    "restricted": "legal"
+   },
+   {
+    "text_el": "Στον πάτο, μηνύσεις και εμπλοκές με τον νόμο.",
+    "source": "myastro",
+    "tone": "negative",
+    "zones": [
+     "bottom"
+    ],
+    "restricted": "legal"
+   },
+   {
+    "text_el": "Μαχαίρια που διασταυρώνονται σημαίνουν διαφωνίες και καβγάδες.",
+    "source": "myastro",
+    "tone": "negative",
+    "attribute": "crossed"
+   },
+   {
+    "text_el": "Διαφωνία, αντίθεση , καβγάς και χωρισμός με φιλικό πρόσωπο",
+    "source": "oroskopos",
+    "tone": "negative"
+   }
+  ]
+ },
+ {
+  "id": "mask",
+  "name_el": "Μάσκα",
+  "name_en": "Mask",
+  "visual": "face shape with empty eye holes and no neck",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "face",
+   "owl"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Εξαπάτηση.",
+    "source": "myastro",
+    "tone": "negative"
+   },
+   {
+    "text_el": "Μυστικό που πρέπει να κρατηθεί.",
+    "source": "myastro",
+    "tone": "neutral"
+   }
+  ]
+ },
+ {
+  "id": "balloon",
+  "name_el": "Μπαλόνι",
+  "name_en": "Balloon",
+  "visual": "round or pear shape with a thin string below",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "head",
+   "pear",
+   "kite"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Μια γεμάτη κοινωνική ζωή.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Προβλήματα που θα περάσουν γρήγορα.",
+    "source": "myastro",
+    "tone": "neutral"
+   },
+   {
+    "text_el": "Αν είναι κοντά στο χερούλι του φλιτζανιού, δυσκολία να καταλήξεις κάπου.",
+    "source": "myastro",
+    "tone": "negative",
+    "zones": [
+     "handle"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "boot",
+  "name_el": "Μπότα",
+  "name_en": "Boot",
+  "visual": "tall shaft bending into a foot, like an L",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "shoe",
+   "foot"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Απότομες αλλαγές.",
+    "source": "myastro",
+    "tone": "neutral"
+   },
+   {
+    "text_el": "Αν η μύτη κοιτάει αντίθετα από το χερούλι του φλιτζανιού, δυσκολίες στα εργασιακά.",
+    "source": "myastro",
+    "tone": "negative",
+    "attribute": "unchecked"
+   },
+   {
+    "text_el": "Προστασία από πόνο.",
+    "source": "myastro",
+    "tone": "positive"
+   }
+  ]
+ },
+ {
+  "id": "bottle",
+  "name_el": "Μπουκάλι",
+  "name_en": "Bottle",
+  "visual": "tall body with a narrow neck",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "column",
+   "candle",
+   "glass"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Εκρηκτική ατμόσφαιρα, χρειάζεται προσοχή.",
+    "source": "myastro",
+    "tone": "negative"
+   },
+   {
+    "text_el": "Μην κακομαθαίνεις υπερβολικά τον εαυτό σου.",
+    "source": "myastro",
+    "tone": "neutral",
+    "kind": "advice"
+   },
+   {
+    "text_el": "Ευχαρίστηση.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Παραπάνω από ένα μπουκάλια δείχνουν αρρώστια.",
+    "source": "myastro",
+    "tone": "negative",
+    "attribute": "several",
+    "restricted": "health"
+   }
+  ]
+ },
+ {
+  "id": "music_notes",
+  "name_el": "Νότες",
+  "name_en": "Music notes",
+  "visual": "small ovals on stems, sometimes joined by a bar",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "cherries",
+   "flag"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Καλοτυχία, απόλαυση, διασκέδαση.",
+    "source": "myastro",
+    "tone": "positive"
+   }
+  ]
+ },
+ {
+  "id": "sword",
+  "name_el": "Ξίφος",
+  "name_en": "Sword",
+  "visual": "long straight blade with a crossbar near the handle",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "knife",
+   "cross",
+   "arrow"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Απογοήτευση, καβγάδες.",
+    "source": "myastro",
+    "tone": "negative"
+   }
+  ]
+ },
+ {
+  "id": "umbrella",
+  "name_el": "Ομπρέλα",
+  "name_en": "Umbrella",
+  "visual": "wide dome over a thin hooked stick",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "mushroom",
+   "palm",
+   "bat"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Ένας καινούργιος εραστής.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Ενοχλήσεις.",
+    "source": "myastro",
+    "tone": "negative"
+   },
+   {
+    "text_el": "Ανάγκη για καταφύγιο.",
+    "source": "myastro",
+    "tone": "neutral"
+   },
+   {
+    "text_el": "Αν είναι ανοιχτή, βρίσκεις προστασία από κινδύνους κάθε είδους.",
+    "source": "myastro",
+    "tone": "positive",
+    "attribute": "open"
+   },
+   {
+    "text_el": "Αν είναι κλειστή, θα συναντήσεις άρνηση.",
+    "source": "myastro",
+    "tone": "negative",
+    "attribute": "closed"
+   }
+  ]
+ },
+ {
+  "id": "shoe",
+  "name_el": "Παπούτσι",
+  "name_en": "Shoe",
+  "visual": "low wedge with a heel and a rounded toe",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "boot",
+   "boat",
+   "foot"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Αλλαγή προς το καλύτερο.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Βρίσκεσαι στον σωστό δρόμο.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Δείξε επιφύλαξη στις συμβουλές να κάνεις αλλαγές.",
+    "source": "myastro",
+    "tone": "neutral",
+    "kind": "advice"
+   }
+  ]
+ },
+ {
+  "id": "window",
+  "name_el": "Παράθυρο",
+  "name_en": "Window",
+  "visual": "frame divided by a cross into panes",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "square",
+   "door",
+   "net"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Ανοιχτό σημαίνει καλοτυχία με τη βοήθεια ενός φίλου.",
+    "source": "myastro",
+    "tone": "positive",
+    "attribute": "open"
+   },
+   {
+    "text_el": "Κλειστό, απογοήτευση από ένα φίλο.",
+    "source": "myastro",
+    "tone": "negative",
+    "attribute": "closed"
+   }
+  ]
+ },
+ {
+  "id": "horseshoe",
+  "name_el": "Πέταλο",
+  "name_en": "Horseshoe",
+  "visual": "thick U shape with two ends close to each other",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "arch",
+   "crescent",
+   "ring"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Καλοτυχία.",
+    "source": "myastro",
+    "tone": "positive"
+   }
+  ]
+ },
+ {
+  "id": "door",
+  "name_el": "Πόρτα",
+  "name_en": "Door",
+  "visual": "tall rectangle with a handle dot or a gap on one side",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "rectangle",
+   "window",
+   "arch"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Έχε τον νου σου για ευκαιρίες.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Περίεργες συμπτώσεις.",
+    "source": "myastro",
+    "tone": "neutral"
+   },
+   {
+    "text_el": "Ανοιχτή, σημαίνει νέες ελπίδες.",
+    "source": "myastro",
+    "tone": "positive",
+    "attribute": "open"
+   },
+   {
+    "text_el": "Κλειστή, σημαίνει δυσκολίες.",
+    "source": "myastro",
+    "tone": "negative",
+    "attribute": "closed"
+   }
+  ]
+ },
+ {
+  "id": "glass",
+  "name_el": "Ποτήρι",
+  "name_en": "Drinking glass",
+  "visual": "open cup shape, sometimes on a stem",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "hourglass",
+   "lily",
+   "basket"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Ακεραιότητα.",
+    "source": "myastro",
+    "tone": "neutral"
+   },
+   {
+    "text_el": "Γιορτές, πάρτι, κοινωνικές εκδηλώσεις.",
+    "source": "myastro",
+    "tone": "positive"
+   }
+  ]
+ },
+ {
+  "id": "pyramid",
+  "name_el": "Πυραμίδα",
+  "name_en": "Pyramid",
+  "visual": "regular triangle with a wide base and sharp peak",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "triangle",
+   "mountain"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Ακλόνητη επιτυχία.",
+    "source": "myastro",
+    "tone": "positive"
+   }
+  ]
+ },
+ {
+  "id": "tower",
+  "name_el": "Πύργος",
+  "name_en": "Tower",
+  "visual": "tall narrow building, wider or notched at the top",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "castle",
+   "column",
+   "lighthouse"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Ευκαιρία.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Κίνδυνος να απογοητευτείς.",
+    "source": "myastro",
+    "tone": "negative"
+   },
+   {
+    "text_el": "Οικονομική ευημερία μέσα σε ένα γάμο.",
+    "source": "myastro",
+    "tone": "positive"
+   }
+  ]
+ },
+ {
+  "id": "flag",
+  "name_el": "Σημαία",
+  "name_en": "Flag",
+  "visual": "upright pole with a rectangle or triangle flying to one side",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "axe",
+   "music_notes",
+   "letter"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html",
+   "https://www.oroskopos.gr/nea/kafemanteia-gia-arxarioys-18-symbola-kai-i-ermineia-toy-flitzanioy-19824"
+  ],
+  "meanings": [
+   {
+    "text_el": "Κίνδυνος εν όψει, κοίτα τα κοντινά σύμβολα στο φλυτζάνι για περισσότερες διευκρινήσεις.",
+    "source": "myastro",
+    "tone": "negative"
+   },
+   {
+    "text_el": "Πιθανόν κάποιος από τους φίλους σου να αποδειχθεί αναξιόπιστος.",
+    "source": "myastro",
+    "tone": "negative"
+   },
+   {
+    "text_el": "Πρόσεξε περισσότερο τα κεκτημένα σου και την επιχείρηση ή και την δουλειά σου!",
+    "source": "oroskopos",
+    "tone": "neutral",
+    "kind": "advice"
+   },
+   {
+    "text_el": "Κάποιος κίνδυνος θα παρουσιαστεί.",
+    "source": "oroskopos",
+    "tone": "negative"
+   }
+  ]
+ },
+ {
+  "id": "ladder",
+  "name_el": "Σκάλα",
+  "name_en": "Ladder or stairs",
+  "visual": "two rails joined by even rungs, or a stepped edge",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "bridge",
+   "lightning",
+   "net"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Προαγωγή ή άνοδος στο εργασιακό περιβάλλον.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Η θέση σου θα βελτιωθεί κοινωνικά και επαγγελματικά.",
+    "source": "myastro",
+    "tone": "positive"
+   }
+  ]
+ },
+ {
+  "id": "broom",
+  "name_el": "Σκούπα",
+  "name_en": "Broom",
+  "visual": "long stick ending in a flared brush",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "tree",
+   "comb",
+   "bouquet"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Καινούργιο σπίτι.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Νέα εποχή στη ζωή σου.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Μικρές ανησυχίες φεύγουν, ψεύτικος φίλος.",
+    "source": "myastro",
+    "tone": "neutral"
+   }
+  ]
+ },
+ {
+  "id": "house",
+  "name_el": "Σπίτι",
+  "name_en": "House",
+  "visual": "square body with a pointed roof, sometimes a door",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "church",
+   "pentagon",
+   "castle"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html",
+   "https://hkafetzou.blogspot.com/2014/04/blog-post_3823.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Ασφάλεια, ηρεμία.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Αρμονία και τύχη στο οικογενειακό περιβάλλον.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Ένα καλοσχηματισμένο σπιτάκι με στέγη σημαίνει πως τελικά θα εγκριθεί το στεγαστικό",
+    "source": "hkafetzou",
+    "tone": "positive",
+    "restricted": "gambling"
+   }
+  ]
+ },
+ {
+  "id": "crown",
+  "name_el": "Στέμμα",
+  "name_en": "Crown",
+  "visual": "band with a row of upward points",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "castle",
+   "hand",
+   "king"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Πρόοδος και προσωπική επέκταση.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Τιμή και αναγνώριση των ταλέντων σου.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Επιτυχία, μια ευχή πραγματοποιείται",
+    "source": "myastro",
+    "tone": "positive"
+   }
+  ]
+ },
+ {
+  "id": "hammer",
+  "name_el": "Σφυρί",
+  "name_en": "Hammer",
+  "visual": "short thick head across the end of a straight handle",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "axe",
+   "mushroom",
+   "letter"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Θα ξεπεράσεις κάποιες δυσκολίες με σκληρή δουλειά.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Δυσάρεστο εργασιακό περιβάλλον.",
+    "source": "myastro",
+    "tone": "negative"
+   },
+   {
+    "text_el": "Κάποιοι μπορεί να δείξουν ασπλαχνία απέναντι σου.",
+    "source": "myastro",
+    "tone": "negative"
+   }
+  ]
+ },
+ {
+  "id": "archery_bow",
+  "name_el": "Τόξο",
+  "name_en": "Bow",
+  "visual": "deep curve joined at the ends by a straight string",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "crescent",
+   "arch",
+   "arrow"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Κακά νέα.",
+    "source": "myastro",
+    "tone": "negative"
+   },
+   {
+    "text_el": "Κακή υγεία, ατυχήματα.",
+    "source": "myastro",
+    "tone": "negative",
+    "restricted": "health"
+   },
+   {
+    "text_el": "Τόξο και βέλος μαζί, σημαίνει σκάνδαλο, κουτσομπολιό.",
+    "source": "myastro",
+    "tone": "negative",
+    "attribute": "unchecked"
+   }
+  ]
+ },
+ {
+  "id": "table",
+  "name_el": "Τραπέζι",
+  "name_en": "Table",
+  "visual": "flat top on two or more straight legs",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "chair",
+   "bridge",
+   "letter"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Κοινωνική συγκέντρωση.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Αν περιβάλλεται από κουκίδες, συνεδρίαση για οικονομικά θέματα.",
+    "source": "myastro",
+    "tone": "neutral",
+    "attribute": "dots_around"
+   }
+  ]
+ },
+ {
+  "id": "wheel",
+  "name_el": "Τροχός",
+  "name_en": "Wheel",
+  "visual": "circle with a hub and spokes",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "sun",
+   "daisy",
+   "spider_web"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Γεγονότα έξω από τον έλεγχό σου θα αλλάξουν την κατεύθυνσή σου στη ζωή.",
+    "source": "myastro",
+    "tone": "neutral"
+   },
+   {
+    "text_el": "Ολόκληρος τροχός σημαίνει καλοτυχία, κερδισμένη επιτυχία.",
+    "source": "myastro",
+    "tone": "positive",
+    "attribute": "whole"
+   },
+   {
+    "text_el": "Σπασμένος, απογοήτευση.",
+    "source": "myastro",
+    "tone": "negative",
+    "attribute": "broken"
+   },
+   {
+    "text_el": "Αν βρίσκεται κοντά στο χείλος του φλιτζανιού, απροσδόκητα χρήματα.",
+    "source": "myastro",
+    "tone": "positive",
+    "zones": [
+     "rim"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bag",
+  "name_el": "Τσάντα",
+  "name_en": "Bag",
+  "visual": "soft rounded body with one or two handles",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "basket",
+   "suitcase"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Κέρδος.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Αν είναι στον πάτο, σημαίνει απώλεια.",
+    "source": "myastro",
+    "tone": "negative",
+    "zones": [
+     "bottom"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "axe",
+  "name_el": "Τσεκούρι",
+  "name_en": "Axe",
+  "visual": "wedge-shaped blade on one side of a straight handle",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "hammer",
+   "flag"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Δυσκολίες και προβλήματα που θα ξεπεραστούν.",
+    "source": "myastro",
+    "tone": "neutral"
+   },
+   {
+    "text_el": "Έχεις τη δύναμη να ξεπεράσεις τις δυσκολίες.",
+    "source": "myastro",
+    "tone": "positive"
+   }
+  ]
+ },
+ {
+  "id": "envelope",
+  "name_el": "Φάκελος",
+  "name_en": "Envelope",
+  "visual": "rectangle with a V-shaped fold",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "rectangle",
+   "window",
+   "book"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Καλά νέα.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Θα λάβεις ένα γράμμα ή έγγραφο που το περίμενες καιρό.",
+    "source": "myastro",
+    "tone": "positive"
+   }
+  ]
+ },
+ {
+  "id": "lighthouse",
+  "name_el": "Φάρος",
+  "name_en": "Lighthouse",
+  "visual": "tall tapering tower with rays or a lamp at the top",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "tower",
+   "candle"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Επαπειλούμενα προβλήματα, αλλά όχι απροσδόκητα.",
+    "source": "myastro",
+    "tone": "negative"
+   },
+   {
+    "text_el": "Επιτυχία με τη βοήθεια ενός φίλου.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Κατάσταση που απαιτεί την ηγεσία ή την έμπνευσή σου.",
+    "source": "myastro",
+    "tone": "neutral"
+   }
+  ]
+ },
+ {
+  "id": "ribbon",
+  "name_el": "Φιόγκος",
+  "name_en": "Ribbon bow",
+  "visual": "two loops and two tails tied in the middle",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "butterfly",
+   "hourglass",
+   "rope_loop"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Δώρο, επιτυχία, τιμές.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Εορτασμός για ένα επίτευγμα ή απλά παρεύρεση σε μια χαρούμενη συνάντηση.",
+    "source": "myastro",
+    "tone": "positive"
+   }
+  ]
+ },
+ {
+  "id": "fence",
+  "name_el": "Φράκτης",
+  "name_en": "Fence",
+  "visual": "row of upright stakes joined by horizontal bars",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "ladder",
+   "comb",
+   "crocodile"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Περιορισμός δραστηριοτήτων, μικρές ανατροπές.",
+    "source": "myastro",
+    "tone": "negative"
+   },
+   {
+    "text_el": "Μελλοντική επιτυχία.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Προσωρινοί περιορισμοί που επιβάλλεις εσύ στον εαυτό σου.",
+    "source": "myastro",
+    "tone": "neutral"
+   }
+  ]
+ },
+ {
+  "id": "nest",
+  "name_el": "Φωλιά πουλιού",
+  "name_en": "Bird's nest",
+  "visual": "shallow bowl of tangled lines, sometimes with small ovals inside",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "basket",
+   "wreath"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html",
+   "https://www.oroskopos.gr/nea/kafemanteia-gia-arxarioys-18-symbola-kai-i-ermineia-toy-flitzanioy-19824"
+  ],
+  "meanings": [
+   {
+    "text_el": "Αρμονία στο σπίτι, αγάπη.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Εγκυμοσύνη",
+    "source": "oroskopos",
+    "tone": "positive",
+    "restricted": "pregnancy"
+   }
+  ]
+ },
+ {
+  "id": "kite",
+  "name_el": "Χαρταετός",
+  "name_en": "Kite",
+  "visual": "diamond shape with a long tail",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "balloon",
+   "arrow",
+   "square"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Ευχές πραγματοποιούνται.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Μη ρισκάρεις.",
+    "source": "myastro",
+    "tone": "neutral",
+    "kind": "advice"
+   },
+   {
+    "text_el": "Σκάνδαλο.",
+    "source": "myastro",
+    "tone": "negative"
+   }
+  ]
+ },
+ {
+  "id": "comb",
+  "name_el": "Χτένα",
+  "name_en": "Comb",
+  "visual": "straight bar with a row of parallel teeth",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "fence",
+   "broom",
+   "ladder"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Εξαπάτηση, ψεύτικος φίλος.",
+    "source": "myastro",
+    "tone": "negative"
+   },
+   {
+    "text_el": "Καλό είναι να βελτιώσεις την εμφάνισή σου.",
+    "source": "myastro",
+    "tone": "neutral",
+    "kind": "advice"
+   }
+  ]
+ },
+ {
+  "id": "scissors",
+  "name_el": "Ψαλίδι",
+  "name_en": "Scissors",
+  "visual": "two crossed blades with two loops at one end",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "cross",
+   "rope_loop"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Καβγάδες στο σπίτι, χωρισμός.",
+    "source": "myastro",
+    "tone": "negative"
+   },
+   {
+    "text_el": "Καιρός να αποχωρήσεις από μια κατάσταση ή σχέση.",
+    "source": "myastro",
+    "tone": "neutral",
+    "kind": "advice"
+   }
+  ]
+ },
+ {
+  "id": "egg",
+  "name_el": "Αυγό",
+  "name_en": "Egg",
+  "visual": "smooth plain oval, one end slightly narrower",
+  "visual_basis": "editorial",
+  "lookalikes": [
+   "circle",
+   "acorn",
+   "drops"
+  ],
+  "status": "sourced",
+  "source_urls": [
+   "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html"
+  ],
+  "meanings": [
+   {
+    "text_el": "Ευημερία, επιτυχία, αύξηση, επέκταση.",
+    "source": "myastro",
+    "tone": "positive"
+   },
+   {
+    "text_el": "Όσο περισσότερα αυγά, τόσο καλύτερα.",
+    "source": "myastro",
+    "tone": "positive",
+    "attribute": "several"
+   },
+   {
+    "text_el": "Αν το αυγό είναι ολόκληρο, σημαίνει νέα ζωή, επιτυχημένο ξεκίνημα.",
+    "source": "myastro",
+    "tone": "positive",
+    "attribute": "whole"
+   },
+   {
+    "text_el": "Σπασμένο, δείχνει αποτυχία σε σχέδια ή οικονομικά προβλήματα, που όμως μπορούν να ξεπεραστούν με τη δράση.",
+    "source": "myastro",
+    "tone": "negative",
+    "attribute": "broken"
+   }
+  ]
+ },
+ {
+  "id": "path",
+  "name_el": "Δρόμος",
+  "name_en": "Path or road",
+  "visual": "two parallel lines, usually at right angles to the rim",
+  "visual_basis": "source",
+  "lookalikes": [
+   "line",
+   "ladder",
+   "forked_line"
+  ],
+  "status": "unverified",
+  "source_urls": [
+   "https://hkafetzou.blogspot.com/2014/04/blog-post_3823.html"
+  ],
+  "meanings": []
+ }
+]

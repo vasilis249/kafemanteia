@@ -27,6 +27,7 @@ Python, the Claude API with vision, key from `ANTHROPIC_API_KEY`. Model and tuna
 - When sources disagree, keep every version.
 - Tag each source: academic, book, press or popular site. Copies of one list count as one source.
 - Visual descriptions and lookalikes we write ourselves are marked `editorial`.
+- After any change to a quote or source, run `python tools/check_sources.py`.
 - A pair of neighbouring symbols has a combined meaning only if a source says so.
 
 ## Detection
@@ -81,6 +82,8 @@ kafemanteia/
   evaluate.py            metrics                                                  (Step 6)
   web.py                 labelling page (Step 6), mobile page (Step 7)
 web/                     HTML pages                                               (Steps 6-7)
+tools/check_sources.py   reopens every source page and confirms each quote            (Step 1)
+docs/shooting-guide.md   how to photograph a cup                                  (Step 1)
 eval/                    split.json, labels/, results/; photos/ is gitignored     (Step 6)
 tests/                   run with `pytest`; no API key needed
 ```

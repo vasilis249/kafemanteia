@@ -1,0 +1,80 @@
+[
+ {
+  "id": "myastro",
+  "title": "Καφεμαντεία: Τα σύμβολα και η ερμηνεία του φλιτζανιού",
+  "year": "page dated 2012",
+  "url": "https://www.myastro.gr/zodia/astrologia-zodia/kafemanteia-flitzani-mellon-symvola-kafes.html",
+  "tier": "popular site",
+  "lineage": "A",
+  "used_for": "symbols, zones, combinations",
+  "note": "Astrology site, no source named. The longest version of a widely copied list. Entries such as kangaroo, egg cup and teapot suggest that the list was partly translated from tea-leaf dictionaries (our inference, not confirmed)."
+ },
+ {
+  "id": "idiadromi",
+  "title": "Καφεμαντεία ☕ ερμηνεία συμβόλων",
+  "year": "2013",
+  "url": "https://www.i-diadromi.gr/2013/03/blog-post_5752.html",
+  "tier": "popular site",
+  "lineage": "A",
+  "copy_of": "myastro",
+  "used_for": "nothing (copy)",
+  "note": "Same list, shorter wording. 337 of 337 shared entries are identical to the list on hkafetzou. Which came first is unknown."
+ },
+ {
+  "id": "hkafetzou",
+  "title": "Το λεξικό της καφεμαντείας. Η ερμηνεία των συμβόλων.",
+  "year": "2014",
+  "url": "https://hkafetzou.blogspot.com/2014/04/blog-post_3823.html",
+  "tier": "popular site",
+  "lineage": "B",
+  "used_for": "zones, path, lines, a few symbols",
+  "note": "Only its introduction is used. That part does not appear in the lineage A list; the dictionary below it is a copy of lineage A."
+ },
+ {
+  "id": "oroskopos",
+  "title": "Καφεμαντεία για αρχάριους: 18 Σύμβολα και η ερμηνεία του φλιτζανιού",
+  "year": "2018",
+  "url": "https://www.oroskopos.gr/nea/kafemanteia-gia-arxarioys-18-symbola-kai-i-ermineia-toy-flitzanioy-19824",
+  "tier": "popular site",
+  "lineage": "C",
+  "used_for": "18 symbols"
+ },
+ {
+  "id": "athensguide",
+  "title": "Reading Greek Coffee: A cup of your life",
+  "author": "Alexia Amvrazi",
+  "url": "https://www.athensguide.com/journalists/articles/coffee.htm",
+  "tier": "press",
+  "lineage": "D",
+  "used_for": "zones",
+  "note": "Magazine-style article. It describes the Greek book \"I Tyhi Mas Sto Flitzani\" by \"Sophia\", which we could not obtain."
+ },
+ {
+  "id": "enwiki",
+  "title": "Tasseography",
+  "url": "https://en.wikipedia.org/wiki/Tasseography",
+  "tier": "popular site",
+  "lineage": "E",
+  "used_for": "comparison with the Turkish tradition only"
+ },
+ {
+  "id": "shannon2017",
+  "title": "Kafemanteia: Women Reading the Coffee Cup",
+  "author": "Laura Shannon",
+  "year": "2017",
+  "url": "https://feminismandreligion.com/2017/08/05/kafemanteia-women-reading-the-coffee-cup-by-laura-shannon/",
+  "tier": "press",
+  "lineage": "F",
+  "used_for": "context: who reads cups",
+  "note": "Based on her article in Walking the Worlds 3:2 (2017), pp. 52-68, which we could not open. No symbol meanings."
+ },
+ {
+  "id": "anthro_divination",
+  "title": "Divination (Open Encyclopedia of Anthropology)",
+  "url": "https://www.anthroencyclopedia.com/entry/divination",
+  "tier": "academic",
+  "lineage": "G",
+  "used_for": "context: time in Greek cup reading",
+  "note": "Quotes C. Nadia Seremetakis on Greek cup reading. No symbol meanings."
+ }
+]

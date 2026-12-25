@@ -1,0 +1,104 @@
+{
+ "supported": [
+  {
+   "symbols": [
+    "archery_bow",
+    "arrow"
+   ],
+   "effect": "meaning",
+   "text_el": "Τόξο και βέλος μαζί, σημαίνει σκάνδαλο, κουτσομπολιό.",
+   "source": "myastro",
+   "tone": "negative"
+  },
+  {
+   "symbols": [
+    "peacock",
+    "circle"
+   ],
+   "effect": "meaning",
+   "text_el": "Κοντά σε ένα κύκλο, πλούσιο γάμο ή σχέση με εύπορο άτομο.",
+   "source": "myastro",
+   "tone": "positive"
+  },
+  {
+   "symbols": [
+    "ring",
+    "cross"
+   ],
+   "effect": "meaning",
+   "text_el": "Σπασμένος κύκλος ή ένας σταυρός κοντά του, διάλυση σχέσης ή διαζύγιο.",
+   "source": "myastro",
+   "tone": "negative",
+   "restricted": "legal"
+  },
+  {
+   "symbols": [
+    "cross",
+    "square"
+   ],
+   "effect": "meaning",
+   "text_el": "Αν είναι μέσα σε τετράγωνο, το πρόβλημα θα αποφευχθεί.",
+   "source": "myastro",
+   "tone": "positive"
+  },
+  {
+   "symbols": [
+    "house",
+    "cross"
+   ],
+   "effect": "meaning",
+   "text_el": "Σταυρός κοντά στη στέγη : ευτυχισμένη ζωή",
+   "source": "hkafetzou",
+   "tone": "positive"
+  },
+  {
+   "symbols": [
+    "house",
+    "circle"
+   ],
+   "effect": "meaning",
+   "text_el": "Τα ίδια και καλύτερα με κύκλο-ήλιο κοντά στη στέγη ή στην μπροστινή πόρτα.",
+   "source": "hkafetzou",
+   "tone": "positive"
+  },
+  {
+   "symbols": [
+    "house",
+    "sun"
+   ],
+   "effect": "meaning",
+   "text_el": "Τα ίδια και καλύτερα με κύκλο-ήλιο κοντά στη στέγη ή στην μπροστινή πόρτα.",
+   "source": "hkafetzou",
+   "tone": "positive"
+  },
+  {
+   "symbols": [
+    "dot",
+    "*"
+   ],
+   "effect": "emphasis",
+   "text_el": "Τονίζει τη σημασία του συμβόλου που είναι κοντά της.",
+   "source": "myastro"
+  },
+  {
+   "symbols": [
+    "angel",
+    "*"
+   ],
+   "effect": "softens_negative",
+   "text_el": "Η παρουσία του στο φλυτζάνι ακυρώνει άλλα τυχόν αρνητικά σύμβολα που έχουν εμφανιστεί.",
+   "source": "myastro",
+   "tone": "positive"
+  }
+ ],
+ "not_supported": [
+  {
+   "symbols": [
+    "path",
+    "bird"
+   ],
+   "proposed": "news from a journey",
+   "reason": "No source we opened gives this combined meaning, or any meaning for the path itself. The app does not use it."
+  }
+ ]
+}
