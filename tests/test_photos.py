@@ -16,7 +16,7 @@ def as_bytes(image, fmt="JPEG", **extra):
 
 @pytest.fixture(scope="module")
 def cup():
-    return drawn_cup()
+    return drawn_cup((1200, 900))
 
 
 def problems(image, config, **extra):
@@ -58,8 +58,8 @@ def test_large_photo_is_shrunk_to_what_the_model_sees(config):
     limits = config["photos"]
     assert photos.resized_size(1920, 1080, 1568, 1568) == (1456, 819)  # examples from the API guide
     assert photos.resized_size(1075, 1520, 1568, 1568) == (924, 1307)
-    photo = photos.load("above", as_bytes(drawn_cup((4032, 3024))), limits)
-    assert photo.image.size == photos.resized_size(4032, 3024, limits["max_edge_px"], limits["max_visual_tokens"])
+    photo = photos.load("above", as_bytes(drawn_cup((2800, 2100))), limits)
+    assert photo.image.size == photos.resized_size(2800, 2100, limits["max_edge_px"], limits["max_visual_tokens"])
 
 
 def test_contrast_copy_keeps_size_and_raises_contrast(cup):
@@ -113,7 +113,7 @@ def test_check_command(cup, tmp_path, capsys):
 
 def test_turning_the_photo_keeps_it_within_the_model_limits(config):
     limits = config["photos"]
-    photo = photos.load("above", as_bytes(drawn_cup((4032, 3024), handle_clock=10)), limits)
+    photo = photos.load("above", as_bytes(drawn_cup((2800, 2100), handle_clock=10)), limits)
     photos.check_framing([photo], FakeClaude({"photos": [framing("above", "whole_cup_from_above", clock=10)]}), limits)
     size = photo.image.size
     assert size == photos.resized_size(*size, limits["max_edge_px"], limits["max_visual_tokens"])

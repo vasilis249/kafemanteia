@@ -123,6 +123,7 @@ def build_prompt(vocabulary: list[dict]) -> str:
         symbols="\n".join(
             f"- {v['id']} ({v['name']}): {v['looks_like']}. Easily confused with: "
             + ", ".join(names[x] for x in v["easily_confused_with"])
+            + (". In real cups it looked like: " + "; ".join(v["seen_as"]) if v["seen_as"] else "")
             for v in vocabulary
         ),
     )

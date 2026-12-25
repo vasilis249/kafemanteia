@@ -18,7 +18,8 @@ def test_at_least_100_sourced_symbols(kb):
 
 def test_vision_vocabulary_carries_no_meanings(kb):
     vocabulary = kb.vision_vocabulary()
-    assert {key for entry in vocabulary for key in entry} == {"id", "name", "looks_like", "easily_confused_with"}
+    assert {key for entry in vocabulary for key in entry} == {"id", "name", "looks_like", "easily_confused_with", "seen_as"}
+    assert not any(entry.pop("seen_as") for entry in vocabulary) or kb.learned  # the owner's words, may be Greek
     text = json.dumps(vocabulary, ensure_ascii=False)
     for symbol in kb.symbols.values():
         for meaning in symbol.meanings:

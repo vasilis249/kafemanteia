@@ -9,7 +9,10 @@ eval/photos/
 *.PNG
 *.heic
 *.HEIC
+*.heif
+*.HEIF
 *.webp
+*.WEBP
 
 .env
 .venv/

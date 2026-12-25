@@ -46,6 +46,9 @@ ATTRIBUTES = {
 }
 
 
+LEARNED = ROOT / "data" / "learned.json"  # from the owner's corrections, see evaluate.learn
+
+
 class Strict(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -130,6 +133,7 @@ class KnowledgeBase:
         self.zones = zones["zones"]
         self.conventions = {c["id"]: Convention(**c) for c in zones["conventions"]}
         self.zone_gaps = zones["gaps"]
+        self.learned = read("learned.json") if (folder / "learned.json").is_file() else {}
         self._check_references()
 
     def _check_references(self):
@@ -158,7 +162,8 @@ class KnowledgeBase:
 
     def vision_vocabulary(self) -> list[dict]:
         """Names and looks only. Never add meanings, tones or sources here."""
-        return [
-            {"id": s.id, "name": s.name_en, "looks_like": s.visual, "easily_confused_with": s.lookalikes}
-            for s in self.symbols.values()
-        ]
+        return [{
+            "id": s.id, "name": s.name_en, "looks_like": s.visual,
+            "easily_confused_with": list(dict.fromkeys(s.lookalikes + self.learned.get(s.id, {}).get("lookalikes", []))),
+            "seen_as": self.learned.get(s.id, {}).get("examples", []),
+        } for s in self.symbols.values()]

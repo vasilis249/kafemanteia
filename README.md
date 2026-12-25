@@ -14,8 +14,8 @@ Reads Greek coffee cups from photos and tells the drinker's fortune in the Greek
 | 3 | Pattern detection | built; **never run on a real cup yet** (needs an API key and a full photo set) |
 | 4 | Interpretation strategy | done |
 | 5 | The reading | built; **no reading by the model yet** (needs an API key) |
-| 6 | Evaluation and labelling tool | next |
-| 7 | Mobile web page | |
+| 6 | Evaluation and labelling tool | built; **no results yet**, needs your labelled cups |
+| 7 | Mobile web page | next |
 
 ## The knowledge base
 

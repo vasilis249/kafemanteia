@@ -4,6 +4,7 @@
     kafemanteia detect [FOLDER]    which shapes are in the cup? (JSON, no meanings)
     kafemanteia explain SHAPES     how the saved shapes would be scored and interpreted (no API key needed)
     kafemanteia read   [FOLDER]    the whole thing: photos in, reading out
+    kafemanteia eval ...           labels, test set, metrics (see: kafemanteia eval --help)
 """
 
 import argparse
@@ -11,7 +12,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from . import load_config, photos
+from . import evaluate, load_config, photos
 from .claude import Claude, KafemanteiaError
 from .cup import Result, see, seen_list, tell
 from .detect import Detection
@@ -187,6 +188,80 @@ def read(args, config) -> int:
     return 0
 
 
+def eval_prepare(args, config, store) -> int:
+    """Check each new cup's photos and store them the way the model will see them, so that boxes line up."""
+    claude, bad = None if args.no_framing else Claude(config), 0
+    for cup in store.cups():
+        if store.prepared(cup):
+            continue
+        print(cup)
+        ready = intake(photos.find_photos(store.cup_folder(cup))[0], config, claude, args.lang)
+        if ready:
+            photos.keep(ready, store.cup_folder(cup) / "prepared")
+        else:
+            bad += 1
+    print(f"{sum(bool(store.prepared(c)) for c in store.cups())} cups ready, {bad} need new photos.")
+    return 1 if bad else 0
+
+
+def eval_split(args, config, store) -> int:
+    test = store.draw_split(args.few)
+    print(f"Test cups, locked: {', '.join(test)}\nDo not look at the app's mistakes on them.")
+    return 0
+
+
+def eval_label(args, config, store) -> int:
+    import uvicorn
+
+    from .web import label_app
+    print(f"Open http://localhost:{args.port} (Ctrl+C to stop)")
+    uvicorn.run(label_app(store), host="127.0.0.1", port=args.port, log_level="warning")
+    return 0
+
+
+def eval_run(args, config, store) -> int:
+    folder = evaluate.run(store, args.set, config, args.max_usd)
+    print("\n" + evaluate.report(store, folder, config))
+    return 0
+
+
+def eval_report(args, config, store) -> int:
+    print(evaluate.report(store, args.results, config))
+    return 0
+
+
+def eval_learn(args, config, store) -> int:
+    learned = evaluate.learn(store, args.results, config)
+    print(f"data/learned.json now holds hints for {len(learned)} symbols. Run the dev cups again to see if they help.")
+    return 0
+
+
+def add_eval_commands(parser) -> None:
+    commands = parser.add_subparsers(required=True)
+    for name, action, text in [
+        ("prepare", eval_prepare, "1. check the photos in eval/photos/<cup>/ and store the versions to label"),
+        ("split", eval_split, "2. draw the test cups at random and lock them"),
+        ("label", eval_label, "3. open the labelling page"),
+        ("run", eval_run, "4. let the app read the labelled cups and report (costs money)"),
+        ("report", eval_report, "show the report of an earlier run"),
+        ("learn", eval_learn, "turn corrections from development cups into better hints for the vision step"),
+    ]:
+        p = commands.add_parser(name, help=text, description=text)
+        p.set_defaults(run=lambda args, config, action=action: action(args, config, evaluate.Store()))
+        p.add_argument("--lang", choices=["el", "en"], default="en")
+        if name == "prepare":
+            p.add_argument("--no-framing", action="store_true", help="only the checks that need no API key")
+        if name == "split":
+            p.add_argument("--few", action="store_true", help="draw a third of the cups although there are fewer than 30")
+        if name == "label":
+            p.add_argument("--port", type=int, default=8001)
+        if name == "run":
+            p.add_argument("--set", choices=["dev", "test"], default="dev")
+            p.add_argument("--max-usd", type=float, default=30, help="stop starting new cups after this much (default 30)")
+        if name in ("report", "learn"):
+            p.add_argument("results", type=Path, help="a folder under eval/results/")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="kafemanteia", description="Reads Greek coffee cups. For entertainment only.")
     commands = parser.add_subparsers(required=True)
@@ -212,6 +287,7 @@ def main(argv: list[str] | None = None) -> int:
     p.set_defaults(run=explain)
     for p in commands.choices.values():
         p.add_argument("--lang", choices=["el", "en"], default="el")
+    add_eval_commands(commands.add_parser("eval", help="labels, test set and metrics"))
     args = parser.parse_args(argv)
     try:
         return args.run(args, load_config())
