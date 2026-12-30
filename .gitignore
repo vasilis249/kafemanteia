@@ -22,3 +22,8 @@ __pycache__/
 
 # The one exception: a computer-rendered example, not a photo of anyone's cup.
 !app/example-cup.jpg
+
+# training files of the small network
+tools/net/*.npz
+tools/net/*.pkl
+tools/net/*.png

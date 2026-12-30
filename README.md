@@ -19,6 +19,7 @@ the quality.
 | 5 | The reading | checks and rewrite | the voice, judged by a Greek ear |
 | 6 | Evaluation | arithmetic, locking, labelling page | 30 labelled cups |
 | 7 | Phone page | in an emulated phone browser | on a real phone |
+| + | Page without a key, `scan/` | in an emulated phone browser, on one real cup | how well it names figures in real cups |
 
 ## The knowledge base
 
@@ -62,6 +63,15 @@ export ANTHROPIC_API_KEY=...    # Windows: set ANTHROPIC_API_KEY=...
 Without `FOLDER`, `read` and `check` ask for each photo. Settings are in `config.toml`.
 
 **Cost.** Each command prints about what it spent. We expect roughly $1 per cup, but this has not been measured.
+
+## The page without a key
+
+`scan/` is a page in Greek that needs no API key and no server, so it can run on GitHub Pages. A small network in the
+browser looks for 54 figures, the rules of step 4 choose the sourced meanings, and the text is put together from lines we
+wrote. The photo never leaves the phone.
+
+It is much weaker than a vision model. When it names something, it is right about half the time, so it always says how
+strong the likeness is and lets the person correct it. Numbers and limits: [docs/scan.md](docs/scan.md).
 
 ## Privacy
 

@@ -84,13 +84,24 @@ kafemanteia/
   evaluate.py            labels, locked test set, metrics, learning
   cli.py                 command line
   web.py                 servers for the two pages in web/ (index.html for phones, label.html)
+scan/                    key-free page for GitHub Pages, in Greek. No server, nothing is sent. See docs/scan.md
+  see.js                 SEEING: finds the cup, the grounds and the figures. Knows names only
+  net.bin net.json       the small network that names 54 figures, made by tools/net/
+  tell.js voice.json     INTERPRETING: the rules of strategy.py and our Greek lines (editorial)
+  data.json              made from data/ and config.toml by tools/build_scan.py. Never edit it by hand
+  page.js index.html     the page
+app/                     English customer page, separate from the rest; links to scan/
 tools/check_sources.py   reopens every source page and confirms each quote
-docs/                    shooting-guide.md, evaluation.md
+tools/build_scan.py      rebuilds scan/data.json. Run it after any change in data/, voice.json or config.toml
+tools/net/               how the network was trained and measured (needs tensorflow-cpu, which nothing else uses)
+docs/                    shooting-guide.md, evaluation.md, scan.md
 eval/                    split.json, labels/, results/; photos/ is gitignored
 tests/                   run with `pytest`; no API key needed. Drawn cups and hand-written answers only
 ```
 
 ## Still open
 
-- Nothing has run against the real API or a real cup yet. Do that before tuning anything.
+- Nothing has run against the real API yet. Do that before tuning anything.
+- The key-free page has seen one real cup, and named nothing in it. `strategy.py` and `tell.js` must stay in step
+  (`tests/test_scan.py` compares them).
 - Thresholds in `[photos]` and `[detection]` need real cups.
