@@ -19,3 +19,6 @@ eval/photos/
 __pycache__/
 *.egg-info/
 .pytest_cache/
+
+# The one exception: a computer-rendered example, not a photo of anyone's cup.
+!app/example-cup.jpg
