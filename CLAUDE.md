@@ -90,7 +90,8 @@ scan/                    key-free page for GitHub Pages, in Greek. No server, no
   tell.js voice.json     INTERPRETING: the rules of strategy.py and our Greek lines (editorial)
   data.json              made from data/ and config.toml by tools/build_scan.py. Never edit it by hand
   page.js index.html     the page
-app/                     English customer page, separate from the rest; links to scan/
+app/                     customer page in Greek and English, separate from the rest; links to scan/
+  index.html el.js       the page with its English text, and the Greek for each line of it
 tools/check_sources.py   reopens every source page and confirms each quote
 tools/build_scan.py      rebuilds scan/data.json. Run it after any change in data/, voice.json or config.toml
 tools/net/               how the network was trained and measured (needs tensorflow-cpu, which nothing else uses)

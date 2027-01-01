@@ -5,14 +5,15 @@
 <title>Coffee Fortune Reading</title>
 <meta name="claude:search" content="A coffee cup reading app, also known as tasseography, kahve falı or kafemanteia. A person photographs the grounds left in a coffee cup and gets a written fortune. It covers the history of the custom, a photo guide with an example cup, test-mode pricing, a disclaimer and support. Teal, cobalt and red, styled after Iznik porcelain.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Figtree:wght@400;500;600;700&family=GFS+Didot&family=Commissioner:wght@400;500;600;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#06262b);--ink:light-dark(#1f120c,#f3f7f6);--soft:light-dark(#57463d,#b4cbcb);--tile:light-dark(#e3f1f1,#0b363c);--line:light-dark(#b9d6d7,#1f545b);--blue:light-dark(#15438f,#a9c6ff);--teal:#075c65;--red:#c92a1e;--err:light-dark(#b3231a,#ff9d92)}
+:root{--head:"Yeseva One",Georgia,serif;--body:Figtree,system-ui,sans-serif;color-scheme:light dark;--bg:light-dark(#fff,#06262b);--ink:light-dark(#1f120c,#f3f7f6);--soft:light-dark(#57463d,#b4cbcb);--tile:light-dark(#e3f1f1,#0b363c);--line:light-dark(#b9d6d7,#1f545b);--blue:light-dark(#15438f,#a9c6ff);--teal:#075c65;--red:#c92a1e;--err:light-dark(#b3231a,#ff9d92)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root:lang(el){--head:"GFS Didot",Georgia,serif;--body:Commissioner,system-ui,sans-serif} /* the English fonts have no Greek letters */
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Yeseva One",Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--body);overflow-x:clip}
+h1,h2,h3{font-family:var(--head);font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
 h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(27px,3.4vw,38px)}h3{font-size:21px;line-height:1.2}
 p{margin:0;max-width:66ch}img{max-width:100%;height:auto;display:block}
 a{color:var(--blue)}small,.small{font-size:14px;color:var(--soft)}
@@ -23,22 +24,24 @@ a{color:var(--blue)}small,.small{font-size:14px;color:var(--soft)}
 .top{align-items:start}
 .stack{display:grid;gap:16px;align-content:start;justify-items:start}
 @media(max-width:680px){.two{grid-template-columns:minmax(0,1fr)}}
-button,.btn{font:600 17px/1.2 Figtree,system-ui,sans-serif;min-height:48px;padding:12px 22px;border-radius:999px;border:2px solid var(--blue);background:none;color:var(--blue);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button,.btn{font:600 17px/1.2 var(--body);min-height:48px;padding:12px 22px;border-radius:999px;border:2px solid var(--blue);background:none;color:var(--blue);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 .go{background:var(--red);border-color:var(--red);color:#fff!important}
 .teal .line{border-color:#fff;color:#fff}
 button:disabled{opacity:.5;cursor:default}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px}.teal :focus-visible,nav :focus-visible{outline-color:#fff}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-input,select,textarea{font:16px/1.4 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--soft);border-radius:10px;padding:11px 13px;width:100%;min-height:48px}
+input,select,textarea{font:16px/1.4 var(--body);color:var(--ink);background:var(--bg);border:1.5px solid var(--soft);border-radius:10px;padding:11px 13px;width:100%;min-height:48px}
 label{font-weight:600;display:grid;gap:6px;width:100%}
 .tick{display:flex;gap:12px;font-weight:400;align-items:flex-start}.tick input{width:24px;min-height:24px;height:24px;flex:none;margin:1px 0 0;accent-color:var(--red)}
 /* nav */
 nav{background:#063f46;color:#fff;position:sticky;top:0;z-index:5;padding:0 max(5vw,16px)}
 nav div{max-width:1180px;margin:auto;display:flex;align-items:center;gap:4px}
-nav b{font:400 20px "Yeseva One",Georgia,serif;margin-right:auto}
+nav b{font:400 20px var(--head);margin-right:auto}
 nav a{color:#fff;text-decoration:none;padding:16px 12px;font-weight:500;font-size:16px;border-bottom:4px solid transparent;text-align:center}
 nav a[aria-current]{border-color:#ff8a7d;font-weight:700}
+.sw{min-height:44px;padding:8px 16px;font-size:15px;border-color:#fff;color:#fff;margin-left:8px}.strip{display:none}
 @media(max-width:680px){
+ .strip{display:flex;align-items:center;justify-content:space-between;background:#063f46;color:#fff;padding:calc(6px + env(safe-area-inset-top,0px)) max(5vw,16px) 6px;font:400 19px var(--head)}nav .sw{display:none}
  nav{position:fixed;top:auto;bottom:0;left:0;right:0;padding:0 4px env(safe-area-inset-bottom,0px)}nav b{display:none}
  nav a{flex:1 1 auto;padding:15px 2px;font-size:14px;border-bottom:0;border-top:4px solid transparent}body{padding-bottom:60px}}
 /* cup */
@@ -52,7 +55,7 @@ nav a[aria-current]{border-color:#ff8a7d;font-weight:700}
 .hist i{color:var(--blue);font-style:normal;font-weight:600}
 ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:18px;counter-reset:s}
 ol.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px}
-ol.steps li::before{content:counter(s);font:400 22px/44px "Yeseva One",Georgia,serif;height:44px;border-radius:50%;background:var(--blue);color:var(--bg);text-align:center}
+ol.steps li::before{content:counter(s);font:400 22px/44px var(--head);height:44px;border-radius:50%;background:var(--blue);color:var(--bg);text-align:center}
 .bad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}@media(max-width:820px){.bad{grid-template-columns:repeat(2,minmax(0,1fr))}}
 figure{margin:0;display:grid;gap:8px;align-content:start}.shot{aspect-ratio:1;overflow:hidden;border-radius:12px;background:#0b7c86}.shot img{width:100%;height:100%;object-fit:cover}
 .drop{border:2.5px dashed var(--blue);border-radius:18px;padding:22px;display:grid;gap:14px;justify-items:center;text-align:center;width:100%}
@@ -60,7 +63,7 @@ figure{margin:0;display:grid;gap:8px;align-content:start}.shot{aspect-ratio:1;ov
 .sym{display:grid;gap:12px;margin:0;padding:0;list-style:none}.sym li{border-top:1.5px solid var(--line);padding-top:11px}.sym b{color:var(--blue)}
 .res{display:grid;gap:18px}.res h3{margin-bottom:4px}
 .err{color:var(--err);font-weight:600}
-.price{font:400 clamp(44px,7vw,68px)/1 "Yeseva One",Georgia,serif}
+.price{font:400 clamp(44px,7vw,68px)/1 var(--head)}
 .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}@media(max-width:820px){.plans{grid-template-columns:minmax(0,1fr)}}
 .plan{border-radius:18px;padding:26px;background:var(--tile);display:grid;gap:14px;align-content:space-between;justify-items:start}.plan.teal{background:var(--teal)}.plan>div{display:grid;gap:10px}
 details{border-top:1.5px solid var(--line);padding:4px 0;width:100%}summary{font-weight:600;padding:12px 0;cursor:pointer}details p{padding-bottom:14px}
@@ -72,8 +75,9 @@ footer ul{margin:0;padding-left:20px;display:grid;gap:8px;max-width:74ch}
 </style>
 </head>
 <body>
+<div class="strip"><span>Coffee Fortune Reading</span><button type="button" class="sw" translate="no"></button></div>
 <nav aria-label="Main"><div><b>Coffee Fortune Reading</b>
-<a href="#overview">Overview</a><a href="#photo-guide">Photo</a><a href="#reading">Reading</a><a href="#pricing">Pricing</a><a href="#support">Support</a></div></nav>
+<a href="#overview">Overview</a><a href="#photo-guide">Photo</a><a href="#reading">Reading</a><a href="#pricing">Pricing</a><a href="#support">Support</a><button type="button" class="sw" translate="no"></button></div></nav>
 
 <main>
 <section data-v="overview">
@@ -169,19 +173,27 @@ footer ul{margin:0;padding-left:20px;display:grid;gap:8px;max-width:74ch}
 <li>Don’t use a reading to make medical, legal, financial or safety decisions. Speak to a qualified professional.</li>
 <li>Readings are generated by AI from your photo, so the same cup may be read differently each time.</li></ul></div></footer>
 
+<dialog id="lg" aria-labelledby="lgh" translate="no"><div class="stack"><h2 id="lgh"><span lang="el">Διάλεξε γλώσσα</span><br><span lang="en">Choose a language</span></h2>
+<div class="row"><button type="button" class="go" data-lang="el" lang="el">Ελληνικά</button><button type="button" class="go" data-lang="en" lang="en">English</button></div></div></dialog>
+
 <dialog id="dlg" aria-labelledby="dh"><form class="stack" id="df" method="dialog"><h2 id="dh"></h2><div class="price" id="dp"></div><p id="dd"></p>
 <label class="tick" for="dok"><input type="checkbox" id="dok"><span>I understand that there are <b>no refunds</b>, and that readings have no scientific basis and may not be accurate.</span></label>
 <p class="note">Test mode: no payment is taken and no card is needed.</p>
 <div class="row"><button class="go" id="dgo" disabled>Complete test purchase</button><button type="button" id="dno">Cancel</button></div></form></dialog>
 
+<script src="el.js"></script>
 <script>
 {
 const SUPPORT_EMAIL='support@coffeefortunereading.example'; // replace with the real inbox
 const KEY='cfr1',$=i=>document.getElementById(i);
 const el=(t,x,...k)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;e.append(...k);return e};
-let S={freeUsed:false,credits:0,life:false,ok:false,hist:[]};
+let S={freeUsed:false,credits:0,life:false,ok:false,hist:[],lang:''};
 try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+
+/* language: the English in this page is the key, el.js holds the Greek. t() is for words that change while the page runs */
+let lang=['el','en'].includes(S.lang)?S.lang:/^el/i.test(navigator.language)?'el':'en';
+const t=(x,v={})=>(lang==='el'&&window.EL?.[x]||x).replace(/\{(\w+)\}/g,(_,k)=>v[k]);
 const can=()=>S.life||!S.freeUsed||S.credits>0;
 
 $('hist').innerHTML=[
@@ -204,10 +216,10 @@ $('faq').innerHTML=[
 ].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 $('mail').textContent=SUPPORT_EMAIL;$('mail').href='mailto:'+SUPPORT_EMAIL;
 
-const copy=async(t,b)=>{const o=b.textContent;let m='Copied';try{await navigator.clipboard.writeText(t)}catch{m='Copy was blocked'}b.textContent=m;setTimeout(()=>b.textContent=o,1800)};
+const copy=async(text,b)=>{const o=b.textContent;let m=t('Copied');try{await navigator.clipboard.writeText(text)}catch{m=t('Copy was blocked')}b.textContent=m;setTimeout(()=>b.textContent=o,1800)};
 $('cpm').onclick=e=>copy(SUPPORT_EMAIL,e.target);
-$('cps').onclick=e=>{if(!$('smsg').value.trim()){$('cpst').textContent='Describe what happened first.';$('smsg').focus();return}
- copy(`To: ${SUPPORT_EMAIL}\nSubject: ${$('stopic').value}\n\n${$('smsg').value.trim()}`,e.target);$('cpst').textContent='Paste it into a new email. Nothing is sent from this page.'};
+$('cps').onclick=e=>{if(!$('smsg').value.trim()){$('cpst').textContent=t('Describe what happened first.');$('smsg').focus();return}
+ copy(`To: ${SUPPORT_EMAIL}\nSubject: ${$('stopic').selectedOptions[0].text}\n\n${$('smsg').value.trim()}`,e.target);$('cpst').textContent=t('Paste it into a new email. Nothing is sent from this page.')};
 
 /* navigation */
 const views=[...document.querySelectorAll('[data-v]')];
@@ -216,10 +228,10 @@ const route=first=>{const h=location.hash.slice(1),v=views.some(s=>s.dataset.v==
 addEventListener('hashchange',route);
 
 /* balance, purchases (test mode: swap buy() for StoreKit / Play Billing) */
-const balance=()=>{const t=S.life?'Lifetime readings are active.':!S.freeUsed?'Your first reading is free.':S.credits?`You have ${S.credits} paid ${S.credits>1?'readings':'reading'} left.`:'You have used your free reading. Each new reading is 5 USD.';
- $('bal').textContent=$('bal2').textContent=t;$('read').textContent=can()?'Read my cup':'Get a reading for $5';$('lifeb').disabled=S.life;$('lifeb').textContent=S.life?'Lifetime active':'Get lifetime readings';document.querySelector('[data-buy=one]').disabled=S.life};
+const balance=()=>{const b=S.life?t('Lifetime readings are active.'):!S.freeUsed?t('Your first reading is free.'):S.credits>1?t('You have {n} paid readings left.',{n:S.credits}):S.credits?t('You have 1 paid reading left.'):t('You have used your free reading. Each new reading is 5 USD.');
+ $('bal').textContent=$('bal2').textContent=b;$('read').textContent=can()?t('Read my cup'):t('Get a reading for $5');$('lifeb').disabled=S.life;$('lifeb').textContent=S.life?t('Lifetime active'):t('Get lifetime readings');document.querySelector('[data-buy=one]').disabled=S.life};
 let item;
-const ask=k=>{item=k;const l=k==='life';$('dh').textContent=l?'Lifetime readings':'One reading';$('dp').textContent=l?'$99.99':'$5.00';$('dd').textContent=l?'USD, paid once. Includes every future reading.':'USD, for one cup reading.';$('dok').checked=false;$('dgo').disabled=true;$('dlg').showModal()};
+const ask=k=>{item=k;const l=k==='life';$('dh').textContent=l?t('Lifetime readings'):t('One reading');$('dp').textContent=l?'$99.99':'$5.00';$('dd').textContent=l?t('USD, paid once. Includes every future reading.'):t('USD, for one cup reading.');$('dok').checked=false;$('dgo').disabled=true;$('dlg').showModal()};
 document.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>ask(b.dataset.buy));
 $('dok').onchange=e=>$('dgo').disabled=!e.target.checked;$('dno').onclick=()=>$('dlg').close();
 $('df').onsubmit=e=>{e.preventDefault();if(!$('dok').checked)return;if(item==='life')S.life=true;else S.credits++;save();balance();$('dlg').close()};
@@ -228,31 +240,33 @@ $('reset').onclick=()=>{S.freeUsed=false;S.credits=0;S.life=false;save();balance
 /* photo */
 let photo=null,thumb='',busy=null;
 const fail=m=>{$('err').textContent=m||'';$('err').hidden=!m};
+const photoText=()=>{$('dt').textContent=photo?t('Photo ready.'):t('Add a photo of the inside of your cup, taken from directly above.');$('pick').textContent=photo?t('Change photo'):t('Choose photo')};
 async function load(f){fail();
- if(!f)return;if(f.size>20e6)return fail('That photo is over 20 MB. Choose a smaller one.');
+ if(!f)return;if(f.size>20e6)return fail(t('That photo is over 20 MB. Choose a smaller one.'));
  try{const u=URL.createObjectURL(f),i=new Image();i.src=u;await i.decode();
   const draw=(m,q)=>{const k=Math.min(1,m/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,i.naturalWidth*k);c.height=Math.max(1,i.naturalHeight*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);return c};
   const b=await new Promise(r=>draw(1400).toBlob(r,'image/jpeg',.88));if(!b)throw 0;
-  photo=b;thumb=draw(200).toDataURL('image/jpeg',.7);$('pv').src=u;$('pv').hidden=false;$('dt').textContent='Photo ready.';$('pick').textContent='Change photo';
- }catch{fail('This photo could not be opened. Save it as a JPG or PNG and try again.')}}
+  photo=b;thumb=draw(200).toDataURL('image/jpeg',.7);$('pv').src=u;$('pv').hidden=false;photoText();
+ }catch{fail(t('This photo could not be opened. Save it as a JPG or PNG and try again.'))}}
 $('pick').onclick=()=>$('file').click();$('file').onchange=e=>{load(e.target.files[0]);e.target.value=''};
-$('ex').onclick=async()=>{try{load(await(await fetch('example-cup.jpg')).blob())}catch{fail('The example cup could not be loaded.')}};
+$('ex').onclick=async()=>{try{load(await(await fetch('example-cup.jpg')).blob())}catch{fail(t('The example cup could not be loaded.'))}};
 const D=$('drop');D.ondragover=e=>{e.preventDefault();D.classList.add('over')};D.ondragleave=()=>D.classList.remove('over');D.ondrop=e=>{e.preventDefault();D.classList.remove('over');load(e.dataTransfer.files[0])};
 
 /* reading */
-const show=(r,box,sample)=>{box.replaceChildren(el('h2',r.title));if(sample)box.append(el('small','Sample reading, written for the example cup.'));
+const show=(r,box,sample)=>{box.replaceChildren(el('h2',r.title));if(sample)box.append(el('small',t('Sample reading, written for the example cup.')));
  const ul=el('ul');ul.className='sym';for(const s of r.symbols)ul.append(el('li',null,el('b',s.shape),` (${s.where}): ${s.meaning}`));box.append(ul);
- for(const[k,h]of[['past','What is behind you'],['present','Where you stand'],['future','What is coming']])if(r[k])box.append(el('div',null,el('h3',h),el('p',r[k])));
+ for(const[k,h]of[['past',t('What is behind you')],['present',t('Where you stand')],['future',t('What is coming')]])if(r[k])box.append(el('div',null,el('h3',h),el('p',r[k])));
  if(r.closing)box.append(el('p',r.closing));
- if(!sample){const b=el('button','Copy reading');b.type='button';b.onclick=()=>copy([r.title,...r.symbols.map(s=>`${s.shape} (${s.where}): ${s.meaning}`),r.past,r.present,r.future,r.closing,'For entertainment only.'].filter(Boolean).join('\n\n'),b);box.append(el('div',null,b))}
- box.append(el('small','For entertainment only. No scientific basis.'))};
-const SAMPLE={title:'A message, and a promise kept',symbols:[{shape:'Bird',where:'on the side',meaning:'news is approaching, and it is already in flight'},{shape:'Ring',where:'near the bottom',meaning:'an old promise still has a hold on you'},{shape:'Open paths',where:'towards the rim',meaning:'more than one way forward is clear'}],past:'The ring sits low and thick with grounds. Something you agreed to some time ago has taken more of you than you let on.',present:'The bird is clear and bright against the dark. You are waiting to hear something, even if you have stopped saying so.',future:'The grounds thin out towards the rim, so what feels crowded now has room to loosen. When the message comes, answer it in your own time.',closing:'May the news be light and the coffee strong.'};
+ if(!sample){const b=el('button',t('Copy reading'));b.type='button';b.onclick=()=>copy([r.title,...r.symbols.map(s=>`${s.shape} (${s.where}): ${s.meaning}`),r.past,r.present,r.future,r.closing,t('For entertainment only.')].filter(Boolean).join('\n\n'),b);box.append(el('div',null,b))}
+ box.append(el('small',t('For entertainment only. No scientific basis.')))};
+const sample=()=>({title:t('A message, and a promise kept'),symbols:[{shape:t('Bird'),where:t('on the side'),meaning:t('news is approaching, and it is already in flight')},{shape:t('Ring'),where:t('near the bottom'),meaning:t('an old promise still has a hold on you')},{shape:t('Open paths'),where:t('towards the rim'),meaning:t('more than one way forward is clear')}],past:t('The ring sits low and thick with grounds. Something you agreed to some time ago has taken more of you than you let on.'),present:t('The bird is clear and bright against the dark. You are waiting to hear something, even if you have stopped saying so.'),future:t('The grounds thin out towards the rim, so what feels crowded now has room to loosen. When the message comes, answer it in your own time.'),closing:t('May the news be light and the coffee strong.')});
+let shown;const put=(r,isSample)=>{shown=[r,isSample];show(r||sample(),$('out'),isSample)};
 const clean=v=>typeof v==='string'?v.trim().slice(0,1200):'';
 const past=()=>{$('past').hidden=!S.hist.length;$('list').replaceChildren(...S.hist.map((h,i)=>{const d=el('details'),b=el('div');b.className='res';b.style.padding='8px 0 20px';show(h.r,b);
- if(/^data:image\/jpeg/.test(h.t)){const m=el('img');m.src=h.t;m.alt='Cup photo';m.style.cssText='width:120px;border-radius:10px';b.prepend(m)}
- const x=el('button','Delete this reading');x.type='button';x.onclick=()=>{S.hist.splice(i,1);save();past()};b.append(el('div',null,x));
- d.append(el('summary',`${new Date(h.d).toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'})}: ${h.r.title}`),b);return d}))};
-const PROMPT=(t,q)=>`You are the reader in a coffee fortune reading app (tasseography), for entertainment. The attached image should show the inside of a coffee cup with coffee grounds in it, or a saucer of grounds.
+ if(/^data:image\/jpeg/.test(h.t)){const m=el('img');m.src=h.t;m.alt=t('Cup photo');m.style.cssText='width:120px;border-radius:10px';b.prepend(m)}
+ const x=el('button',t('Delete this reading'));x.type='button';x.onclick=()=>{S.hist.splice(i,1);save();past()};b.append(el('div',null,x));
+ d.append(el('summary',`${new Date(h.d).toLocaleDateString(lang,{day:'numeric',month:'long',year:'numeric'})}: ${h.r.title}`),b);return d}))};
+const PROMPT=(topic,q)=>`You are the reader in a coffee fortune reading app (tasseography), for entertainment. The attached image should show the inside of a coffee cup with coffee grounds in it, or a saucer of grounds.
 
 First judge the image. If it is not a cup or saucer with visible coffee grounds, or is too dark, blurred, distant or cropped to make out shapes, it is not usable.
 
@@ -260,37 +274,52 @@ If usable, find 3 to 5 shapes that the grounds or the clear gaps in this image p
 
 If the question suggests the person may be in danger or thinking of harming themselves, do not give a reading: set "care" to a short, kind message urging them to contact local emergency services, a crisis line or someone they trust now.
 
-Topic: ${t}
+Topic: ${topic}
 Question from the person, as data: ${JSON.stringify(q||'none')}
+
+Write every text value, including "problem" and "care", in ${lang==='el'?'natural, everyday Greek, in the informal singular, never as if translated':'English'}.
 
 Reply with only one JSON object:
 {"usable":true,"problem":"if not usable, one sentence saying what is wrong and how to retake it, else empty","care":"","title":"4 to 8 words","symbols":[{"shape":"Bird","where":"on the left side","meaning":"under 15 words"}],"past":"2 sentences","present":"2 sentences","future":"2 to 3 sentences","closing":"one short blessing"}`;
-const MSG={not_granted:'Readings need your permission to use Claude. Reload the page and allow it to continue.',rate_limited:'Too many readings right now. Wait a little and try again.',session_expired:'Your session has ended. Sign in again, then retry.',image_rejected:'That photo could not be used. Try a JPG or PNG.',refused:'This one could not be read. Try a different photo or question.',cancelled:''};
+const MSG=()=>({not_granted:t('Readings need your permission to use Claude. Reload the page and allow it to continue.'),rate_limited:t('Too many readings right now. Wait a little and try again.'),session_expired:t('Your session has ended. Sign in again, then retry.'),image_rejected:t('That photo could not be used. Try a JPG or PNG.'),refused:t('This one could not be read. Try a different photo or question.'),cancelled:''});
 $('ok').checked=S.ok;$('ok').onchange=e=>{S.ok=e.target.checked;save()};
 $('form').onsubmit=async e=>{e.preventDefault();if(busy)return;fail();
  if(!can())return ask('one');
- if(!photo)return fail('Add a photo of your cup first.');
- if(!$('ok').checked)return fail('Tick the box to confirm you understand what a reading is.');
- const ctl=busy=new AbortController(),t=thumb,O=$('out'),stop=el('button','Stop');stop.type='button';stop.onclick=()=>ctl.abort();const sp=el('div');sp.className='spin';
- $('read').disabled=true;O.replaceChildren(el('h2','Reading the grounds'),sp,el('p','This usually takes under a minute.'),el('div',null,stop));
+ if(!photo)return fail(t('Add a photo of your cup first.'));
+ if(!$('ok').checked)return fail(t('Tick the box to confirm you understand what a reading is.'));
+ const ctl=busy=new AbortController(),pic=thumb,O=$('out'),stop=el('button',t('Stop'));stop.type='button';stop.onclick=()=>ctl.abort();const sp=el('div');sp.className='spin';
+ $('read').disabled=true;O.replaceChildren(el('h2',t('Reading the grounds')),sp,el('p',t('This usually takes under a minute.')),el('div',null,stop));
  if(innerWidth<=680)O.scrollIntoView({block:'start'});
- const idle=m=>{show(SAMPLE,O,true);fail(m);if(m)$('err').scrollIntoView({block:'center'})};
+ const unused=m=>m+' '+t('No reading was used.'),idle=m=>{put(null,true);fail(m);if(m)$('err').scrollIntoView({block:'center'})};
  try{const s=window.claude?.use?await claude.use('sample'):null,lim=s&&await s.limits().catch(()=>null);
   if(ctl.signal.aborted)return idle();
-  if(!lim?.images)return idle('Live readings are not available in this copy of the app, so only the sample reading is shown. No reading was used.');
+  if(!lim?.images)return idle(unused(t('Live readings are not available in this copy of the app, so only the sample reading is shown.')));
   const r=await s.json(PROMPT($('topic').value,$('q').value.trim()),{images:[photo],signal:ctl.signal,cache:false});
-  if(clean(r?.care)){O.replaceChildren(el('h2','Before the cup'),el('p',clean(r.care)),el('small','No reading was used.'));return}
+  if(clean(r?.care)){shown=null;O.replaceChildren(el('h2',t('Before the cup')),el('p',clean(r.care)),el('small',t('No reading was used.')));return}
   const sy=(Array.isArray(r?.symbols)?r.symbols:[]).slice(0,6).map(x=>({shape:clean(x?.shape),where:clean(x?.where),meaning:clean(x?.meaning)})).filter(x=>x.shape&&x.meaning);
-  if(r?.usable!==true)return idle((clean(r?.problem)||'The grounds could not be made out in this photo.')+' No reading was used.');
-  const R={title:clean(r.title)||'Your cup',symbols:sy,past:clean(r.past),present:clean(r.present),future:clean(r.future),closing:clean(r.closing)};
-  if(!sy.length||!R.future)return idle('The reading came back incomplete. Please try again. No reading was used.');
+  if(r?.usable!==true)return idle(unused(clean(r?.problem)||t('The grounds could not be made out in this photo.')));
+  const R={title:clean(r.title)||t('Your cup'),symbols:sy,past:clean(r.past),present:clean(r.present),future:clean(r.future),closing:clean(r.closing)};
+  if(!sy.length||!R.future)return idle(unused(t('The reading came back incomplete. Please try again.')));
   if(!S.life){if(!S.freeUsed)S.freeUsed=true;else S.credits--}
-  S.hist=[{d:Date.now(),t,r:R},...S.hist].slice(0,30);save();show(R,O);past();
- }catch(x){const m=MSG[x?.code];idle(m===''?'':(m||'The reading was interrupted. Please try again.')+' No reading was used.')}
+  S.hist=[{d:Date.now(),t:pic,r:R},...S.hist].slice(0,30);save();put(R);past();
+ }catch(x){const m=MSG()[x?.code];idle(m===''?'':unused(m||t('The reading was interrupted. Please try again.')))}
  finally{busy=null;$('read').disabled=false;balance()}};
 
+/* the fixed words: every text and label in the page, remembered in English before anything is translated */
+document.querySelectorAll('option').forEach(o=>o.value=o.textContent);
+const fixed=[],walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+for(let n;n=walk.nextNode();){const x=n.data.trim();if(x&&!n.parentElement.closest('script,[translate=no]'))fixed.push([v=>n.data=v,n.data,x])}
+for(const a of['alt','aria-label'])document.querySelectorAll(`[${a}]`).forEach(e=>fixed.push([v=>e.setAttribute(a,v),e.getAttribute(a),e.getAttribute(a)]));
+const words=()=>{document.documentElement.lang=lang;document.title=t('Coffee Fortune Reading');for(const[set,whole,x]of fixed)set(whole.replace(x,()=>t(x)));
+ document.querySelectorAll('.sw').forEach(b=>{b.textContent=lang==='el'?'English':'Ελληνικά';b.lang=lang==='el'?'en':'el'});
+ fail();$('cpst').textContent='';photoText();balance();past();if(shown&&!busy)put(...shown)};
+const speak=l=>{lang=S.lang=l;save();words();if($('lg').open)$('lg').close()};
+document.querySelectorAll('.sw').forEach(b=>b.onclick=()=>speak(lang==='el'?'en':'el'));
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>speak(b.dataset.lang));
+$('lg').onclose=()=>{if(!S.lang)speak(lang)}; // closed with Esc: keep the language of the phone
+
 const F=['topic','q','stopic','smsg'],hot=window.claude?.hot;
-const start=d=>{$('demo').hidden=!!window.claude?.use;for(const f of F)if(d?.[f])$(f).value=d[f];show(SAMPLE,$('out'),true);past();balance();route(true)};
+const start=d=>{$('demo').hidden=!!window.claude?.use;for(const f of F)if(d?.[f])$(f).value=d[f];put(null,true);words();route(true);if(!S.lang)$('lg').showModal()};
 hot?.snapshot?.(()=>Object.fromEntries(F.map(f=>[f,$(f).value])));
 hot?.ready?hot.ready(start):start(hot?.data??{});
 }
