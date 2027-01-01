@@ -1,4 +1,4 @@
-"""The customer page in app/: every line it shows exists in Greek."""
+"""The customer page in app/: both languages, nothing sent away, and the consents the law asks for."""
 
 import json
 import re
@@ -6,7 +6,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 APP = Path(__file__).parent.parent / "app"
-PAGE = (APP / "index.html").read_text()
+PAGE, CODE = (APP / "index.html").read_text(), (APP / "app.js").read_text()
 GREEK = json.loads(re.search(r"window\.EL = (\{.*\});", (APP / "el.js").read_text(), re.S)[1], object_pairs_hook=list)
 
 
@@ -34,9 +34,9 @@ class Words(HTMLParser):
 
 
 def shown():
-    words = Words(PAGE).found | set(re.findall(r"\bt\('([^']+)'", PAGE))
+    words = Words(PAGE).found | set(re.findall(r"\bt\('([^']+)'", CODE))
     for name in ("hist", "bad", "faq"):  # lists that the script turns into HTML
-        block = re.search(rf"\$\('{name}'\)\.innerHTML=\[(.*?)\]\s*\.map", PAGE, re.S)[1]
+        block = re.search(rf"\$\('{name}'\)\.innerHTML=\[(.*?)\]\s*\.map", CODE, re.S)[1]
         for row in re.findall(r"\['([^']+)','([^']+)'", block):
             for text in row:
                 words |= Words(text).found
@@ -58,9 +58,36 @@ def test_no_greek_line_is_left_over():
 
 
 def test_the_language_is_asked_on_opening():
-    assert "if(!S.lang)$('lg').showModal()" in PAGE and 'data-lang="el"' in PAGE and 'data-lang="en"' in PAGE
+    assert "if(!S.lang)$('lg').showModal()" in CODE and 'data-lang="el"' in PAGE and 'data-lang="en"' in PAGE
 
 
 def test_entertainment_note_in_both_languages():
-    assert "For entertainment only. No scientific basis." in PAGE
+    assert "For entertainment only. No scientific basis." in CODE
     assert "διασκέδαση" in dict(GREEK)["For entertainment only. No scientific basis."]
+
+
+def test_nothing_can_be_sent_away():
+    rule = re.search(r'Content-Security-Policy" content="([^"]+)"', PAGE)[1]
+    assert "default-src 'none'" in rule and "connect-src 'self'" in rule and "form-action 'none'" in rule and "http" not in rule
+    assert not re.search(r"sendBeacon|XMLHttpRequest|WebSocket|fetch\(", CODE)
+    assert not re.search(r'<(?:link|script|img)[^>]+(?:href|src)="http', PAGE) and "http" not in (APP / "fonts/fonts.css").read_text()
+
+
+def test_the_page_does_not_say_how_readings_are_made():
+    told = " ".join(shown())
+    assert "Claude" not in told and "Anthropic" not in told
+    assert [s for s in shown() if re.search(r"\bAI\b", s)] == [s for s in shown() if s.startswith("The app reads your photo on your own device.")]  # privacy policy only
+
+
+def test_refunds_are_given_up_expressly():
+    boxes = re.findall(r'<input type="checkbox"[^>]*>', PAGE)
+    assert len(boxes) == 3 and not any("checked" in b for b in boxes)
+    assert "!($('dok').checked&&$('dnow').checked)" in CODE  # two separate boxes, both needed
+    assert "14-day right to cancel" in PAGE and "b.agreed" in CODE  # the confirmation repeats the exact words
+    assert "No refunds" not in PAGE
+
+
+def test_legal_pages_exist_and_admit_missing_details():
+    assert 'data-v="privacy"' in PAGE and 'data-v="terms"' in PAGE and PAGE.count('class="note draft"') == 2
+    assert "Object.values(OWNER).every(Boolean)" in CODE
+    assert "Quick, Draw!" in PAGE and "CC BY 4.0" in PAGE

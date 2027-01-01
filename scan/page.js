@@ -1,19 +1,43 @@
-/* The page: photo in, circle, scan in the background, results that the person can correct. Nothing is sent anywhere. */
+/* The scanner: photo in, circle, scan in the background, results that the person can correct. Nothing is sent anywhere.
+   Runs in scan/index.html and in app/index.html. Both hold the same ids; the app sets window.Reader.may and .told. */
 (() => {
 const $ = id => document.getElementById(id), svg = (tag, a) => { const e = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const k in a) e.setAttribute(k, a[k]); return e; };
 const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
 const { R, PAD, SIZE } = See, LIMIT = 0.35, MOST = 8, ASK = 5, LONG = 1600; // below LIMIT the page asks instead of naming
-const HELP = $("aim-help").textContent, HUES = { chosen: "#c92a1e", other: "#15438f" };
-let photo, circle, handle = 180, map, spots = [], data, workers, busy = 0;
+const HOME = new URL(".", document.currentScript.src), HUES = { chosen: "#c92a1e", other: "#15438f" };
+let photo, circle, handle = 180, map, spots = [], data, workers, busy = 0, cupId = 0, lang = document.documentElement.lang === "en" ? "en" : "el";
+const Reader = window.Reader = { may: () => null, told: () => {}, speak(to) { lang = to; problem(); aimProblem(); $("copy").textContent = t("copy"); if (!$("result").hidden) tell(); } };
+
+const T = { // what this code says itself: Greek, English
+  unopened: ["Δεν μπόρεσα να ανοίξω αυτή τη φωτογραφία. Δοκίμασε JPG ή PNG.", "I couldn't open this photo. Try a JPG or PNG."],
+  small: ["Η φωτογραφία είναι πολύ μικρή για να ξεχωρίσω σχήματα. Βγάλε μια μεγαλύτερη.", "The photo is too small to make out shapes. Take a larger one."],
+  example: ["Το παράδειγμα δεν φορτώθηκε.", "The example could not be loaded."],
+  nocup: ["Δεν βρήκα το χείλος. Βάλε εσύ τον κύκλο πάνω του.", "I couldn't find the rim. Place the circle on it yourself."],
+  dark: ["Η φωτογραφία είναι πολύ σκοτεινή. Πήγαινε κοντά σε παράθυρο και βγάλε την ξανά.", "The photo is too dark. Go near a window and take it again."],
+  blurry: ["Η φωτογραφία είναι θολή. Πάτα πάνω στο κατακάθι για να εστιάσει και βγάλε την ξανά.", "The photo is out of focus. Tap the grounds to focus and take it again."],
+  nothing: ["Δεν βλέπω κατακάθι μέσα στον κύκλο. Ταίριαξε τον κύκλο στο χείλος ή βγάλε άλλη φωτογραφία.", "I see no coffee grounds inside the circle. Fit the circle to the rim, or take another photo."],
+  failed: ["Κάτι δεν πήγε καλά και δεν τελείωσα. Δοκίμασε ξανά.", "Something went wrong and I didn't finish. Try again."],
+  tapfail: ["Δεν μπόρεσα να κοιτάξω εκεί. Δοκίμασε ξανά.", "I couldn't look there. Try again."],
+  hand: ["το είδες εσύ", "you saw it"], left: ["δεν μπήκε στην ανάγνωση", "not in the reading"],
+  very: ["μοιάζει πολύ", "a strong likeness"], alike: ["μοιάζει", "a likeness"], faint: ["με λίγη φαντασία", "with some imagination"],
+  weaker: ["Δεν μπήκε στην ανάγνωση: κρατάω τα πέντε πιο δυνατά.", "Not in the reading: I keep the five strongest."],
+  "same again": ["Το ίδιο σχήμα υπάρχει ήδη στην ανάγνωση.", "The same shape is already in the reading."],
+  "no meaning": ["Δεν μπήκε στην ανάγνωση: δεν έχουμε γι' αυτό σημασία που να λέμε εδώ.", "Not in the reading: we have no meaning for it that we tell here."],
+  near: ["Μοιάζει με", "It looks like"], all: ["Όλα τα σύμβολα", "All symbols"], none: ["Δεν βλέπω κάτι", "I see nothing here"], shape: ["Σχήμα", "Shape"],
+  ask: ["Κάτι ξεχωρίζει εδώ. Σου θυμίζει…", "Something stands out here. Does it remind you of…"],
+  sources: ["Τι λένε οι πηγές", "What the sources say"], ours: ["", "our translation of"],
+  copy: ["Αντιγραφή", "Copy"], copied: ["Αντιγράφηκε", "Copied"], denied: ["Δεν επιτράπηκε", "Not allowed"],
+};
+const t = key => T[key][lang === "el" ? 0 : 1], called = id => data.symbols[id][lang === "el" ? "name" : "name_en"];
 
 const show = id => { for (const s of ["start", "aim", "wait", "result"]) $(s).hidden = s !== id; };
-const problem = text => { $("problem").textContent = text || ""; };
+const problem = text => { $("problem").textContent = text || ""; }, aimProblem = text => { $("aim-problem").textContent = text || ""; };
 
 async function ready() {
   if (workers) return;
-  const [d, about, net] = await Promise.all([fetch("data.json").then(r => r.json()), fetch("net.json").then(r => r.json()), fetch("net.bin").then(r => { if (!r.ok) throw Error(); return r.arrayBuffer(); })]);
+  const [d, about, net] = await Promise.all([fetch(new URL("data.json", HOME)).then(r => r.json()), fetch(new URL("net.json", HOME)).then(r => r.json()), fetch(new URL("net.bin", HOME)).then(r => { if (!r.ok) throw Error(); return r.arrayBuffer(); })]);
   data = d;
-  workers = Array.from({ length: Math.min(4, Math.max(1, (navigator.hardwareConcurrency || 2) - 1)) }, () => { const w = new Worker("see.js"); w.postMessage({ net, about }); return w; });
+  workers = Array.from({ length: Math.min(4, Math.max(1, (navigator.hardwareConcurrency || 2) - 1)) }, () => { const w = new Worker(new URL("see.js", HOME)); w.postMessage({ net, about }); return w; });
 }
 const ask = (worker, job, tick) => new Promise((done, fail) => {
   worker.onmessage = ({ data: m }) => "done" in m ? tick?.(m.done) : done(m);
@@ -27,15 +51,15 @@ async function open(blob, at = 180) {
   if (!blob) return;
   problem();
   const url = URL.createObjectURL(blob), img = new Image();
-  try { img.src = url; await img.decode(); } catch { URL.revokeObjectURL(url); return problem("Δεν μπόρεσα να ανοίξω αυτή τη φωτογραφία. Δοκίμασε JPG ή PNG."); }
-  if (Math.min(img.naturalWidth, img.naturalHeight) < 400) { URL.revokeObjectURL(url); return problem("Η φωτογραφία είναι πολύ μικρή για να ξεχωρίσω σχήματα. Βγάλε μια μεγαλύτερη."); }
+  try { img.src = url; await img.decode(); } catch { URL.revokeObjectURL(url); return problem(t("unopened")); }
+  if (Math.min(img.naturalWidth, img.naturalHeight) < 400) { URL.revokeObjectURL(url); return problem(t("small")); }
   const k = Math.min(1, LONG / Math.max(img.naturalWidth, img.naturalHeight));
   photo = $("pic"); photo.width = Math.round(img.naturalWidth * k); photo.height = Math.round(img.naturalHeight * k);
   photo.getContext("2d").drawImage(img, 0, 0, photo.width, photo.height); URL.revokeObjectURL(url);
   const s = 240 / Math.max(photo.width, photo.height), c = shrink(photo, Math.round(photo.width * s), Math.round(photo.height * s)), found = See.findCup(c.getContext("2d").getImageData(0, 0, c.width, c.height).data, c.width, c.height);
   circle = { x: found.x / s, y: found.y / s, r: found.r / s }; handle = at;
   $("radius").value = circle.r / Math.min(photo.width, photo.height) * 100; $("handle").value = handle;
-  $("aim-help").textContent = HELP; $("aim-help").className = "";
+  aimProblem(found.sure ? "" : t("nocup"));
   show("aim"); ring(); $("aim").scrollIntoView({ block: "start" });
   ready().catch(() => {}); // start loading while the person checks the circle
 }
@@ -65,35 +89,40 @@ $("handle").oninput = e => { handle = +e.target.value; ring(); };
 /* --- reading it --- */
 
 $("read").onclick = async () => {
-  if (busy) return; busy = 1; show("wait"); $("bar").value = 0;
+  if (busy) return;
+  const wait = Reader.may(); if (wait != null) return aimProblem(wait); // the app: terms and balance
+  busy = 1; aimProblem(); show("wait"); $("bar").value = 0;
   try {
     await ready();
     const k = R / circle.r, cup = $("cup"); cup.width = cup.height = SIZE;
     const s = Math.min(1, 2 * k), src = s < 1 ? shrink(photo, Math.round(photo.width * s), Math.round(photo.height * s)) : photo, f = src.width / photo.width, g = cup.getContext("2d", { willReadFrequently: true });
     g.imageSmoothingQuality = "high"; g.setTransform(k / f, 0, 0, k / f, R + PAD - circle.x * k, R + PAD - circle.y * k); g.drawImage(src, 0, 0); g.setTransform(1, 0, 0, 1, 0, 0);
-    map = See.groundMap(g.getImageData(0, 0, SIZE, SIZE).data);
+    const picture = g.getImageData(0, 0, SIZE, SIZE).data, bad = See.problem(picture, data.photo);
+    if (bad) { show("aim"); aimProblem(t(bad)); busy = 0; return; }
+    map = See.groundMap(picture);
     const far = workers.map(() => 0), parts = workers.length;
     const found = (await Promise.all(workers.map((w, part) => ask(w, { job: "scan", map, part, parts }, d => { far[part] = d; $("bar").value = Math.min(...far) * .85; })))).flatMap(m => m.found);
     $("bar").value = .88;
     const { chosen, asked } = await ask(workers[0], { job: "choose", map, found, limit: LIMIT, most: MOST, ask: ASK });
     spots = [...chosen.map(s => settle(s)), ...asked.map(s => settle(s, "unclear"))];
-    show("result"); tell(); $("told").focus({ preventScroll: true }); scrollTo(0, 0);
-  } catch { workers?.forEach(w => w.terminate()); workers = null; show("aim"); alertAim("Κάτι δεν πήγε καλά και δεν τελείωσα. Δοκίμασε ξανά."); }
+    cupId = Date.now(); show("result"); tell(); $("told").focus({ preventScroll: true }); scrollTo(0, 0);
+  } catch { workers?.forEach(w => w.terminate()); workers = null; show("aim"); aimProblem(t("failed")); }
   busy = 0;
 };
-const alertAim = t => { $("aim-help").textContent = t; $("aim-help").className = "err"; };
 
 /** A found spot with its place, and the name the person settles on. */
 function settle(s, symbol = s.likeness >= LIMIT ? s.candidates[0].symbol : "unclear") { return { ...s, ...See.place(s, handle), size: See.size(s.side), symbol, byHand: false }; }
-const strength = s => s.byHand ? "το είδες εσύ" : s.symbol === "unclear" ? "δεν μπήκε στην ανάγνωση" : s.likeness >= .6 ? "μοιάζει πολύ" : s.likeness >= .45 ? "μοιάζει" : "με λίγη φαντασία";
+const strength = s => t(s.byHand ? "hand" : s.symbol === "unclear" ? "left" : s.likeness >= .6 ? "very" : s.likeness >= .45 ? "alike" : "faint");
 
 function tell() {
   spots.forEach((s, i) => { s.id = "s" + (i + 1); });
   const shapes = spots.map(s => ({ id: s.id, symbol: s.symbol, zone: s.zone, clock: s.clock, size: s.size, confidence: s.byHand ? 1 : s.likeness, attributes: See.features(s.symbol, s.angle) }));
-  const strategy = Tell.interpret(shapes, data), sentences = Tell.write(strategy, data), box = $("text");
-  box.replaceChildren(...["mood", "past_present", "near_future", "advice", "wish"].map(n => sentences.filter(s => s.section === n).map(s => s.text).join(" ")).filter(Boolean).map(t => el("p", t)));
-  $("note").textContent = Tell.NOTE;
+  const strategy = Tell.interpret(shapes, data), sentences = Tell.write(strategy, data, lang), box = $("text");
+  box.replaceChildren(...["mood", "past_present", "near_future", "advice", "wish"].map(n => sentences.filter(s => s.section === n).map(s => s.text).join(" ")).filter(Boolean).map(line => el("p", line)));
+  $("note").textContent = Tell.note(lang);
   pins(strategy); list(strategy);
+  const small = draw($("cup"), 200, 200).toDataURL("image/jpeg", .7);
+  Reader.told({ id: cupId, small, text: [...box.children].map(p => p.textContent), saw: strategy.symbols.map(r => ({ name: called(r.symbol), place: Tell.placeText(r.zone, r.clock, lang) })) });
 }
 
 function pins(strategy) {
@@ -105,27 +134,27 @@ function pins(strategy) {
   }));
 }
 
-const WHY = { chosen: "", weaker: "Δεν μπήκε στην ανάγνωση: κρατάω τα πέντε πιο δυνατά.", "same again": "Το ίδιο σχήμα υπάρχει ήδη στην ανάγνωση.", "no meaning": "Δεν μπήκε στην ανάγνωση: δεν έχουμε γι' αυτό σημασία που να λέμε εδώ.", unclear: "" };
+const WHY = ["weaker", "same again", "no meaning"];
 function list(strategy) {
-  const byName = Object.entries(data.symbols).sort((a, b) => a[1].name.localeCompare(b[1].name, "el"));
+  const byName = Object.entries(data.symbols).sort((a, b) => called(a[0]).localeCompare(called(b[0]), lang));
   $("saw").replaceChildren(...spots.map((s, i) => {
     const li = el("li"), pic = document.createElement("canvas"), side = el("div"), pick = document.createElement("select"), option = (id, text) => { const o = el("option", text); o.value = id; o.selected = id === s.symbol; return o; };
     pic.width = pic.height = 128; pic.getContext("2d").drawImage($("cup"), s.x - s.side / 2, s.y - s.side / 2, s.side, s.side, 0, 0, 128, 128);
-    const near = el("optgroup"), all = el("optgroup"), first = s.candidates.map(c => c.symbol); near.label = "Μοιάζει με"; all.label = "Όλα τα σύμβολα";
-    near.append(...first.map(id => option(id, data.symbols[id].name))); all.append(...byName.filter(([id]) => !first.includes(id)).map(([id, v]) => option(id, v.name)));
-    pick.append(option("unclear", "Δεν βλέπω κάτι"), near, all); pick.setAttribute("aria-label", `Σχήμα ${i + 1}`);
+    const near = el("optgroup"), all = el("optgroup"), first = s.candidates.map(c => c.symbol); near.label = t("near"); all.label = t("all");
+    near.append(...first.map(id => option(id, called(id)))); all.append(...byName.filter(([id]) => !first.includes(id)).map(([id]) => option(id, called(id))));
+    pick.append(option("unclear", t("none")), near, all); pick.setAttribute("aria-label", `${t("shape")} ${i + 1}`);
     const choose = id => { s.symbol = id; s.byHand = id !== "unclear"; s.asked = true; tell(); $("saw").children[i].querySelector("select").focus(); };
     pick.onchange = () => choose(pick.value);
     if (s.symbol === "unclear" && !s.asked) { // too weak to name: ask
-      const maybe = el("div", null, "maybe"); maybe.append(el("b", "Κάτι ξεχωρίζει εδώ. Σου θυμίζει…"), ...first.map(id => { const b = el("button", data.symbols[id].name); b.type = "button"; b.onclick = () => choose(id); return b; }));
+      const maybe = el("div", null, "maybe"); maybe.append(el("b", t("ask")), ...first.map(id => { const b = el("button", called(id)); b.type = "button"; b.onclick = () => choose(id); return b; }));
       side.append(maybe);
     }
-    side.append(pick, el("small", [`${i + 1}. ${Tell.placeText(s.zone, s.clock)}`, strength(s)].filter(Boolean).join(" · "))); if (WHY[strategy.outcome[s.id]]) side.append(el("br"), el("small", WHY[strategy.outcome[s.id]]));
+    side.append(pick, el("small", [`${i + 1}. ${Tell.placeText(s.zone, s.clock, lang)}`, strength(s)].filter(Boolean).join(" · "))); if (WHY.includes(strategy.outcome[s.id])) side.append(el("br"), el("small", t(strategy.outcome[s.id])));
     li.append(pic, side);
     const used = strategy.symbols.find(r => r.id === s.id);
     if (used) {
-      const more = el("details"); more.append(el("summary", "Τι λένε οι πηγές"));
-      for (const m of used.meanings) { const q = el("blockquote", `«${m.text}» `), a = el("a", data.sources[m.source].title); a.href = data.sources[m.source].url; a.rel = "noopener noreferrer"; a.target = "_blank"; q.append(a); more.append(q); }
+      const more = el("details"); more.append(el("summary", t("sources")));
+      for (const m of used.meanings) { const q = el("blockquote", lang === "el" ? `«${m.text}» ` : `“${m.en}” (${t("ours")} «${m.text}») `), a = el("a", data.sources[m.source].title); a.href = data.sources[m.source].url; a.rel = "noopener noreferrer"; a.target = "_blank"; q.append(a); more.append(q); }
       li.append(more);
     }
     return li;
@@ -140,12 +169,12 @@ $("map").addEventListener("click", async e => {
   try {
     const { looks } = await ask(workers[0], { job: "point", map, spots: See.SIDES.flatMap(side => [false, true].map(flip => ({ x, y, side, angle: 0, flip }))) });
     const best = looks.sort((a, b) => b.likeness - a.likeness)[0]; spots.push(settle(best)); tell(); $("saw").lastElementChild.querySelector("select").focus();
-  } catch { $("tap").textContent = "Δεν μπόρεσα να κοιτάξω εκεί. Δοκίμασε ξανά."; }
+  } catch { $("tap").textContent = t("tapfail"); }
   busy = 0;
 });
 
-$("copy").onclick = async e => { const b = e.target; try { await navigator.clipboard.writeText([...$("text").children].map(p => p.textContent).join("\n\n") + "\n\n" + Tell.NOTE); b.textContent = "Αντιγράφηκε"; } catch { b.textContent = "Δεν επιτράπηκε"; } setTimeout(() => { b.textContent = "Αντιγραφή"; }, 1800); };
+$("copy").onclick = async e => { const b = e.target; try { await navigator.clipboard.writeText([...$("text").children].map(p => p.textContent).join("\n\n") + "\n\n" + Tell.note(lang)); b.textContent = t("copied"); } catch { b.textContent = t("denied"); } setTimeout(() => { b.textContent = t("copy"); }, 1800); };
 for (const b of document.querySelectorAll(".again")) b.onclick = () => { spots = []; show("start"); scrollTo(0, 0); };
 for (const id of ["camera", "file"]) $(id).onchange = e => { open(e.target.files[0]); e.target.value = ""; };
-$("example").onclick = async () => { try { const r = await fetch("../app/example-cup.jpg"); if (!r.ok) throw Error(); open(await r.blob(), 90); } catch { problem("Το παράδειγμα δεν φορτώθηκε."); } };
+$("example").onclick = async () => { try { const r = await fetch(new URL("../app/example-cup.jpg", HOME)); if (!r.ok) throw Error(); open(await r.blob(), 90); } catch { problem(t("example")); } };
 })();

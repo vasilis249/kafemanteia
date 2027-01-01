@@ -56,7 +56,8 @@ Python, the Claude API with vision, key from `ANTHROPIC_API_KEY`. Model and tuna
 - Always show the short "for entertainment" note.
 - Photos stay in memory; the app writes no copy to disk unless the user opts in. Never touch the originals.
 - The privacy note must say that Anthropic keeps API inputs for up to 30 days for this model. We cannot delete
-  that copy.
+  that copy. This is for `web/` and the command line; `app/` and `scan/` send nothing, and their policy says so.
+- `app/` does not say how readings are made, except one line in its privacy policy (AI on the device).
 - Never commit photos or keys.
 
 ## Evaluation
@@ -84,14 +85,16 @@ kafemanteia/
   evaluate.py            labels, locked test set, metrics, learning
   cli.py                 command line
   web.py                 servers for the two pages in web/ (index.html for phones, label.html)
-scan/                    key-free page for GitHub Pages, in Greek. No server, nothing is sent. See docs/scan.md
+scan/                    the scanner that needs no key, used by app/ and by its own Greek page. No server, nothing is sent. See docs/scan.md
   see.js                 SEEING: finds the cup, the grounds and the figures. Knows names only
   net.bin net.json       the small network that names 54 figures, made by tools/net/
   tell.js voice.json     INTERPRETING: the rules of strategy.py and our Greek lines (editorial)
+  voice_en.json meanings_en.json   the English of our lines and of every quote, translated by us (editorial)
   data.json              made from data/ and config.toml by tools/build_scan.py. Never edit it by hand
-  page.js index.html     the page
-app/                     customer page in Greek and English, separate from the rest; links to scan/
+  page.js index.html     the steps on screen (shared with app/), and the Greek page
+app/                     customer page in Greek and English, with the scanner, terms and privacy. Sends nothing anywhere
   index.html el.js       the page with its English text, and the Greek for each line of it
+  app.js                 language, balance, test purchases, consent, past readings. OWNER must be filled in before going live
 tools/check_sources.py   reopens every source page and confirms each quote
 tools/build_scan.py      rebuilds scan/data.json. Run it after any change in data/, voice.json or config.toml
 tools/net/               how the network was trained and measured (needs tensorflow-cpu, which nothing else uses)

@@ -48,6 +48,7 @@ footer{background:var(--tile);padding:26px max(5vw,18px)}footer>*{max-width:1080
 <section id="aim" hidden>
  <h2>Ταιριάζει ο κύκλος στο χείλος;</h2>
  <p id="aim-help">Αν όχι, σύρε τον με το δάχτυλο και άλλαξε το μέγεθος. Βάλε την κόκκινη βούλα εκεί που είναι το χερούλι.</p>
+ <p class="err" id="aim-problem" role="alert"></p>
  <div class="photo" id="fit"><canvas id="pic"></canvas><svg id="ring" tabindex="0" role="application" aria-label="Κύκλος στο χείλος του φλιτζανιού. Τα βέλη τον μετακινούν."></svg></div>
  <label class="slide">Μέγεθος κύκλου<input type="range" id="radius" min="10" max="75" step="0.5"></label>
  <label class="slide">Θέση χερουλιού<input type="range" id="handle" min="0" max="360" step="5"></label>
@@ -60,15 +61,15 @@ footer{background:var(--tile);padding:26px max(5vw,18px)}footer>*{max-width:1080
  <div class="two">
   <div class="look"><div class="photo" id="map"><canvas id="cup"></canvas><svg id="pins" viewBox="0 0 620 620"></svg></div>
    <p class="small" id="tap">Βλέπεις κάτι που δεν βρήκα; Πάτα πάνω του στη φωτογραφία.</p></div>
-  <div class="seen"><h2>Τι είδα</h2><p class="small">Τα ονόματα είναι ομοιότητες που βρήκε ο υπολογιστής, όχι βεβαιότητες. Όπου κάτι ξεχωρίζει χωρίς να μοιάζει καθαρά με τίποτα, σε ρωτάω. Αν βλέπεις κάτι άλλο, άλλαξέ το και η ανάγνωση αλλάζει μαζί.</p><ul id="saw"></ul></div>
+  <div class="seen"><h2>Τι είδα</h2><p class="small">Τα ονόματα είναι ομοιότητες, όχι βεβαιότητες. Όπου κάτι ξεχωρίζει χωρίς να μοιάζει καθαρά με τίποτα, σε ρωτάω. Αν βλέπεις κάτι άλλο, άλλαξέ το και η ανάγνωση αλλάζει μαζί.</p><ul id="saw"></ul></div>
   <div class="read"><h2 tabindex="-1" id="told">Τι λέει το φλιτζάνι</h2><div id="text" aria-live="polite"></div><p class="note small" id="note"></p>
    <div class="row"><button type="button" id="copy">Αντιγραφή</button><button type="button" class="again">Άλλο φλιτζάνι</button></div></div>
  </div>
 </section>
 </main>
 <footer><p><b>Για διασκέδαση.</b> Οι αναγνώσεις δεν έχουν επιστημονική βάση και δεν προβλέπουν το μέλλον.</p>
-<p class="small">Οι σημασίες προέρχονται από δημοσιευμένες λίστες συμβόλων, με την πηγή δίπλα σε καθεμία. Τα λόγια της ανάγνωσης τα γράψαμε εμείς πάνω σε αυτές.</p>
-<p class="small">Η αναγνώριση σχημάτων εκπαιδεύτηκε με σκίτσα από το <a href="https://github.com/googlecreativelab/quickdraw-dataset">Quick, Draw!</a> της Google (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), αλλαγμένα ώστε να μοιάζουν με κατακάθι.</p></footer>
+<p class="small"><a href="../app/#privacy">Απόρρητο</a> · <a href="../app/#terms">Όροι χρήσης</a></p>
+<p class="small">Περιέχει υλικό από το <a href="https://github.com/googlecreativelab/quickdraw-dataset">Quick, Draw!</a> της Google (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), αλλαγμένο από εμάς.</p></footer>
 <script src="see.js"></script><script src="tell.js"></script><script src="page.js"></script>
 </body>
 </html>

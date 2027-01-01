@@ -66,7 +66,8 @@ Without `FOLDER`, `read` and `check` ask for each photo. Settings are in `config
 
 ## The page without a key
 
-`scan/` is a page in Greek that needs no API key and no server, so it can run on GitHub Pages. A small network in the
+`scan/` reads a cup with no API key and no server, so it can run on GitHub Pages. The customer page in `app/` uses it in
+Greek and English; `scan/index.html` is a plain page in Greek. A small network in the
 browser looks for 54 figures, the rules of step 4 choose the sourced meanings, and the text is put together from lines we
 wrote. The photo never leaves the phone.
 

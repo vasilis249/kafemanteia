@@ -40,6 +40,9 @@ function blur(src, w, h, sigma) {
 
 /* --- 1. the cup --- */
 
+/** The warm dark brown of coffee on china. */
+const brown = (red, green, blue) => red > green * 1.12 && green > blue * 1.05 && green > red * 0.38 && red + green + blue < 450;
+
 /** The rim as a circle {x, y, r}, in pixels of the picture given. rgba: Uint8ClampedArray, best about 240 px wide. */
 function findCup(rgba, w, h) {
   let grey = new Float32Array(w * h);
@@ -80,13 +83,13 @@ function findCup(rgba, w, h) {
   for (const t of tries) if (t.seen >= most * 0.82 && (!best || t.r * (0.6 + t.seen) > best.r * (0.6 + best.seen))) best = t;
   // On a saucer the largest circle is the saucer. Then the ring between it and the cup holds almost no coffee.
   const coffee = (c, from, to) => {
-    let n = 0, brown = 0;
+    let n = 0, found = 0;
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
       const d = Math.hypot(x - c.x, y - c.y); if (d < from || d > to) continue;
-      const i = 4 * (y * w + x), red = rgba[i], green = rgba[i + 1], blue = rgba[i + 2]; n++;
-      if (red > green * 1.12 && green > blue * 1.05 && green > red * 0.38 && red + green + blue < 450) brown++;
+      const i = 4 * (y * w + x); n++;
+      if (brown(rgba[i], rgba[i + 1], rgba[i + 2])) found++;
     }
-    return n ? brown / n : 0;
+    return n ? found / n : 0;
   };
   const inner = [];
   if (best) for (let dx = -8; dx <= 8; dx += 2) for (let dy = -8; dy <= 8; dy += 2) {
@@ -105,6 +108,26 @@ function findCup(rgba, w, h) {
 }
 
 /* --- 2. grounds and china --- */
+
+/** What the picture inside the rim is like. rgba: SIZE x SIZE, cup centred at radius R. */
+function quality(rgba) {
+  const c = R + PAD, grey = new Float32Array(SIZE * SIZE), lights = [], steps = []; let coffee = 0;
+  for (let i = 0; i < grey.length; i++) grey[i] = 0.3 * rgba[4 * i] + 0.59 * rgba[4 * i + 1] + 0.11 * rgba[4 * i + 2];
+  const fine = blur(grey, SIZE, SIZE, 1), coarse = blur(grey, SIZE, SIZE, 4); // what lies between them is detail the eye needs; camera noise is finer
+  for (let y = 1; y < SIZE - 1; y++) for (let x = 1; x < SIZE - 1; x++) {
+    if (Math.hypot(x - c, y - c) > R * 0.9) continue;
+    const i = y * SIZE + x; lights.push(grey[i]); steps.push(Math.abs(fine[i] - coarse[i]));
+    if (brown(rgba[4 * i], rgba[4 * i + 1], rgba[4 * i + 2])) coffee++;
+  }
+  const at = (list, q) => Float32Array.from(list).sort()[Math.floor(q * (list.length - 1))];
+  return { light: at(lights, 0.9), sharpness: 100 * at(steps, 0.98) / Math.max(1, at(lights, 0.95) - at(lights, 0.05)), coffee: coffee / lights.length };
+}
+
+/** Why this photo cannot be read, or null. limits: [scan] in config.toml. */
+function problem(rgba, limits) {
+  const q = quality(rgba);
+  return q.light < limits.min_light ? "dark" : q.coffee < limits.min_coffee ? "nothing" : q.sharpness < limits.min_sharpness ? "blurry" : null;
+}
 
 /** rgba: SIZE x SIZE picture with the cup centred at radius R. Returns 1 for grounds, 0 for china, evened out for shadows. */
 function groundMap(rgba) {
@@ -320,7 +343,7 @@ function features(symbol, angle) {
 
 const size = side => side < 100 ? "small" : side < 150 ? "medium" : "large";
 
-const See = { R, PAD, SIZE, EDGE, SIDES, LOOK, blur, findCup, groundMap, softened, look, loadNet, name, scan, lookTwice, standouts, wonder, choose, place, features, size };
+const See = { R, PAD, SIZE, EDGE, SIDES, LOOK, blur, findCup, quality, problem, groundMap, softened, look, loadNet, name, scan, lookTwice, standouts, wonder, choose, place, features, size };
 if (typeof module !== "undefined") module.exports = See;
 if (typeof WorkerGlobalScope !== "undefined" && self instanceof WorkerGlobalScope) {
   let net;

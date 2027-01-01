@@ -60,6 +60,27 @@ def test_nothing_can_be_sent_away():
     assert "Για διασκέδαση" in page and "Quick, Draw!" in page and "CC BY 4.0" in page
 
 
+def test_every_greek_line_has_english():
+    assert DATA["voice"].keys() == DATA["voice_en"].keys()
+    meanings = [m for s in DATA["symbols"].values() for m in s["meanings"]] + DATA["combinations"]
+    assert all(m["en"].strip() and not forbidden_topics(m["en"]) for m in meanings)
+    extra = set(json.loads((SCAN / "meanings_en.json").read_text())) - {m["text"] for m in meanings}
+    assert extra == {"_"}
+
+
+@needs_node
+def test_bad_photos_are_turned_away(tmp_path):
+    def photo(name, change):
+        picture = Image.open(SCAN.parent / "app/example-cup.jpg").convert("RGB").crop((230, 265, 890, 925)).resize((620, 620))
+        (tmp_path / name).write_bytes(change(picture).convert("RGBA").tobytes())
+        return node("problem", str(tmp_path / name))
+    assert photo("good", lambda p: p) is None
+    assert photo("dim", lambda p: p.point(lambda v: v * 0.5)) is None
+    assert photo("dark", lambda p: p.point(lambda v: v * 0.22)) == "dark"
+    assert photo("blur", lambda p: p.filter(ImageFilter.GaussianBlur(11))) == "blurry"
+    assert photo("sky", lambda p: Image.new("RGB", p.size, (120, 160, 210))) == "nothing"
+
+
 def test_our_lines_cover_what_the_page_can_name_and_stay_within_limits():
     voice = DATA["voice"]
     general = {k.split("@")[0].split("#")[0] for k in voice}
@@ -91,6 +112,9 @@ def test_every_symbol_in_every_place_gives_a_clean_reading():
         text = " ".join(s["text"] for s in r["sentences"])
         assert not forbidden_topics(text), (shapes, text)
         assert "undefined" not in text and "null" not in text and ".." not in text
+        english = " ".join(s["text"] for s in r["english"])
+        assert not forbidden_topics(english) and not re.search("[α-ωά-ώ]|undefined|null", english), english
+        assert [s["ids"] for s in r["english"]] == [s["ids"] for s in r["sentences"]]
         for s in r["sentences"]:  # everything said about the drinker points back at a figure
             assert s["ids"] or "δεν ξεχώρισα" in s["text"] or "Δεν ξεχώρισα" in s["text"]
 
