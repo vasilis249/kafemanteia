@@ -75,7 +75,7 @@ final class KafemanteiaTests: XCTestCase {
         shop.resetToDefaultState(); shop.clearTransactions(); shop.disableDialogs = true
         Keychain.wipe()
         let wallet = Wallet()
-        func until(_ what: String, _ done: () -> Bool) async { for _ in 0..<60 where !done() { try? await Task.sleep(for: .seconds(0.25)) }; XCTAssertTrue(done(), what) }
+        func until(_ what: String, _ done: () -> Bool) async { for _ in 0..<30 where !done() { await wallet.refresh(); try? await Task.sleep(for: .seconds(0.5)) }; XCTAssertTrue(done(), what) }
         for _ in 0..<10 where wallet.products.count < 2 { await wallet.open(); try await Task.sleep(for: .seconds(0.5)) }
         print("SECONDS prices", Item.allCases.map { wallet.products[$0]?.displayPrice ?? "none" })
         XCTAssertEqual(wallet.products.count, 2)

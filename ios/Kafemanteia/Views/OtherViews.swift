@@ -109,7 +109,7 @@ struct PricesView: View {
             if !wallet.receipts.isEmpty {
                 Title(L("Your purchases"), .title2)
                 ForEach(wallet.receipts) { r in
-                    HStack { VStack(alignment: .leading) { Text(PurchaseView.name(r.item)); Text(verbatim: "\(r.date.formatted(date: .abbreviated, time: .omitted)), \(r.price)").font(.footnote).foregroundStyle(.secondary); if r.waiting { Text(L("Was waiting for approval")).font(.footnote).foregroundStyle(.secondary) } }; Spacer(); ShareLink(item: PurchaseView.proof(r)) { Text(L("Confirmation")) } }
+                    HStack { VStack(alignment: .leading) { Text(PurchaseView.name(r.item)); Text(verbatim: "\(r.date.formatted(Date.FormatStyle(date: .abbreviated, time: .omitted).locale(Locale(identifier: Words.shared.language.rawValue)))), \(r.price)").font(.footnote).foregroundStyle(.secondary); if r.waiting { Text(L("Was waiting for approval")).font(.footnote).foregroundStyle(.secondary) } }; Spacer(); ShareLink(item: PurchaseView.proof(r)) { Text(L("Confirmation")) } }
                 }
             }
         }.navigationTitle(L("Prices and purchases")).navigationBarTitleDisplayMode(.inline).sheet(item: $buying) { PurchaseView(item: $0) }.task { await wallet.open() }

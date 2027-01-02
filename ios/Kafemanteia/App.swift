@@ -6,6 +6,7 @@ struct KafemanteiaApp: App {
     @StateObject private var wallet: Wallet
     @StateObject private var shelf: Shelf
     @StateObject private var reader: Reader
+    @Environment(\.scenePhase) private var phase
     @State private var tab = MainView.Tab.read // kept here, so that changing the language does not change the screen
 
     init() {
@@ -26,6 +27,7 @@ struct KafemanteiaApp: App {
             .environmentObject(words).environmentObject(wallet).environmentObject(shelf).environmentObject(reader)
             .environment(\.locale, Locale(identifier: words.language.rawValue))
             .tint(Color.cupRed)
+            .onChange(of: phase) { _, now in if now == .active { Task { await wallet.refresh() } } }
         }
     }
 }

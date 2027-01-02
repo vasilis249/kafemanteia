@@ -36,6 +36,9 @@ final class Wallet: ObservableObject {
     /// Asks Apple what this account owns.
     func refresh() async {
         for await result in Transaction.unfinished { await take(result) }
+        for await result in Transaction.all { // single readings that Apple gave the money back for. Info.plist asks Apple to list them (iOS 18 and later)
+            if case .verified(let t) = result, t.productID == Item.single.rawValue, t.revocationDate != nil { await take(result) }
+        }
         var owned = false
         for await result in Transaction.currentEntitlements {
             if case .verified(let t) = result, t.productID == Item.lifetime.rawValue, t.revocationDate == nil { owned = true }

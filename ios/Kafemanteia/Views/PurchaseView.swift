@@ -62,21 +62,21 @@ struct PurchaseView: View {
         HStack(spacing: 10) {
             switch step {
             case .ask:
-                Button(L("Go back")) { dismiss() }.buttonStyle(Wide(filled: false))
+                Button(L("Go back")) { dismiss() }.buttonStyle(Wide(filled: false, tall: true))
                 Button(L("Continue")) {
                     step = .check; locked = true
                     Task { try? await Task.sleep(for: .seconds(0.6)); locked = false } // a double tap must not confirm
-                }.buttonStyle(Wide()).disabled(!(adult && waiver) || wallet.products[item] == nil).accessibilityIdentifier("continue")
+                }.buttonStyle(Wide(tall: true)).disabled(!(adult && waiver) || wallet.products[item] == nil).accessibilityIdentifier("continue")
             case .check:
-                Button(L("Cancel")) { step = .cancelled }.buttonStyle(Wide(filled: false)).accessibilityIdentifier("cancel")
-                Button(L("Confirm purchase")) { Task { await pay() } }.buttonStyle(Wide()).disabled(locked).accessibilityIdentifier("confirm")
+                Button(L("Cancel")) { step = .cancelled }.buttonStyle(Wide(filled: false, tall: true)).accessibilityIdentifier("cancel")
+                Button(L("Confirm purchase")) { Task { await pay() } }.buttonStyle(Wide(tall: true)).disabled(locked).accessibilityIdentifier("confirm")
             case .paying: ProgressView().frame(maxWidth: .infinity, minHeight: 50)
             case .bought:
-                if let receipt = wallet.receipts.first { ShareLink(item: Self.proof(receipt)) { Text(L("Save the confirmation")) }.buttonStyle(Wide(filled: false)) }
-                Button(L("Close")) { dismiss() }.buttonStyle(Wide()).accessibilityIdentifier("close")
-            case .waiting, .cancelled, .failed: Button(L("Close")) { dismiss() }.buttonStyle(Wide()).accessibilityIdentifier("close")
+                if let receipt = wallet.receipts.first { ShareLink(item: Self.proof(receipt)) { Text(L("Save the confirmation")) }.buttonStyle(Wide(filled: false, tall: true)) }
+                Button(L("Close")) { dismiss() }.buttonStyle(Wide(tall: true)).accessibilityIdentifier("close")
+            case .waiting, .cancelled, .failed: Button(L("Close")) { dismiss() }.buttonStyle(Wide(tall: true)).accessibilityIdentifier("close")
             }
-        }
+        }.fixedSize(horizontal: false, vertical: true)
     }
 
     private func pay() async {

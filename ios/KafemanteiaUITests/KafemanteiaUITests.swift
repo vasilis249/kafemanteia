@@ -19,10 +19,15 @@ final class KafemanteiaUITests: XCTestCase {
     private func tap(_ id: String, file: StaticString = #filePath, line: UInt = #line) {
         let e = thing(id)
         XCTAssertTrue(e.waitForExistence(timeout: 20), "no \(id)", file: file, line: line)
-        // the tab bar floats over the page: what lies under it must be scrolled up first
-        let floor = app.tabBars.firstMatch.exists && !thing("adult").exists ? app.tabBars.firstMatch.frame.minY - 8 : app.frame.maxY
-        for _ in 0..<6 where !e.isHittable || (e.frame.maxY > floor && e.frame.minY < app.tabBars.firstMatch.frame.minY) { app.swipeUp(velocity: .slow) }
+        // the tab bar floats over the page: what lies under it must be scrolled up first. The pinned buttons do not move.
+        let bar = app.tabBars.firstMatch, pinned = ["read", "continue", "cancel", "confirm", "close", "adult", "waiver", "en", "el"].contains(id)
+        for _ in 0..<6 where !pinned && bar.exists && e.frame.maxY > bar.frame.minY - 90 { scroll() }
         e.tap()
+    }
+    /// A finger along the edge of the page, beside the photo.
+    private func scroll(up: Bool = true) {
+        let a = app.coordinate(withNormalizedOffset: CGVector(dx: 0.02, dy: up ? 0.6 : 0.3)), b = app.coordinate(withNormalizedOffset: CGVector(dx: 0.02, dy: up ? 0.35 : 0.75))
+        a.press(forDuration: 0.05, thenDragTo: b)
     }
     private func see(_ id: String, _ seconds: Double = 20, file: StaticString = #filePath, line: UInt = #line) { XCTAssertTrue(thing(id).waitForExistence(timeout: seconds), "no \(id)", file: file, line: line) }
     private func aim() { tap("example"); see("read") }
@@ -31,12 +36,11 @@ final class KafemanteiaUITests: XCTestCase {
         app.launch()
         see("en"); keep("01-language"); tap("en")
         see("balance"); keep("02-start")
-        aim(); keep("03-aim")
+        aim(); scroll(); scroll(up: false); keep("03-aim") // scrolling must not move the circle
         tap("read"); see("problem") // the terms come first
         tap("terms"); tap("read")
         see("reading", 120); keep("04-reading")
-        app.swipeUp(); app.swipeUp(); keep("05-saw")
-        for _ in 0..<4 { app.swipeDown() }
+        for _ in 0..<4 { scroll() }; keep("05-saw")
         tap("again"); aim(); tap("read") // the free reading is used: this asks for a purchase
         see("continue"); XCTAssertFalse(thing("reading").exists); XCTAssertFalse(thing("continue").isEnabled); XCTAssertFalse(thing("cancel").exists)
         keep("06-buy")
@@ -47,7 +51,6 @@ final class KafemanteiaUITests: XCTestCase {
         tap("read"); tap("adult"); tap("waiver"); tap("continue"); sleep(1); tap("confirm")
         see("bought", 30); keep("08-bought"); XCTAssertEqual(shop.allTransactions().count, 1); tap("close")
         tap("read"); see("reading", 120) // the paid reading
-        for _ in 0..<3 { app.swipeDown() }
         tap("again"); aim(); tap("read"); see("continue") // and that was one reading, not more
     }
 

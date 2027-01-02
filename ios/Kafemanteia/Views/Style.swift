@@ -18,10 +18,10 @@ struct Note: View {
 }
 
 struct Wide: ButtonStyle {
-    var filled = true
+    var filled = true, tall = false // tall: as high as the button next to it
     @Environment(\.isEnabled) private var enabled
     func makeBody(configuration: Configuration) -> some View {
-        configuration.label.font(.body.weight(.semibold)).multilineTextAlignment(.center).padding(.vertical, 14).padding(.horizontal, 18).frame(maxWidth: .infinity, minHeight: 50)
+        configuration.label.font(.body.weight(.semibold)).multilineTextAlignment(.center).padding(.vertical, 14).padding(.horizontal, 14).frame(maxWidth: .infinity, minHeight: 50, maxHeight: tall ? .infinity : nil)
             .foregroundStyle(filled ? Color.white : Color.cupBlue)
             .background { if filled { Capsule().fill(Color.cupRed) } else { Capsule().strokeBorder(Color.cupBlue, lineWidth: 2) } }
             .opacity(!enabled ? 0.45 : configuration.isPressed ? 0.75 : 1).contentShape(.capsule)

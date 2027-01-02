@@ -77,11 +77,13 @@ private struct AimView: View {
                     ZStack {
                         Image(uiImage: photo).resizable()
                         Ring(circle: reader.circle, handle: reader.handle, k: k)
-                    }.contentShape(.rect).gesture(
-                        DragGesture(minimumDistance: 4).onChanged { d in
-                            move((d.translation.width - dragged.width) / k, (d.translation.height - dragged.height) / k, photo.size); dragged = d.translation
-                        }.onEnded { _ in dragged = .zero }
-                    ).simultaneousGesture(MagnifyGesture().onChanged { m in size(reader.circle.r * m.magnification / pinched, photo.size); pinched = m.magnification }.onEnded { _ in pinched = 1 })
+                        // Only a finger inside the circle moves it, and then the page stands still. Beside it the page scrolls.
+                        Color.clear.contentShape(.circle).frame(width: reader.circle.r * 2 * k, height: reader.circle.r * 2 * k).position(x: reader.circle.x * k, y: reader.circle.y * k)
+                            .highPriorityGesture(DragGesture(minimumDistance: 2, coordinateSpace: .named("photo")).onChanged { d in
+                                move((d.translation.width - dragged.width) / k, (d.translation.height - dragged.height) / k, photo.size); dragged = d.translation
+                            }.onEnded { _ in dragged = .zero })
+                            .simultaneousGesture(MagnifyGesture().onChanged { m in size(reader.circle.r * m.magnification / pinched, photo.size); pinched = m.magnification }.onEnded { _ in pinched = 1 })
+                    }.coordinateSpace(.named("photo"))
                 }.aspectRatio(photo.size, contentMode: .fit).clipShape(.rect(cornerRadius: 16)).accessibilityLabel(L("The photo with the circle. Use the sliders below to change it."))
                 let short = min(photo.size.width, photo.size.height)
                 Slide(name: L("Size of the circle"), value: Binding { reader.circle.r / short } set: { reader.circle.r = $0 * short }, range: 0.1...0.75)
@@ -91,11 +93,15 @@ private struct AimView: View {
                 Tick(on: $ticked, id: "terms") { Text(L("I accept the Terms of Use, and I understand that readings are for entertainment only and have no scientific basis.")) }
                 Button(L("Read the Terms of Use")) { terms = true }
             }
-            if let problem = reader.problem { Problem(problem) }
-            VStack(spacing: 12) {
-                Button(wallet.canRead ? L("Read my cup") : L("Get a reading"), action: start).buttonStyle(Wide()).accessibilityIdentifier("read")
-                Button(L("Another photo")) { reader.again() }.buttonStyle(Wide(filled: false))
-            }
+        }
+        .safeAreaInset(edge: .bottom) { // always in view, so that nobody has to scroll past the photo
+            VStack(alignment: .leading, spacing: 10) {
+                if let problem = reader.problem { Problem(problem) }
+                HStack(spacing: 10) {
+                    Button(L("Another photo")) { reader.again() }.buttonStyle(Wide(filled: false, tall: true))
+                    Button(wallet.canRead ? L("Read my cup") : L("Get a reading"), action: start).buttonStyle(Wide(tall: true)).accessibilityIdentifier("read")
+                }.fixedSize(horizontal: false, vertical: true)
+            }.padding(.horizontal, 20).padding(.vertical, 10).frame(maxWidth: 640).frame(maxWidth: .infinity).background(Color.white)
         }
         .sheet(isPresented: $terms) { NavigationStack { LegalView(legal: Content.all.terms).toolbar { Button(L("Close")) { terms = false } } } }
         .sheet(item: $buying) { PurchaseView(item: $0) }
