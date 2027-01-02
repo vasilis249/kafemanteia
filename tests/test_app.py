@@ -91,3 +91,16 @@ def test_legal_pages_exist_and_admit_missing_details():
     assert 'data-v="privacy"' in PAGE and 'data-v="terms"' in PAGE and PAGE.count('class="note draft"') == 2
     assert "Object.values(OWNER).every(Boolean)" in CODE
     assert "Quick, Draw!" in PAGE and "CC BY 4.0" in PAGE
+
+
+def test_nothing_is_bought_before_the_confirm_screen():
+    assert PAGE.index('id="dask"') < PAGE.index('id="dcheck"') < PAGE.index('id="ddone"') and PAGE.count("data-cancel") == 2
+    submit = CODE[CODE.index("$('df').onsubmit"):CODE.index("$('dyes').onclick")]
+    assert "S.credits" not in submit and "S.life" not in submit
+    assert "if(!TEST)return step('dshut')" in CODE  # without ?test no reading is handed out
+
+
+def test_one_free_reading_per_device():
+    wipe = CODE[CODE.index("$('wipe').onclick"):].split("\n", 1)[0]
+    assert "removeItem(KEY)" in wipe and "FREE" not in wipe  # deleting the data does not bring it back
+    assert "one free reading" in PAGE and "A mark that the free reading has been used" in PAGE

@@ -19,7 +19,7 @@ the quality.
 | 5 | The reading | checks and rewrite | the voice, judged by a Greek ear |
 | 6 | Evaluation | arithmetic, locking, labelling page | 30 labelled cups |
 | 7 | Phone page | in an emulated phone browser | on a real phone |
-| + | Page without a key, `scan/` | in an emulated phone browser, on one real cup | how well it names figures in real cups |
+| + | Scanner without a key, `scan/` and `app/` | in an emulated phone browser, on one real cup | how well it names figures in real cups |
 
 ## The knowledge base
 
@@ -64,10 +64,10 @@ Without `FOLDER`, `read` and `check` ask for each photo. Settings are in `config
 
 **Cost.** Each command prints about what it spent. We expect roughly $1 per cup, but this has not been measured.
 
-## The page without a key
+## The scanner without a key
 
 `scan/` reads a cup with no API key and no server, so it can run on GitHub Pages. The customer page in `app/` uses it in
-Greek and English; `scan/index.html` is a plain page in Greek. A small network in the
+Greek and English. It has no page of its own. A small network in the
 browser looks for 54 figures, the rules of step 4 choose the sourced meanings, and the text is put together from lines we
 wrote. The photo never leaves the phone.
 

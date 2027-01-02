@@ -2,20 +2,27 @@
 {
 /* FILL THESE IN before going live. Until then the legal pages say that they are a draft. */
 const OWNER={name:'',address:'',country:'',email:''};
-const TERMS='2027-01-01'; // the date on the Terms of Use; a new date makes the app ask for consent again
+const TERMS='2027-01-02'; // the date on the Terms of Use; a new date makes the app ask for consent again
 const EMAIL=OWNER.email||'support@coffeefortunereading.example';
-const KEY='cfr1',$=i=>document.getElementById(i);
+// Payments do not exist yet. Only with ?test in the address do the buttons hand out readings, kept apart from the real ones.
+const TEST=new URLSearchParams(location.search).has('test');
+const KEY=TEST?'cfr1-test':'cfr1',FREE=KEY+'-free',$=i=>document.getElementById(i);
 const el=(tag,text,...inside)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;e.append(...inside);return e};
 const press=(text,does)=>{const b=el('button',text);b.type='button';b.onclick=()=>does(b);return b};
-let S={freeUsed:false,credits:0,life:false,terms:'',hist:[],bought:[],lang:''};
-try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
-S.hist=S.hist.filter(h=>Array.isArray(h.r?.text));
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+let S;
+const load=()=>{S={freeUsed:false,credits:0,life:false,terms:'',hist:[],bought:[],lang:''};
+ try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'));if(localStorage.getItem(FREE))S.freeUsed=true}catch{}
+ if(!TEST)Object.assign(S,{credits:0,life:false,bought:[]}); // left over from test purchases. Remove this line when payments are real
+ S.hist=S.hist.filter(h=>Array.isArray(h.r?.text))};
+/** One free reading per device: its mark is kept apart, so that deleting the rest does not bring the free reading back. */
+const save=()=>{try{if(S.freeUsed)localStorage.setItem(FREE,'1');localStorage.setItem(KEY,JSON.stringify(S));return true}catch{return false}};
+load();save();
 
 /* language: the English in index.html is the key, el.js holds the Greek. t() is for words that change while the page runs */
 let lang=['el','en'].includes(S.lang)?S.lang:/^el/i.test(navigator.language)?'el':'en';
 const t=(x,v={})=>(lang==='el'&&window.EL?.[x]||x).replace(/\{(\w+)\}/g,(_,k)=>v[k]);
 const can=()=>S.life||!S.freeUsed||S.credits>0;
+addEventListener('storage',e=>{if([KEY,FREE,null].includes(e.key)){load();balance();past()}}); // the app is open twice
 
 $('hist').innerHTML=[
 ['Yemen and Arabia','Coffee drinking is recorded among Sufis in Yemen in the 1400s. In Arabic, reading the cup is <i>qira’at al-finjan</i>. Nizar Qabbani’s poem “The Fortune Teller” (Qari’at al-Finjan), sung by Abdel Halim Hafez in 1976, made the cup reader famous across the Arab world.'],
@@ -49,7 +56,7 @@ const route=first=>{const h=location.hash.slice(1),v=views.some(s=>s.dataset.v==
 addEventListener('hashchange',route);
 
 /* balance and purchases (test mode: swap the submit handler for StoreKit / Play Billing) */
-const balance=()=>{const b=S.life?t('Lifetime readings are active.'):!S.freeUsed?t('Your first reading is free.'):S.credits>1?t('You have {n} paid readings left.',{n:S.credits}):S.credits?t('You have 1 paid reading left.'):t('You have used your free reading. Each new reading is 5 USD.');
+const balance=()=>{const b=S.life?t('Lifetime readings are active.'):!S.freeUsed?t('Your first reading is free.'):S.credits>1?t('You have {n} paid readings left.',{n:S.credits}):S.credits?t('You have 1 paid reading left.'):t('You have used the free reading of this device. Each new reading is 5 USD.')+(TEST?'':' '+t('Purchases are not open yet.'));
  $('bal').textContent=$('bal2').textContent=b;$('read').textContent=can()?t('Read my cup'):t('Get a reading for $5');$('lifeb').disabled=S.life;$('lifeb').textContent=S.life?t('Lifetime active'):t('Get lifetime readings');document.querySelector('[data-buy=one]').disabled=S.life;
  $('bought').hidden=!S.bought.length;$('boughtlist').replaceChildren(...S.bought.map(b=>{const d=el('div',null,el('span',`${new Date(b.at).toLocaleDateString(lang)}: ${item(b.kind)}, ${b.price} `),press(t('Save the confirmation'),()=>keep(b)));d.className='row';return d}))};
 const item=kind=>kind==='life'?t('Lifetime readings'):t('One reading');
@@ -57,30 +64,36 @@ const item=kind=>kind==='life'?t('Lifetime readings'):t('One reading');
 const proof=b=>[t('Confirmation of purchase'),t('Test mode: no payment is taken and no card is needed.'),'',`${t('Date')}: ${b.at}`,`${t('Bought')}: ${item(b.kind)}`,`${t('Price')}: ${b.price} USD`,`${t('Seller')}: ${[OWNER.name||t('[not filled in yet]'),OWNER.address,OWNER.country,EMAIL].filter(Boolean).join(', ')}`,'',`${t('You agreed to this:')}`,b.agreed,`${t('Terms of Use')}: ${b.terms}, ${location.href.split('#')[0]}#terms`].join('\n');
 const keep=b=>{const a=el('a'),u=URL.createObjectURL(new Blob([proof(b)],{type:'text/plain;charset=utf-8'}));a.href=u;a.download=`confirmation-${b.at.slice(0,10)}.txt`;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
 let kind,latest;
-const ask=k=>{kind=k;const l=k==='life';$('dh').textContent=item(k);$('dp').textContent=l?'$99.99':'$5.00';$('dd').textContent=l?t('USD, paid once. Includes every reading for as long as we run the app.'):t('USD, for one cup reading.');$('dok').checked=$('dnow').checked=false;$('dgo').disabled=true;$('dask').hidden=false;$('ddone').hidden=true;$('dlg').showModal()};
+const step=id=>{for(const s of['dask','dcheck','dshut','ddone'])$(s).hidden=s!==id};
+const ask=k=>{kind=k;const l=k==='life';$('dh').textContent=item(k);$('dp').textContent=l?'$99.99':'$5.00';$('dd').textContent=l?t('USD, paid once. Includes every reading for as long as we run the app.'):t('USD, for one cup reading.');$('dok').checked=$('dnow').checked=false;$('dgo').disabled=true;step('dask');$('dlg').showModal()};
 document.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>ask(b.dataset.buy));
 $('dok').onchange=$('dnow').onchange=()=>$('dgo').disabled=!($('dok').checked&&$('dnow').checked);
-$('dno').onclick=$('dclose').onclick=()=>$('dlg').close();$('dsave').onclick=()=>keep(latest);
-document.querySelector('[data-leave]').onclick=()=>$('dlg').close();
+document.querySelectorAll('[data-cancel],[data-close],[data-leave]').forEach(b=>b.onclick=()=>$('dlg').close());
+$('dlg').onclose=()=>{if($('dask').hidden&&$('dcheck').hidden)return;const m=t('Cancelled. Nothing was bought.');$('bal2').textContent=m;$('aim-problem').textContent=m};
+$('dsave').onclick=()=>keep(latest);
+/* first the two boxes, then a last look. Nothing is bought before the second button */
 $('df').onsubmit=e=>{e.preventDefault();if($('dask').hidden||!$('dok').checked||!$('dnow').checked)return;
+ step('dcheck');$('dch').focus();$('dyes').disabled=true;setTimeout(()=>$('dyes').disabled=false,600)}; // a double tap must not confirm
+$('dback').onclick=()=>step('dask');
+$('dyes').onclick=()=>{if($('dcheck').hidden)return;if(!TEST)return step('dshut');
  latest={at:new Date().toISOString(),kind,price:$('dp').textContent,agreed:[...document.querySelectorAll('#dask .tick span')].map(x=>'- '+x.textContent).join('\n'),terms:TERMS};
- if(kind==='life')S.life=true;else S.credits++;S.terms=TERMS;S.bought.unshift(latest);save();consent();balance();$('dask').hidden=true;$('ddone').hidden=false};
-$('reset').onclick=()=>{S.freeUsed=false;S.credits=0;S.life=false;S.bought=[];save();balance()};
+ load();if(kind==='life')S.life=true;else S.credits++;S.terms=TERMS;S.bought.unshift(latest);save();consent();balance();$('aim-problem').textContent='';step('ddone')};
+$('reset').onclick=()=>{S.freeUsed=false;S.credits=0;S.life=false;S.bought=[];try{localStorage.removeItem(FREE)}catch{}save();balance()};
 
 /* the scanner: what it asks before reading, and what happens with a reading */
 const consent=()=>{$('okrow').hidden=S.terms===TERMS};
-Reader.may=()=>{if(S.terms!==TERMS&&!$('ok').checked)return t('Tick the box to accept the Terms of Use first.');S.terms=TERMS;save();consent();if(can())return null;ask('one');return ''};
+Reader.may=()=>{load();if(S.terms!==TERMS&&!$('ok').checked)return t('Tick the box to accept the Terms of Use first.');S.terms=TERMS;if(!save())return t('This browser does not let the app remember anything, so it cannot give a free reading. Turn off private browsing and try again.');consent();if(can())return null;ask('one');return ''};
 const counted=new Set();
 Reader.told=({id,small,text,saw})=>{
  if(!counted.has(id)){$('used').textContent=saw.length?'':t('No reading was used.');if(!saw.length)return;
-  counted.add(id);if(!S.life){if(!S.freeUsed)S.freeUsed=true;else S.credits--}S.hist=[{d:id,t:small,r:{text,saw}},...S.hist].slice(0,30)}
+  counted.add(id);if(!S.life){if(!S.freeUsed)S.freeUsed=true;else S.credits=Math.max(0,S.credits-1)}S.hist=[{d:id,t:small,r:{text,saw}},...S.hist].slice(0,30)}
  const h=S.hist.find(h=>h.d===id);if(h&&saw.length)h.r={text,saw};save();past();balance()};
 const past=()=>{$('past').hidden=!S.hist.length;$('list').replaceChildren(...S.hist.map(h=>{const b=el('div');b.className='res told';b.style.padding='8px 0 20px';
  if(/^data:image\/jpeg/.test(h.t)){const m=el('img');m.src=h.t;m.alt=t('Cup photo');m.style.cssText='width:120px;border-radius:10px';b.append(m)}
  b.append(el('div',null,...h.r.text.map(x=>el('p',x))),el('small',h.r.saw.map(s=>`${s.name}: ${s.place}`).join(' · ')),el('small',t('For entertainment only. No scientific basis.')));
  const row=el('div',null,press(t('Copy reading'),b=>copy([...h.r.text,t('For entertainment only. No scientific basis.')].join('\n\n'),b)),press(t('Delete this reading'),()=>{S.hist=S.hist.filter(x=>x!==h);save();past()}));row.className='row';b.append(row);
  return el('details',null,el('summary',`${new Date(h.d).toLocaleDateString(lang,{day:'numeric',month:'long',year:'numeric'})}: ${h.r.saw.map(s=>s.name).join(', ')}`),b)}))};
-$('wipe').onclick=()=>{if(!confirm(t('This deletes your past readings, your balance and your purchase records from this device. It cannot be undone.')))return;try{localStorage.removeItem(KEY)}catch{}location.hash='';location.reload()};
+$('wipe').onclick=()=>{if(!confirm(t('This deletes your past readings, your balance and your purchase records from this device. It does not bring back the free reading. It cannot be undone.')))return;try{localStorage.removeItem(KEY)}catch{}location.hash='';location.reload()};
 
 /* the fixed words: every text and label in the page, remembered in English before anything is translated */
 document.querySelectorAll('option').forEach(o=>o.value=o.textContent);
@@ -89,7 +102,7 @@ for(let n;n=walk.nextNode();){const x=n.data.trim();if(x&&!n.parentElement.close
 for(const a of['alt','aria-label'])document.querySelectorAll(`[${a}]`).forEach(e=>fixed.push([v=>e.setAttribute(a,v),e.getAttribute(a),e.getAttribute(a)]));
 const words=()=>{document.documentElement.lang=lang;document.title=t('Coffee Fortune Reading');for(const[set,whole,x]of fixed)set(whole.replace(x,()=>t(x)));
  document.querySelectorAll('.sw').forEach(b=>{b.textContent=lang==='el'?'English':'Ελληνικά';b.lang=lang==='el'?'en':'el'});
- document.querySelectorAll('[data-own]').forEach(d=>d.textContent=OWNER[d.dataset.own]||t('[not filled in yet]'));document.querySelectorAll('.draft').forEach(d=>d.hidden=Object.values(OWNER).every(Boolean));
+ document.querySelectorAll('[data-own]').forEach(d=>d.textContent=OWNER[d.dataset.own]||t('[not filled in yet]'));document.querySelectorAll('[data-when]').forEach(d=>d.hidden=(d.dataset.when==='test')!==TEST);document.querySelectorAll('.draft').forEach(d=>d.hidden=Object.values(OWNER).every(Boolean));
  $('cpst').textContent='';balance();past();consent();Reader.speak(lang)};
 const speak=l=>{lang=S.lang=l;save();words();if($('lg').open)$('lg').close()};
 document.querySelectorAll('.sw').forEach(b=>b.onclick=()=>speak(lang==='el'?'en':'el'));

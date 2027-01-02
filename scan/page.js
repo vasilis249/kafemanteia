@@ -1,5 +1,5 @@
 /* The scanner: photo in, circle, scan in the background, results that the person can correct. Nothing is sent anywhere.
-   Runs in scan/index.html and in app/index.html. Both hold the same ids; the app sets window.Reader.may and .told. */
+   Runs in app/index.html, which holds the ids used here. app.js sets window.Reader.may and .told. */
 (() => {
 const $ = id => document.getElementById(id), svg = (tag, a) => { const e = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const k in a) e.setAttribute(k, a[k]); return e; };
 const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };

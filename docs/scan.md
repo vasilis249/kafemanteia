@@ -1,6 +1,6 @@
-# The page without a key
+# The scanner without a key
 
-The code in `scan/` reads a cup inside the browser, for `app/` and for its own page `scan/index.html`. No API key, no server, no upload. For entertainment only.
+The code in `scan/` reads a cup inside the browser, for the customer page in `app/`. No API key, no server, no upload. For entertainment only.
 
 ## How it works
 

@@ -1,4 +1,4 @@
-"""The key-free page in scan/. The browser code runs in Node; without Node those tests are skipped."""
+"""The key-free scanner in scan/. The browser code runs in Node; without Node those tests are skipped."""
 
 import json
 import random
@@ -54,10 +54,10 @@ def test_interpreting_never_gets_the_photo():
 
 
 def test_nothing_can_be_sent_away():
-    page, code = (SCAN / "index.html").read_text(), "".join(p.read_text() for p in SCAN.glob("*.js"))
+    page, code = (SCAN.parent / "app/index.html").read_text(), "".join(p.read_text() for p in SCAN.glob("*.js"))
     assert "connect-src 'self'" in page and "default-src 'none'" in page
     assert not re.search(r"https?://(?!www\.w3\.org)", code) and not re.search("localStorage|indexedDB|sendBeacon|method:", code)
-    assert "Για διασκέδαση" in page and "Quick, Draw!" in page and "CC BY 4.0" in page
+    assert "entertainment only" in page and not (SCAN / "index.html").exists() and "Quick, Draw!" in page and "CC BY 4.0" in page
 
 
 def test_every_greek_line_has_english():

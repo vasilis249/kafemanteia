@@ -171,11 +171,12 @@ g.pin{cursor:pointer}g.pin circle{fill:none;stroke-width:3;vector-effect:non-sca
 <section data-v="pricing" hidden>
  <div class="band"><div class="in"><h1>Your first reading is free</h1><p id="bal2" class="note" role="status"></p>
   <div class="plans">
-   <div class="plan"><div><h3>First reading</h3><div class="price">Free</div><p>One full reading, with no card needed.</p></div><a class="btn" href="#reading">Read my cup</a></div>
+   <div class="plan"><div><h3>First reading</h3><div class="price">Free</div><p>One full reading per device, with no card needed.</p></div><a class="btn" href="#reading">Read my cup</a></div>
    <div class="plan"><div><h3>Single reading</h3><div class="price">$5</div><p>USD, per reading. Charged once for each cup you want read.</p></div><button data-buy="one">Buy one reading</button></div>
    <div class="plan teal"><div><h3>Lifetime readings</h3><div class="price">$99.99</div><p>USD, paid once. Every reading is included for as long as we run the app. It costs less than 20 single readings.</p></div><button class="go" data-buy="life" id="lifeb">Get lifetime readings</button></div>
   </div><p><b>No refund for a change of mind.</b> Access starts as soon as you buy, and you expressly agree to give up the 14-day right to cancel. Photos that can’t be read never use up a reading. <a href="#terms">Terms of Use</a></p>
-  <p class="note">Test mode: the buttons behave like real purchases, but no payment is taken. <button type="button" id="reset" style="min-height:44px;padding:8px 16px;font-size:15px;margin-left:6px">Reset test purchases</button></p>
+  <p class="note" data-when="closed">Purchases are not open yet. You can look through the steps, but nothing is charged and no reading is added.</p>
+  <p class="note" data-when="test">Test mode: the buttons behave like real purchases, but no payment is taken. <button type="button" id="reset" style="min-height:44px;padding:8px 16px;font-size:15px;margin-left:6px">Reset test purchases</button></p>
   <div id="bought" hidden><h2>Your purchases</h2><div id="boughtlist"></div></div></div></div>
 </section>
 
@@ -190,15 +191,15 @@ g.pin{cursor:pointer}g.pin circle{fill:none;stroke-width:3;vector-effect:non-sca
 </section>
 
 <section data-v="privacy" hidden><div class="band"><div class="in"><div class="law">
- <h1>Privacy Policy</h1><p class="small">Last updated: 1 January 2027</p><p class="note draft" hidden><b>Draft.</b> The owner’s details are not filled in yet, so this page is not complete.</p>
+ <h1>Privacy Policy</h1><p class="small">Last updated: 2 January 2027</p><p class="note draft" hidden><b>Draft.</b> The owner’s details are not filled in yet, so this page is not complete.</p>
  <p><b>In short: your photo never leaves your device. The app has no accounts, no ads and no tracking.</b></p>
  <h2>Who is responsible</h2><dl><dt>Name</dt><dd data-own="name" translate="no"></dd><dt>Address</dt><dd data-own="address" translate="no"></dd><dt>Country</dt><dd data-own="country" translate="no"></dd><dt>Email</dt><dd data-own="email" translate="no"></dd></dl>
  <h2>Your photos</h2>
  <p>The app reads your photo on your own device. AI that runs on the device looks for shapes in the grounds. The photo is not uploaded, and no AI company, and nobody else, receives it.</p>
  <h2>What is kept on your device</h2>
- <ul><li>Your language, and the fact that you accepted the Terms of Use.</li><li>Your balance and a record of your purchases, with the consent you gave.</li><li>Your last 30 readings, each with a small picture of the cup.</li></ul>
- <p>Your browser keeps these only so that the app works. We cannot see them. You can delete a single reading, or everything, whenever you like.</p>
- <div><button type="button" id="wipe">Delete everything from this device</button></div>
+ <ul><li>Your language, and the fact that you accepted the Terms of Use.</li><li>Your balance and a record of your purchases, with the consent you gave.</li><li>Your last 30 readings, each with a small picture of the cup.</li><li>A mark that the free reading has been used. It says nothing about you, and it stays when you delete everything else, because each device gets one.</li></ul>
+ <p>Your browser keeps these only so that the app works. We cannot see them. You can delete a single reading, or everything except that mark, whenever you like.</p>
+ <div><button type="button" id="wipe">Delete my data from this device</button></div>
  <p>The app sets no cookies and uses no analytics.</p>
  <h2>What others receive</h2>
  <ul><li><b>Hosting.</b> The app is delivered by GitHub Pages (GitHub, Inc., USA). When you open it, GitHub receives your internet address and stores it for security. We do not see it. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub’s privacy statement</a> explains how it protects data, also outside your country.</li>
@@ -216,7 +217,7 @@ g.pin{cursor:pointer}g.pin circle{fill:none;stroke-width:3;vector-effect:non-sca
 </div></div></div></section>
 
 <section data-v="terms" hidden><div class="band"><div class="in"><div class="law">
- <h1>Terms of Use</h1><p class="small">Last updated: 1 January 2027</p><p class="note draft" hidden><b>Draft.</b> The owner’s details are not filled in yet, so this page is not complete.</p>
+ <h1>Terms of Use</h1><p class="small">Last updated: 2 January 2027</p><p class="note draft" hidden><b>Draft.</b> The owner’s details are not filled in yet, so this page is not complete.</p>
  <p>These terms are an agreement between you and the owner of the app. By accepting them, you agree to them.</p>
  <h2>1. The owner</h2><dl><dt>Name</dt><dd data-own="name" translate="no"></dd><dt>Address</dt><dd data-own="address" translate="no"></dd><dt>Country</dt><dd data-own="country" translate="no"></dd><dt>Email</dt><dd data-own="email" translate="no"></dd></dl>
  <h2>2. For entertainment only</h2>
@@ -228,7 +229,7 @@ g.pin{cursor:pointer}g.pin circle{fill:none;stroke-width:3;vector-effect:non-sca
  <h2>5. Your photos</h2>
  <p>Use only photos that you have the right to use, and keep people out of them.</p>
  <h2>6. Purchases</h2>
- <p>You see the full price before you buy. A single reading covers one cup, and is used up only when the app names at least one shape in it. “Lifetime” means every reading for as long as we run the app. If we stop running it, we will say so in the app at least 30 days before.</p>
+ <p>Each device gets one free reading. After that, you pay for readings. You see the full price before you buy, and a last screen where you can confirm or cancel. Nothing is bought until you confirm. A single reading covers one cup, and is used up only when the app names at least one shape in it. “Lifetime” means every reading for as long as we run the app. If we stop running it, we will say so in the app at least 30 days before.</p>
  <h2>7. Giving up the right to cancel</h2>
  <p>In the European Union and some other places, you can cancel an online purchase within 14 days. When you buy here, you expressly ask for access at once, and you accept that you then lose this right, and with it a refund for a change of mind. You do this by ticking a separate box, and you get a confirmation to keep.</p>
  <p>If the law where you live does not let you give up this right for what you bought, you still have it. To use it, write to us within 14 days of buying.</p>
@@ -260,9 +261,13 @@ g.pin{cursor:pointer}g.pin circle{fill:none;stroke-width:3;vector-effect:non-sca
 <dialog id="dlg" aria-labelledby="dh"><form class="stack" id="df" method="dialog"><h2 id="dh"></h2><div class="price" id="dp"></div><p id="dd"></p>
 <div class="stack" id="dask"><label class="tick"><input type="checkbox" id="dok"><span>I am 18 or older and I accept <a href="#terms" data-leave>the Terms of Use</a>. I understand that readings are for entertainment only.</span></label>
 <label class="tick"><input type="checkbox" id="dnow"><span id="waiver">I expressly ask for access right away, and I accept that I then lose my 14-day right to cancel, and with it a refund for a change of mind.</span></label>
-<p class="note">Test mode: no payment is taken and no card is needed.</p>
-<div class="row"><button class="go" id="dgo" disabled>Complete test purchase</button><button type="button" id="dno">Cancel</button></div></div>
-<div class="stack" id="ddone" hidden><p>Your purchase is complete. Keep this confirmation: it also records what you agreed to.</p><div class="row"><button type="button" class="go" id="dsave">Save the confirmation</button><button type="button" id="dclose">Close</button></div></div></form></dialog>
+<div class="row"><button class="go" id="dgo" disabled>Continue</button><button type="button" data-cancel>Cancel</button></div></div>
+<div class="stack" id="dcheck" hidden><h3 id="dch" tabindex="-1">Do you want to go ahead?</h3><p>Nothing has been bought yet. If you confirm, access starts at once, and there is no refund for a change of mind.</p>
+<p class="note" data-when="closed">Purchases are not open yet. You can look through the steps, but nothing is charged and no reading is added.</p>
+<p class="note" data-when="test">Test mode: no payment is taken and no card is needed.</p>
+<div class="row"><button type="button" class="go" id="dyes">Confirm purchase</button><button type="button" data-cancel>Cancel</button><button type="button" id="dback">Go back</button></div></div>
+<div class="stack" id="dshut" hidden><p>Purchases are not open yet. Nothing was charged and no reading was added.</p><button type="button" data-close>Close</button></div>
+<div class="stack" id="ddone" hidden><p>Your purchase is complete. Keep this confirmation: it also records what you agreed to.</p><div class="row"><button type="button" class="go" id="dsave">Save the confirmation</button><button type="button" data-close>Close</button></div></div></form></dialog>
 
 <script src="el.js"></script><script src="../scan/see.js"></script><script src="../scan/tell.js"></script><script src="../scan/page.js"></script><script src="app.js"></script>
 </body>
