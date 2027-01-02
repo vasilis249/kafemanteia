@@ -27,3 +27,8 @@ __pycache__/
 tools/net/*.npz
 tools/net/*.pkl
 tools/net/*.png
+# iPhone app: the computer-rendered cup (icon and example) and a drawn test cup, not photos
+!ios/Kafemanteia/Resources/Assets.xcassets/AppIcon.appiconset/icon.png
+!ios/Kafemanteia/Resources/Assets.xcassets/Cup.imageset/cup.jpg
+!ios/KafemanteiaTests/drawn.png
+xcuserdata/

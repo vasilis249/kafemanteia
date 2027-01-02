@@ -1,0 +1,151 @@
+{
+ "quality": {
+  "light": 234.32000732421875,
+  "sharpness": 21.33943050867773,
+  "coffee": 0.1932333815186678
+ },
+ "chosen": [
+  {
+   "x": 334.79999999999995,
+   "y": 448.0799999999999,
+   "side": 118,
+   "flip": false,
+   "names": [
+    "mountain",
+    "triangle",
+    "axe"
+   ],
+   "likeness": 0.96735,
+   "zone": "handle",
+   "clock": 6
+  },
+  {
+   "x": 334.79999999999995,
+   "y": 221.51999999999995,
+   "side": 118,
+   "flip": false,
+   "names": [
+    "boat",
+    "envelope",
+    "star"
+   ],
+   "likeness": 0.72947,
+   "zone": "bottom",
+   "clock": null
+  },
+  {
+   "x": 185.76,
+   "y": 334.24,
+   "side": 232,
+   "flip": false,
+   "names": [
+    "triangle",
+    "house",
+    "mountain"
+   ],
+   "likeness": 0.66105,
+   "zone": "walls",
+   "clock": 9
+  },
+  {
+   "x": 461.43999999999994,
+   "y": 488.31999999999994,
+   "side": 84,
+   "flip": false,
+   "names": [
+    "leaf",
+    "hand",
+    "lightning"
+   ],
+   "likeness": 0.57784,
+   "zone": "handle",
+   "clock": 5
+  },
+  {
+   "x": 407.67999999999995,
+   "y": 219.51999999999998,
+   "side": 84,
+   "flip": false,
+   "names": [
+    "line",
+    "square",
+    "envelope"
+   ],
+   "likeness": 0.4284,
+   "zone": "walls",
+   "clock": 2
+  }
+ ],
+ "asked": [
+  {
+   "x": 142,
+   "y": 117.5,
+   "side": 70,
+   "flip": false,
+   "names": [
+    "eye",
+    "face",
+    "house"
+   ],
+   "likeness": 0.16624,
+   "zone": "rim",
+   "clock": 11
+  },
+  {
+   "x": 82,
+   "y": 156,
+   "side": 70,
+   "flip": false,
+   "names": [
+    "leaf",
+    "triangle",
+    "sword"
+   ],
+   "likeness": 0.3104,
+   "zone": "rim",
+   "clock": 10
+  },
+  {
+   "x": 319.5,
+   "y": 302.5,
+   "side": 70,
+   "flip": true,
+   "names": [
+    "line",
+    "forked_line",
+    "sword"
+   ],
+   "likeness": 0.03618,
+   "zone": "bottom",
+   "clock": null
+  },
+  {
+   "x": 447.5,
+   "y": 390.5,
+   "side": 70,
+   "flip": false,
+   "names": [
+    "snake",
+    "line",
+    "bridge"
+   ],
+   "likeness": 0.16377,
+   "zone": "walls",
+   "clock": 4
+  },
+  {
+   "x": 36.5,
+   "y": 336.5,
+   "side": 70,
+   "flip": false,
+   "names": [
+    "triangle",
+    "mountain",
+    "circle"
+   ],
+   "likeness": 0.45309,
+   "zone": "rim",
+   "clock": 9
+  }
+ ]
+}

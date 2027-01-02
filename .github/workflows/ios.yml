@@ -1,0 +1,45 @@
+# Builds the iPhone app on a Mac and goes through it in the simulator. Needs no Apple account and uploads nothing to Apple.
+name: iPhone app
+on:
+  push:
+    paths: ["ios/**", "scan/**", ".github/workflows/ios.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: ios
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build for a real iPhone, unsigned
+        run: |
+          xcodebuild -version
+          set -o pipefail
+          xcodebuild build -project Kafemanteia.xcodeproj -scheme Kafemanteia -configuration Release -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/phone" CODE_SIGNING_ALLOWED=NO 2>&1 | tee "$RUNNER_TEMP/build.log" | grep -E "error:|warning:|BUILD" | sort -u | head -60
+      - name: Test in the simulator
+        run: |
+          set -o pipefail
+          id=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print([x['udid'] for k in sorted(d) if 'iOS' in k for x in d[k] if x['name'].startswith('iPhone')][-1])")
+          xcrun simctl boot "$id"; xcrun simctl bootstatus "$id" -b > /dev/null
+          xcodebuild test -project Kafemanteia.xcodeproj -scheme Kafemanteia -destination "id=$id" -derivedDataPath "$RUNNER_TEMP/sim" -resultBundlePath "$RUNNER_TEMP/result.xcresult" 2>&1 | tee "$RUNNER_TEMP/test.log" | grep -E "error:|Test Case|TEST|SECONDS"
+      - name: Collect pictures and reasons
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/out/pictures"
+          cp "$RUNNER_TEMP"/*.log "$RUNNER_TEMP/out/" || true
+          xcrun xcresulttool export attachments --path "$RUNNER_TEMP/result.xcresult" --output-path "$RUNNER_TEMP/out/pictures" || true
+          cat "$RUNNER_TEMP"/*.log 2>/dev/null | grep -E "error:|SECONDS|Executed .* tests" | sort -u | head -9 | while read -r line; do echo "::notice::${line//"$GITHUB_WORKSPACE"/}"; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: iphone-app
+          path: ${{ runner.temp }}/out
+          retention-days: 14
