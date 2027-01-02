@@ -82,6 +82,9 @@ label.btn{width:auto}input[type=file]{position:absolute;width:1px;height:1px;min
 .maybe{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}.maybe b{width:100%}.maybe button{font-size:16px;min-height:44px;padding:8px 16px}
 #saw details{grid-column:1/-1;border:0;padding:0}#saw summary{padding:6px 0;color:var(--blue);font-size:15px}#saw blockquote{margin:0 0 8px;padding-left:12px;border-left:3px solid var(--line);font-size:15px}
 g.pin{cursor:pointer}g.pin circle{fill:none;stroke-width:3;vector-effect:non-scaling-stroke}g.pin text{font:700 15px system-ui,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:central}
+.warn{border:2.5px solid var(--err);border-radius:12px;padding:12px 15px;width:100%}.warn b{display:block;color:var(--err);font-size:21px}.warn small{display:block;margin-top:4px}
+#dlg{padding:20px 20px 0}#dlg h2{font-size:25px}#dlg .price{font-size:36px}#df,#df>.stack{gap:11px;width:100%}#dlg h3{font-size:19px;outline:0}
+#df .row{position:sticky;bottom:0;width:100%;background:var(--bg);padding:10px 0 18px;gap:8px}#df .row button{padding:12px 16px;font-size:16px} /* both choices stay in view on a small phone */
 /* terms and privacy */
 .law{max-width:760px;display:grid;gap:12px}.law h1{margin-bottom:6px}.law h2{font-size:24px;margin-top:18px}.law ul{margin:0;padding-left:22px;display:grid;gap:6px}.law dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px}.law dt{color:var(--soft)}.law dd{margin:0;font-weight:600;overflow-wrap:anywhere}
 </style>
@@ -229,7 +232,7 @@ g.pin{cursor:pointer}g.pin circle{fill:none;stroke-width:3;vector-effect:non-sca
  <h2>5. Your photos</h2>
  <p>Use only photos that you have the right to use, and keep people out of them.</p>
  <h2>6. Purchases</h2>
- <p>Each device gets one free reading. After that, you pay for readings. You see the full price before you buy, and a last screen where you can confirm or cancel. Nothing is bought until you confirm. A single reading covers one cup, and is used up only when the app names at least one shape in it. “Lifetime” means every reading for as long as we run the app. If we stop running it, we will say so in the app at least 30 days before.</p>
+ <p>Each device gets one free reading. After that, you pay for readings. You see the full price before you buy, and a last screen where you can confirm or cancel. Nothing is bought until you confirm. After that you cannot cancel, apart from what sections 7 and 8 say. A single reading covers one cup, and is used up only when the app names at least one shape in it. “Lifetime” means every reading for as long as we run the app. If we stop running it, we will say so in the app at least 30 days before.</p>
  <h2>7. Giving up the right to cancel</h2>
  <p>In the European Union and some other places, you can cancel an online purchase within 14 days. When you buy here, you expressly ask for access at once, and you accept that you then lose this right, and with it a refund for a change of mind. You do this by ticking a separate box, and you get a confirmation to keep.</p>
  <p>If the law where you live does not let you give up this right for what you bought, you still have it. To use it, write to us within 14 days of buying.</p>
@@ -261,12 +264,13 @@ g.pin{cursor:pointer}g.pin circle{fill:none;stroke-width:3;vector-effect:non-sca
 <dialog id="dlg" aria-labelledby="dh"><form class="stack" id="df" method="dialog"><h2 id="dh"></h2><div class="price" id="dp"></div><p id="dd"></p>
 <div class="stack" id="dask"><label class="tick"><input type="checkbox" id="dok"><span>I am 18 or older and I accept <a href="#terms" data-leave>the Terms of Use</a>. I understand that readings are for entertainment only.</span></label>
 <label class="tick"><input type="checkbox" id="dnow"><span id="waiver">I expressly ask for access right away, and I accept that I then lose my 14-day right to cancel, and with it a refund for a change of mind.</span></label>
-<div class="row"><button class="go" id="dgo" disabled>Continue</button><button type="button" data-cancel>Cancel</button></div></div>
-<div class="stack" id="dcheck" hidden><h3 id="dch" tabindex="-1">Do you want to go ahead?</h3><p>Nothing has been bought yet. If you confirm, access starts at once, and there is no refund for a change of mind.</p>
-<p class="note" data-when="closed">Purchases are not open yet. You can look through the steps, but nothing is charged and no reading is added.</p>
+<div class="row"><button class="go" id="dgo" disabled>Continue</button><button type="button" data-leave>Go back</button></div></div>
+<div class="stack" id="dcheck" hidden><h3 id="dch" tabindex="-1">Do you want to go ahead?</h3><div class="warn" id="dwarn"><b>No refunds.</b> <span>Once you buy, you cannot cancel, and you do not get your money back if you change your mind.</span> <small>The only exception is rights that the law does not let you give up, for example if what you bought does not work.</small></div>
+<p>Nothing has been bought yet. If you confirm, access starts at once.</p>
+<p class="note" data-when="closed">Purchases are not open yet, so nothing is charged.</p>
 <p class="note" data-when="test">Test mode: no payment is taken and no card is needed.</p>
-<div class="row"><button type="button" class="go" id="dyes">Confirm purchase</button><button type="button" data-cancel>Cancel</button><button type="button" id="dback">Go back</button></div></div>
-<div class="stack" id="dshut" hidden><p>Purchases are not open yet. Nothing was charged and no reading was added.</p><button type="button" data-close>Close</button></div>
+<div class="row"><button type="button" class="go" id="dyes">Confirm purchase</button><button type="button" data-cancel>Cancel</button></div></div>
+<div class="stack" id="dshut" hidden><p>Purchases are not open yet. Nothing was charged and no reading was added.</p><div class="row"><button type="button" data-close>Close</button></div></div>
 <div class="stack" id="ddone" hidden><p>Your purchase is complete. Keep this confirmation: it also records what you agreed to.</p><div class="row"><button type="button" class="go" id="dsave">Save the confirmation</button><button type="button" data-close>Close</button></div></div></form></dialog>
 
 <script src="el.js"></script><script src="../scan/see.js"></script><script src="../scan/tell.js"></script><script src="../scan/page.js"></script><script src="app.js"></script>

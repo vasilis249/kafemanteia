@@ -84,7 +84,10 @@ def test_refunds_are_given_up_expressly():
     assert len(boxes) == 3 and not any("checked" in b for b in boxes)
     assert "!($('dok').checked&&$('dnow').checked)" in CODE  # two separate boxes, both needed
     assert "14-day right to cancel" in PAGE and "b.agreed" in CODE  # the confirmation repeats the exact words
-    assert "No refunds" not in PAGE
+    last = PAGE[PAGE.index('id="dcheck"'):PAGE.index('id="ddone"')]
+    assert "<b>No refunds.</b>" in last and "cannot cancel" in last
+    assert "rights that the law does not let you give up" in last  # a flat "no refunds" would itself break the law
+    assert PAGE.count("No refunds") == 1 and "#dwarn" in CODE  # the confirmation repeats the warning
 
 
 def test_legal_pages_exist_and_admit_missing_details():
@@ -94,7 +97,7 @@ def test_legal_pages_exist_and_admit_missing_details():
 
 
 def test_nothing_is_bought_before_the_confirm_screen():
-    assert PAGE.index('id="dask"') < PAGE.index('id="dcheck"') < PAGE.index('id="ddone"') and PAGE.count("data-cancel") == 2
+    assert PAGE.index('id="dask"') < PAGE.index('id="dcheck"') < PAGE.index('id="ddone"') and PAGE.count("data-cancel") == 1
     submit = CODE[CODE.index("$('df').onsubmit"):CODE.index("$('dyes').onclick")]
     assert "S.credits" not in submit and "S.life" not in submit
     assert "if(!TEST)return step('dshut')" in CODE  # without ?test no reading is handed out

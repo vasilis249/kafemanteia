@@ -69,14 +69,13 @@ const ask=k=>{kind=k;const l=k==='life';$('dh').textContent=item(k);$('dp').text
 document.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>ask(b.dataset.buy));
 $('dok').onchange=$('dnow').onchange=()=>$('dgo').disabled=!($('dok').checked&&$('dnow').checked);
 document.querySelectorAll('[data-cancel],[data-close],[data-leave]').forEach(b=>b.onclick=()=>$('dlg').close());
-$('dlg').onclose=()=>{if($('dask').hidden&&$('dcheck').hidden)return;const m=t('Cancelled. Nothing was bought.');$('bal2').textContent=m;$('aim-problem').textContent=m};
+$('dlg').onclose=()=>{if($('dcheck').hidden)return;const m=t('Cancelled. Nothing was bought.');$('bal2').textContent=m;$('aim-problem').textContent=m};
 $('dsave').onclick=()=>keep(latest);
 /* first the two boxes, then a last look. Nothing is bought before the second button */
 $('df').onsubmit=e=>{e.preventDefault();if($('dask').hidden||!$('dok').checked||!$('dnow').checked)return;
  step('dcheck');$('dch').focus();$('dyes').disabled=true;setTimeout(()=>$('dyes').disabled=false,600)}; // a double tap must not confirm
-$('dback').onclick=()=>step('dask');
 $('dyes').onclick=()=>{if($('dcheck').hidden)return;if(!TEST)return step('dshut');
- latest={at:new Date().toISOString(),kind,price:$('dp').textContent,agreed:[...document.querySelectorAll('#dask .tick span')].map(x=>'- '+x.textContent).join('\n'),terms:TERMS};
+ latest={at:new Date().toISOString(),kind,price:$('dp').textContent,agreed:[...document.querySelectorAll('#dask .tick span, #dwarn')].map(x=>'- '+x.textContent).join('\n'),terms:TERMS};
  load();if(kind==='life')S.life=true;else S.credits++;S.terms=TERMS;S.bought.unshift(latest);save();consent();balance();$('aim-problem').textContent='';step('ddone')};
 $('reset').onclick=()=>{S.freeUsed=false;S.credits=0;S.life=false;S.bought=[];try{localStorage.removeItem(FREE)}catch{}save();balance()};
 

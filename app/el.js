@@ -282,7 +282,6 @@ window.EL = {
 "by Google (": "της Google (",
 "explains how it protects data, also outside your country.": "εξηγεί πώς προστατεύει τα δεδομένα, και εκτός της χώρας σου.",
 "·": "·",
-"Each device gets one free reading. After that, you pay for readings. You see the full price before you buy, and a last screen where you can confirm or cancel. Nothing is bought until you confirm. A single reading covers one cup, and is used up only when the app names at least one shape in it. “Lifetime” means every reading for as long as we run the app. If we stop running it, we will say so in the app at least 30 days before.": "Κάθε συσκευή έχει μία δωρεάν ανάγνωση. Μετά, οι αναγνώσεις πληρώνονται. Βλέπεις όλη την τιμή πριν αγοράσεις, και μια τελευταία οθόνη όπου επιβεβαιώνεις ή ακυρώνεις. Τίποτα δεν αγοράζεται πριν επιβεβαιώσεις. Μία ανάγνωση καλύπτει ένα φλιτζάνι, και χρεώνεται μόνο όταν η εφαρμογή ονομάσει τουλάχιστον ένα σχήμα σε αυτό. «Για πάντα» σημαίνει κάθε ανάγνωση για όσο λειτουργεί η εφαρμογή. Αν τη σταματήσουμε, θα το πούμε μέσα στην εφαρμογή τουλάχιστον 30 ημέρες πριν.",
 "Last updated: 2 January 2027": "Τελευταία ενημέρωση: 2 Ιανουαρίου 2027",
 "One full reading per device, with no card needed.": "Μία ολόκληρη ανάγνωση ανά συσκευή, χωρίς κάρτα.",
 "Purchases are not open yet. You can look through the steps, but nothing is charged and no reading is added.": "Οι αγορές δεν έχουν ανοίξει ακόμη. Μπορείς να δεις τα βήματα, αλλά δεν χρεώνεσαι τίποτα και δεν προστίθεται ανάγνωση.",
@@ -293,11 +292,16 @@ window.EL = {
 "Delete my data from this device": "Σβήσε τα δεδομένα μου από αυτή τη συσκευή",
 "Continue": "Συνέχεια",
 "Do you want to go ahead?": "Θέλεις να προχωρήσεις;",
-"Nothing has been bought yet. If you confirm, access starts at once, and there is no refund for a change of mind.": "Δεν έχει αγοραστεί τίποτα ακόμη. Αν επιβεβαιώσεις, η πρόσβαση ξεκινά αμέσως, και δεν γίνεται επιστροφή χρημάτων αν αλλάξεις γνώμη.",
 "Confirm purchase": "Επιβεβαίωση αγοράς",
 "Go back": "Πίσω",
 "Cancelled. Nothing was bought.": "Ακυρώθηκε. Δεν αγοράστηκε τίποτα.",
 "You have used the free reading of this device. Each new reading is 5 USD.": "Η δωρεάν ανάγνωση αυτής της συσκευής χρησιμοποιήθηκε. Κάθε καινούργια κοστίζει 5 δολάρια.",
 "This browser does not let the app remember anything, so it cannot give a free reading. Turn off private browsing and try again.": "Αυτός ο browser δεν αφήνει την εφαρμογή να θυμάται τίποτα, οπότε δεν μπορεί να δώσει δωρεάν ανάγνωση. Κλείσε την ιδιωτική περιήγηση και δοκίμασε ξανά.",
-"This deletes your past readings, your balance and your purchase records from this device. It does not bring back the free reading. It cannot be undone.": "Έτσι σβήνουν από αυτή τη συσκευή οι παλιές σου αναγνώσεις, το υπόλοιπό σου και τα στοιχεία των αγορών σου. Η δωρεάν ανάγνωση δεν επιστρέφει. Δεν γίνεται αναίρεση."
+"This deletes your past readings, your balance and your purchase records from this device. It does not bring back the free reading. It cannot be undone.": "Έτσι σβήνουν από αυτή τη συσκευή οι παλιές σου αναγνώσεις, το υπόλοιπό σου και τα στοιχεία των αγορών σου. Η δωρεάν ανάγνωση δεν επιστρέφει. Δεν γίνεται αναίρεση.",
+"Each device gets one free reading. After that, you pay for readings. You see the full price before you buy, and a last screen where you can confirm or cancel. Nothing is bought until you confirm. After that you cannot cancel, apart from what sections 7 and 8 say. A single reading covers one cup, and is used up only when the app names at least one shape in it. “Lifetime” means every reading for as long as we run the app. If we stop running it, we will say so in the app at least 30 days before.": "Κάθε συσκευή έχει μία δωρεάν ανάγνωση. Μετά, οι αναγνώσεις πληρώνονται. Βλέπεις όλη την τιμή πριν αγοράσεις, και μια τελευταία οθόνη όπου επιβεβαιώνεις ή ακυρώνεις. Τίποτα δεν αγοράζεται πριν επιβεβαιώσεις. Μετά δεν μπορείς να ακυρώσεις, πέρα από όσα λένε οι ενότητες 7 και 8. Μία ανάγνωση καλύπτει ένα φλιτζάνι, και χρεώνεται μόνο όταν η εφαρμογή ονομάσει τουλάχιστον ένα σχήμα σε αυτό. «Για πάντα» σημαίνει κάθε ανάγνωση για όσο λειτουργεί η εφαρμογή. Αν τη σταματήσουμε, θα το πούμε μέσα στην εφαρμογή τουλάχιστον 30 ημέρες πριν.",
+"Nothing has been bought yet. If you confirm, access starts at once.": "Δεν έχει αγοραστεί τίποτα ακόμη. Αν επιβεβαιώσεις, η πρόσβαση ξεκινά αμέσως.",
+"No refunds.": "Χωρίς επιστροφή χρημάτων.",
+"Once you buy, you cannot cancel, and you do not get your money back if you change your mind.": "Μόλις αγοράσεις, δεν μπορείς να ακυρώσεις και δεν παίρνεις τα χρήματά σου πίσω αν αλλάξεις γνώμη.",
+"The only exception is rights that the law does not let you give up, for example if what you bought does not work.": "Μόνη εξαίρεση είναι τα δικαιώματα από τα οποία ο νόμος δεν σε αφήνει να παραιτηθείς, για παράδειγμα αν αυτό που αγόρασες δεν λειτουργεί.",
+"Purchases are not open yet, so nothing is charged.": "Οι αγορές δεν έχουν ανοίξει ακόμη, οπότε δεν χρεώνεσαι τίποτα."
 };
