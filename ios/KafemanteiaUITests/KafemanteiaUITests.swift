@@ -37,7 +37,7 @@ final class KafemanteiaUITests: XCTestCase {
         see("en"); keep("01-language"); tap("en")
         see("balance"); keep("02-start")
         aim(); scroll(); scroll(up: false); keep("03-aim") // scrolling must not move the circle
-        tap("read"); see("problem") // the terms come first
+        tap("read"); see("problem"); sleep(1); keep("03b-terms") // the terms come first
         tap("terms"); tap("read")
         see("reading", 120); keep("04-reading")
         for _ in 0..<4 { scroll() }; keep("05-saw")

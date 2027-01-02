@@ -67,7 +67,8 @@ private struct AimView: View {
     @State private var dragged = CGSize.zero
     @State private var pinched = 1.0
     private var agreed: Bool { accepted == Content.all.terms_date }
-    var body: some View {
+    var body: some View { ScrollViewReader { page in screen(page) } }
+    private func screen(_ page: ScrollViewProxy) -> some View {
         Page {
             Title(L("Does the circle fit the rim?"))
             Text(L("If not, drag it with your finger and change its size. Put the red dot where the handle is."))
@@ -90,7 +91,7 @@ private struct AimView: View {
                 Slide(name: L("Position of the handle"), value: $reader.handle, range: 0...360)
             }
             if !agreed {
-                Tick(on: $ticked, id: "terms") { Text(L("I accept the Terms of Use, and I understand that readings are for entertainment only and have no scientific basis.")) }
+                Tick(on: $ticked, id: "terms") { Text(L("I accept the Terms of Use, and I understand that readings are for entertainment only and have no scientific basis.")) }.id("terms")
                 Button(L("Read the Terms of Use")) { terms = true }
             }
         }
@@ -99,16 +100,16 @@ private struct AimView: View {
                 if let problem = reader.problem { Problem(problem) }
                 HStack(spacing: 10) {
                     Button(L("Another photo")) { reader.again() }.buttonStyle(Wide(filled: false, tall: true))
-                    Button(wallet.canRead ? L("Read my cup") : L("Get a reading"), action: start).buttonStyle(Wide(tall: true)).accessibilityIdentifier("read")
+                    Button(wallet.canRead ? L("Read my cup") : L("Get a reading")) { start(page) }.buttonStyle(Wide(tall: true)).accessibilityIdentifier("read")
                 }.fixedSize(horizontal: false, vertical: true)
             }.padding(.horizontal, 20).padding(.vertical, 10).frame(maxWidth: 640).frame(maxWidth: .infinity).background(Color.white)
         }
         .sheet(isPresented: $terms) { NavigationStack { LegalView(legal: Content.all.terms).toolbar { Button(L("Close")) { terms = false } } } }
         .sheet(item: $buying) { PurchaseView(item: $0) }
     }
-    private func start() {
+    private func start(_ page: ScrollViewProxy) {
         if !agreed {
-            guard ticked else { reader.problem = L("Tick the box to accept the Terms of Use first."); return }
+            guard ticked else { reader.problem = L("Tick the box to accept the Terms of Use first."); withAnimation { page.scrollTo("terms", anchor: .center) }; return }
             accepted = Content.all.terms_date
         }
         guard wallet.writable else { reader.problem = L("This phone does not let the app remember anything, so it cannot give a reading. Restart the phone and try again."); return }
