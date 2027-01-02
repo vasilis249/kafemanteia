@@ -107,7 +107,7 @@ final class Reader: ObservableObject {
 
     func tell() {
         let shapes = marks.map { m in
-            Shape(id: m.key, symbol: m.symbol, zone: m.place.zone, clock: m.place.clock, size: See.sizeWord(m.spot.side), confidence: m.byHand ? 1 : m.spot.likeness, attributes: See.features(m.symbol, m.spot.angle))
+            Figure(id: m.key, symbol: m.symbol, zone: m.place.zone, clock: m.place.clock, size: See.sizeWord(m.spot.side), confidence: m.byHand ? 1 : m.spot.likeness, attributes: See.features(m.symbol, m.spot.angle))
         }
         spoken = Words.shared.language
         telling = try? teller?.tell(shapes, Words.shared.language)

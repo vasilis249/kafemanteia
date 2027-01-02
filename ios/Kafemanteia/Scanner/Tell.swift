@@ -3,7 +3,7 @@
 import Foundation
 import JavaScriptCore
 
-struct Shape: Encodable { let id: String; let symbol: String; let zone: String; let clock: Int?; let size: String; let confidence: Double; let attributes: [String] }
+struct Figure: Encodable { let id: String; let symbol: String; let zone: String; let clock: Int?; let size: String; let confidence: Double; let attributes: [String] }
 
 struct Telling: Decodable {
     struct Meaning: Decodable, Hashable { let text, en, title, url: String }
@@ -42,7 +42,7 @@ final class Teller {
         try self.init(code: String(decoding: bundle.contents("tell", "js"), as: UTF8.self), data: String(decoding: bundle.contents("data", "json"), as: UTF8.self))
     }
 
-    func tell(_ shapes: [Shape], _ language: Language) throws -> Telling {
+    func tell(_ shapes: [Figure], _ language: Language) throws -> Telling {
         js.exception = nil
         let given = String(decoding: try JSONEncoder().encode(shapes), as: UTF8.self)
         guard let text = js.objectForKeyedSubscript("tell").call(withArguments: [given, language.rawValue])?.toString(), js.exception == nil else { throw CocoaError(.coderInvalidValue) }

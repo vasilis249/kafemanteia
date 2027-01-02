@@ -10,7 +10,7 @@ final class KafemanteiaTests: XCTestCase {
         let quality: Quality, chosen, asked: [One]
     }
     private func net() throws -> See.Net { try See.Net(bytes: Bundle.main.contents("net", "bin"), about: Bundle.main.contents("net", "json")) }
-    private func shape(_ symbol: String, _ zone: String = "walls", _ clock: Int? = 9, id: String = "s1") -> Shape { Shape(id: id, symbol: symbol, zone: zone, clock: clock, size: "medium", confidence: 0.6, attributes: []) }
+    private func shape(_ symbol: String, _ zone: String = "walls", _ clock: Int? = 9, id: String = "s1") -> Figure { Figure(id: id, symbol: symbol, zone: zone, clock: clock, size: "medium", confidence: 0.6, attributes: []) }
 
     /// expected.json was written by scan/see.js, the scanner of the web page.
     func testSeesTheSameAsTheWebPage() throws {
