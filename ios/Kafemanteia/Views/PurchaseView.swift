@@ -7,7 +7,11 @@ struct PurchaseView: View {
     @EnvironmentObject private var wallet: Wallet
     @Environment(\.dismiss) private var dismiss
     @AppStorage("terms") private var accepted = ""
-    @State private var step = Step.ask, adult = false, waiver = false, locked = true, terms = false
+    @State private var step = Step.ask
+    @State private var adult = false
+    @State private var waiver = false
+    @State private var locked = true
+    @State private var terms = false
     private var adultWords: String { L("I am 18 or older and I accept the Terms of Use. I understand that readings are for entertainment only.") }
     private var waiverWords: String { L("I expressly ask for access right away, and I accept that I then lose my 14-day right to cancel, and with it a refund for a change of mind.") }
     private var noRefunds: String { L("Once you buy, you cannot cancel, and you do not get your money back if you change your mind.") }

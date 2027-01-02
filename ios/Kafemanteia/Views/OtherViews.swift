@@ -92,7 +92,9 @@ struct MoreView: View {
 
 struct PricesView: View {
     @EnvironmentObject private var wallet: Wallet
-    @State private var buying: Item?, answer: String?, asking = false
+    @State private var buying: Item?
+    @State private var answer: String?
+    @State private var asking = false
     var body: some View {
         Page {
             Note(wallet.balance).accessibilityIdentifier("balance2")

@@ -20,7 +20,9 @@ private struct StartView: View {
     @EnvironmentObject private var reader: Reader
     @EnvironmentObject private var wallet: Wallet
     let guide: () -> Void
-    @State private var camera = false, refused = false, picked: PhotosPickerItem?
+    @State private var camera = false
+    @State private var refused = false
+    @State private var picked: PhotosPickerItem?
     var body: some View {
         Page {
             Image("Cup").resizable().scaledToFit().clipShape(.rect(cornerRadius: 18)).accessibilityLabel(L("A coffee cup from above, with dried grounds showing a bird and a ring"))
@@ -59,8 +61,11 @@ private struct AimView: View {
     @EnvironmentObject private var reader: Reader
     @EnvironmentObject private var wallet: Wallet
     @AppStorage("terms") private var accepted = ""
-    @State private var ticked = false, terms = false, buying: Item?
-    @State private var dragged = CGSize.zero, pinched = 1.0
+    @State private var ticked = false
+    @State private var terms = false
+    @State private var buying: Item?
+    @State private var dragged = CGSize.zero
+    @State private var pinched = 1.0
     private var agreed: Bool { accepted == Content.all.terms_date }
     var body: some View {
         Page {

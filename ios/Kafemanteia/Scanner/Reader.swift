@@ -9,7 +9,7 @@ final class Reader: ObservableObject {
         var symbol: String, byHand = false, asked = false
         var key: String { "s\(id)" }
     }
-    private static let limit = 0.35, most = 8, ask = 5 // below the limit the app asks instead of naming
+    nonisolated private static let limit = 0.35, most = 8, ask = 5 // below the limit the app asks instead of naming
     static let unclear = "unclear"
 
     @Published private(set) var step = Step.start
@@ -29,7 +29,7 @@ final class Reader: ObservableObject {
     init(wallet: Wallet, shelf: Shelf) { self.wallet = wallet; self.shelf = shelf }
 
     /// Loaded once, away from the screen.
-    private static let net = Task.detached(priority: .userInitiated) { try See.Net(bytes: Bundle.main.contents("net", "bin"), about: Bundle.main.contents("net", "json")) }
+    nonisolated private static let net = Task.detached(priority: .userInitiated) { try See.Net(bytes: Bundle.main.contents("net", "bin"), about: Bundle.main.contents("net", "json")) }
     private(set) lazy var teller = try? Teller()
 
     // MARK: the photo and the circle
