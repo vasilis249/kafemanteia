@@ -19,7 +19,7 @@ struct PastView: View {
                         }.onDelete { at in at.map { shelf.entries[$0] }.forEach(shelf.remove) }
                     }
                 }
-            }.navigationTitle(L("Your past readings"))
+            }.navigationTitle(L("Your past readings")).navigationBarTitleDisplayMode(.inline)
         }
     }
 }

@@ -34,8 +34,8 @@ struct Tick<Words: View>: View {
     let id: String
     @ViewBuilder let words: Words
     var body: some View {
-        HStack(alignment: .top, spacing: 12) {
-            Button { on.toggle() } label: { Image(systemName: on ? "checkmark.square.fill" : "square").font(.title2).foregroundStyle(on ? Color.cupRed : Color.cupInk).frame(width: 44, height: 44, alignment: .topLeading) }
+        HStack(alignment: .top, spacing: 6) {
+            Button { on.toggle() } label: { Image(systemName: on ? "checkmark.square.fill" : "square").font(.title2).foregroundStyle(on ? Color.cupRed : Color.cupInk).frame(width: 34, height: 44, alignment: .topLeading).contentShape(.rect) }
                 .accessibilityIdentifier(id).accessibilityAddTraits(on ? .isSelected : [])
             words.font(.callout).onTapGesture { on.toggle() }
         }

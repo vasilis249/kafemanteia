@@ -1,3 +1,5 @@
+import StoreKitTest
+import SwiftUI
 import XCTest
 @testable import Kafemanteia
 
@@ -64,6 +66,53 @@ final class KafemanteiaTests: XCTestCase {
         XCTAssertEqual(l.pays(freeUsed: false), .free); XCTAssertEqual(l.pays(freeUsed: true), .credit)
         l.spend(); l.spend(); XCTAssertNil(l.pays(freeUsed: true))
         l.lifetime = true; XCTAssertEqual(l.pays(freeUsed: false), .lifetime)
+    }
+
+    /// Buys from Apple's test shop: no money, but Apple's real purchase code.
+    @MainActor
+    func testBuyingRefundsAndApproval() async throws {
+        let shop = try SKTestSession(configurationFileNamed: "Products")
+        shop.resetToDefaultState(); shop.clearTransactions(); shop.disableDialogs = true
+        Keychain.wipe()
+        let wallet = Wallet()
+        func until(_ what: String, _ done: () -> Bool) async { for _ in 0..<60 where !done() { try? await Task.sleep(for: .seconds(0.25)) }; XCTAssertTrue(done(), what) }
+        for _ in 0..<10 where wallet.products.count < 2 { await wallet.open(); try await Task.sleep(for: .seconds(0.5)) }
+        print("SECONDS prices", Item.allCases.map { wallet.products[$0]?.displayPrice ?? "none" })
+        XCTAssertEqual(wallet.products.count, 2)
+        for language in [Language.en, .el] {
+            Words.shared.choose(language)
+            try await picture("2\(language == .en ? 1 : 3)-buy-\(language)", PurchaseView(item: .single), wallet)
+            try await picture("2\(language == .en ? 2 : 4)-confirm-\(language)", PurchaseView(item: .lifetime, step: .check), wallet)
+        }
+        let single = await wallet.buy(.single, agreed: ["yes"])
+        XCTAssertEqual(single, .bought); XCTAssertEqual(wallet.ledger.credits, 1); XCTAssertEqual(wallet.receipts.first?.agreed, ["yes"])
+        XCTAssertTrue(PurchaseView.proof(try XCTUnwrap(wallet.receipts.first)).contains("yes"))
+        wallet.spend(); XCTAssertTrue(wallet.freeUsed); XCTAssertEqual(wallet.ledger.credits, 1) // the free reading goes first
+        XCTAssertEqual(Wallet().ledger.credits, 1) // the app is opened again
+        try shop.refundTransaction(identifier: UInt(try XCTUnwrap(shop.allTransactions().first).identifier))
+        await until("the refunded reading is taken back") { wallet.ledger.credits == 0 }
+        XCTAssertFalse(wallet.canRead)
+        let lifetime = await wallet.buy(.lifetime, agreed: [])
+        XCTAssertEqual(lifetime, .bought); XCTAssertTrue(wallet.ledger.lifetime)
+        let again = Wallet(); await again.refresh(); XCTAssertTrue(again.ledger.lifetime)
+        try shop.refundTransaction(identifier: UInt(try XCTUnwrap(shop.allTransactions().first { $0.productIdentifier == Item.lifetime.rawValue }).identifier))
+        await until("the refunded lifetime is taken back") { !wallet.ledger.lifetime }
+        shop.askToBuyEnabled = true
+        let child = await wallet.buy(.single, agreed: [])
+        XCTAssertEqual(child, .waiting); XCTAssertEqual(wallet.ledger.credits, 0)
+        try shop.approveAskToBuyTransaction(identifier: UInt(try XCTUnwrap(shop.allTransactions().first { $0.pendingAskToBuyConfirmation }).identifier))
+        await until("the approved reading is added") { wallet.ledger.credits == 1 }
+        Keychain.wipe()
+    }
+
+    /// Shows a screen in the running app and keeps a picture of it.
+    @MainActor
+    private func picture(_ name: String, _ view: some View, _ wallet: Wallet) async throws {
+        let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.first as? UIWindowScene), window = UIWindow(windowScene: scene)
+        window.rootViewController = UIHostingController(rootView: view.environmentObject(wallet).environmentObject(Words.shared).tint(Color.cupRed))
+        window.makeKeyAndVisible(); try await Task.sleep(for: .seconds(1.5))
+        let a = XCTAttachment(image: UIGraphicsImageRenderer(bounds: window.bounds).image { _ in window.drawHierarchy(in: window.bounds, afterScreenUpdates: true) })
+        a.name = name; a.lifetime = .keepAlways; add(a); window.isHidden = true
     }
 
     func testThePhoneRemembers() {

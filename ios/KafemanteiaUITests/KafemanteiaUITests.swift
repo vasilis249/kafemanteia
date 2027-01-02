@@ -13,12 +13,15 @@ final class KafemanteiaUITests: XCTestCase {
         app.launchArguments = ["-fresh"]
     }
 
+    override func tearDown() { keep("99-end-\(app.launchArguments.count)") }
     private func keep(_ name: String) { let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot()); a.name = name; a.lifetime = .keepAlways; add(a) }
     private func thing(_ id: String) -> XCUIElement { app.descendants(matching: .any).matching(identifier: id).firstMatch }
     private func tap(_ id: String, file: StaticString = #filePath, line: UInt = #line) {
         let e = thing(id)
         XCTAssertTrue(e.waitForExistence(timeout: 20), "no \(id)", file: file, line: line)
-        for _ in 0..<6 where !e.isHittable { app.swipeUp() }
+        // the tab bar floats over the page: what lies under it must be scrolled up first
+        let floor = app.tabBars.firstMatch.exists && !thing("adult").exists ? app.tabBars.firstMatch.frame.minY - 8 : app.frame.maxY
+        for _ in 0..<6 where !e.isHittable || (e.frame.maxY > floor && e.frame.minY < app.tabBars.firstMatch.frame.minY) { app.swipeUp(velocity: .slow) }
         e.tap()
     }
     private func see(_ id: String, _ seconds: Double = 20, file: StaticString = #filePath, line: UInt = #line) { XCTAssertTrue(thing(id).waitForExistence(timeout: seconds), "no \(id)", file: file, line: line) }

@@ -7,7 +7,7 @@ struct PurchaseView: View {
     @EnvironmentObject private var wallet: Wallet
     @Environment(\.dismiss) private var dismiss
     @AppStorage("terms") private var accepted = ""
-    @State private var step = Step.ask
+    @State var step = Step.ask // a test opens it at the confirm screen
     @State private var adult = false
     @State private var waiver = false
     @State private var locked = true
