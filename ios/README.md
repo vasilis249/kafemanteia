@@ -4,7 +4,8 @@ Open `ios/Kafemanteia.xcodeproj` in Xcode 26 or later. It runs on iPhones with i
 
 ## Try it
 1. In Xcode, pick an iPhone simulator at the top and press the play button.
-2. Purchases in the simulator use `Products.storekit`, a pretend shop. No money is taken.
+2. Purchases in the simulator use `Products.storekit`, a pretend shop. No money is taken. If it says that the App Store is not answering,
+   pick a simulator with iOS 26.2: on iOS 26.5 the pretend shop gave no products in our tests.
 3. The simulator has no camera. Use "Choose a photo" or "Use the example cup".
 4. For your own iPhone: click the project, then Signing & Capabilities, and choose your team.
 
@@ -38,4 +39,5 @@ notes what is different here: the Greek tradition, every meaning with its source
 ## Known limits
 - One free reading per phone. Erasing the whole phone gives a new one; only a server could prevent that.
 - Single readings stay with the phone, or move with an encrypted backup. Apple does not restore consumables. Lifetime is restored.
+- Apple lists refunded single readings only on iOS 18 and later. On iOS 17 such a reading is not taken back.
 - The scanner often gets a name wrong. See `docs/scan.md`.

@@ -9,7 +9,7 @@
    </Testables></TestAction>
    <LaunchAction buildConfiguration="Debug" selectedDebuggerIdentifier="Xcode.DebuggerFoundation.Debugger.LLDB" selectedLauncherIdentifier="Xcode.DebuggerFoundation.Launcher.LLDB" launchStyle="0" useCustomWorkingDirectory="NO" ignoresPersistentStateOnLaunch="NO" debugDocumentVersioning="YES" allowLocationSimulation="YES">
       <BuildableProductRunnable runnableDebuggingMode="0"><BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="838BE766F69EFD7440717FD2" BuildableName="Kafemanteia.app" BlueprintName="Kafemanteia" ReferencedContainer="container:Kafemanteia.xcodeproj"/></BuildableProductRunnable>
-      <StoreKitConfigurationFileReference identifier="../Products.storekit"/>
+      <StoreKitConfigurationFileReference identifier="../../Products.storekit"/>
    </LaunchAction>
    <ProfileAction buildConfiguration="Release" shouldUseLaunchSchemeArgsEnv="YES" savedToolIdentifier="" useCustomWorkingDirectory="NO" debugDocumentVersioning="YES"><BuildableProductRunnable runnableDebuggingMode="0"><BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="838BE766F69EFD7440717FD2" BuildableName="Kafemanteia.app" BlueprintName="Kafemanteia" ReferencedContainer="container:Kafemanteia.xcodeproj"/></BuildableProductRunnable></ProfileAction>
    <AnalyzeAction buildConfiguration="Debug"/>

@@ -56,6 +56,8 @@ def test_products_match_the_test_shop():
     shop = json.loads((ROOT / "ios/Products.storekit").read_text())["products"]
     assert {p["productID"] for p in shop} == set(re.findall(r'= "(com\.[\w.]+)"', SWIFT["Ledger.swift"]))
     assert {p["displayPrice"] for p in shop} == {"5.00", "99.99"}
+    scheme = (ROOT / "ios/Kafemanteia.xcodeproj/xcshareddata/xcschemes/Kafemanteia.xcscheme").read_text()
+    assert 'identifier="../../Products.storekit"' in scheme  # counted from project.xcworkspace inside the project
 
 
 def test_the_web_copy_of_the_policy_is_up_to_date():
