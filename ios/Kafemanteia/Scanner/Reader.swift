@@ -23,6 +23,7 @@ final class Reader: ObservableObject {
     @Published var problem: String?
     @Published private(set) var looking = false // at a spot the person tapped
     @Published private(set) var charged = false
+    private(set) var spoken: Language?
     private var soft: See.Soft = [:], reading = UUID(), date = Date()
     private let wallet: Wallet, shelf: Shelf
 
@@ -108,6 +109,7 @@ final class Reader: ObservableObject {
         let shapes = marks.map { m in
             Shape(id: m.key, symbol: m.symbol, zone: m.place.zone, clock: m.place.clock, size: See.sizeWord(m.spot.side), confidence: m.byHand ? 1 : m.spot.likeness, attributes: See.features(m.symbol, m.spot.angle))
         }
+        spoken = Words.shared.language
         telling = try? teller?.tell(shapes, Words.shared.language)
         guard let telling, !telling.used.isEmpty else { return }
         if !charged { wallet.spend(); charged = true } // one reading for one cup, and only when something was named

@@ -5,7 +5,7 @@ It is folklore entertainment. Never claim, in the app or the docs, that predicti
 scientifically valid.
 
 Python, the Claude API with vision, key from `ANTHROPIC_API_KEY`. Model and tunable numbers live in
-`config.toml`. Command line first, mobile web page last.
+`config.toml`. The product is the iPhone app in `ios/` (Xcode, for the App Store). The web page in `app/` came first.
 
 ## Core rule: SEEING and INTERPRETING are separate
 
@@ -56,8 +56,8 @@ Python, the Claude API with vision, key from `ANTHROPIC_API_KEY`. Model and tuna
 - Always show the short "for entertainment" note.
 - Photos stay in memory; the app writes no copy to disk unless the user opts in. Never touch the originals.
 - The privacy note must say that Anthropic keeps API inputs for up to 30 days for this model. We cannot delete
-  that copy. This is for `web/` and the command line; `app/` and `scan/` send nothing, and their policy says so.
-- `app/` does not say how readings are made, except one line in its privacy policy (AI on the device).
+  that copy. This is for `web/` and the command line; `ios/`, `app/` and `scan/` send nothing, and their policies say so.
+- `ios/` and `app/` do not say how readings are made, except one line in the privacy policy (AI on the device).
 - Never commit photos or keys.
 
 ## Evaluation
@@ -95,6 +95,12 @@ scan/                    the scanner that needs no key, used by app/. It has no 
 app/                     customer page in Greek and English, with the scanner, terms and privacy. Sends nothing anywhere
   index.html el.js       the page with its English text, and the Greek for each line of it
   app.js                 language, one free reading per device, confirm screen, test purchases, consent, past readings. OWNER must be filled in before going live
+ios/                     the iPhone app: Kafemanteia.xcodeproj. Start with ios/README.md. GitHub builds it on a Mac (.github/workflows/ios.yml)
+  Kafemanteia/Scanner/   See.swift is scan/see.js in Swift: change both together. Tell.swift runs scan/tell.js itself
+  Kafemanteia/Model/     purchases, one free reading per phone, past readings, language
+  Kafemanteia/Resources/ content.json: owner (must be filled in), terms, privacy policy. el.json: the Greek for every English text
+tools/build_policy.py    rebuilds app/iphone.html, the web copy of the policy that Apple asks for. Run it after any change in those two
+tools/expect_ios.js      what see.js sees in the drawn cup, for the Swift test (ios/KafemanteiaTests/expected.json)
 tools/check_sources.py   reopens every source page and confirms each quote
 tools/build_scan.py      rebuilds scan/data.json. Run it after any change in data/, voice.json or config.toml
 tools/net/               how the network was trained and measured (needs tensorflow-cpu, which nothing else uses)
@@ -106,6 +112,7 @@ tests/                   run with `pytest`; no API key needed. Drawn cups and ha
 ## Still open
 
 - Nothing has run against the real API yet. Do that before tuning anything.
-- The key-free page has seen one real cup, and named nothing in it. `strategy.py` and `tell.js` must stay in step
+- The iPhone app has run in the simulator only: no real phone, camera or App Store purchase yet.
+- The key-free scanner has seen one real cup, and named nothing in it. `strategy.py` and `tell.js` must stay in step
   (`tests/test_scan.py` compares them).
 - Thresholds in `[photos]` and `[detection]` need real cups.

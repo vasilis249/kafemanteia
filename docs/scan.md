@@ -1,6 +1,7 @@
 # The scanner without a key
 
-The code in `scan/` reads a cup inside the browser, for the customer page in `app/`. No API key, no server, no upload. For entertainment only.
+The code in `scan/` reads a cup inside the browser, for the customer page in `app/`. The iPhone app in `ios/` uses the same
+steps: `See.swift` is `see.js` in Swift, and `tell.js` runs as it is. No API key, no server, no upload. For entertainment only.
 
 ## How it works
 

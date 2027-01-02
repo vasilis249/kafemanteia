@@ -140,6 +140,7 @@ private struct WaitView: View {
 
 private struct ResultView: View {
     @EnvironmentObject private var reader: Reader
+    @EnvironmentObject private var words: Words
     var body: some View {
         Page {
             if let cup = reader.cup { CupMap(cup: cup) }
@@ -156,7 +157,7 @@ private struct ResultView: View {
             Title(L("What I saw"))
             Text(L("The names are likenesses, not certainties, and some will be wrong. Where something stands out without clearly looking like anything, I ask you. If you see something else, change it and the reading changes too.")).font(.subheadline).foregroundStyle(.secondary)
             ForEach(reader.marks) { Divider(); MarkView(mark: $0) }
-        }
+        }.task(id: words.language) { if reader.spoken != words.language { reader.tell() } }
     }
 }
 

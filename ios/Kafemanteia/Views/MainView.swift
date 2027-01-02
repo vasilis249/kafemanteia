@@ -17,7 +17,7 @@ struct LanguageView: View {
 
 struct MainView: View {
     enum Tab { case read, past, guide, more }
-    @State private var tab = Tab.read
+    @Binding var tab: Tab
     var body: some View {
         TabView(selection: $tab) {
             ReadView(guide: { tab = .guide }).tabItem { Label(L("Reading"), systemImage: "cup.and.saucer") }.tag(Tab.read)

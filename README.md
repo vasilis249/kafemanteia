@@ -19,6 +19,7 @@ the quality.
 | 5 | The reading | checks and rewrite | the voice, judged by a Greek ear |
 | 6 | Evaluation | arithmetic, locking, labelling page | 30 labelled cups |
 | 7 | Phone page | in an emulated phone browser | on a real phone |
+| + | iPhone app, `ios/` (Xcode) | see [ios/README.md](ios/README.md) | real iPhone, camera, App Store |
 | + | Scanner without a key, `scan/` and `app/` | in an emulated phone browser, on one real cup | how well it names figures in real cups |
 
 ## The knowledge base

@@ -6,6 +6,7 @@ struct KafemanteiaApp: App {
     @StateObject private var wallet: Wallet
     @StateObject private var shelf: Shelf
     @StateObject private var reader: Reader
+    @State private var tab = MainView.Tab.read // kept here, so that changing the language does not change the screen
 
     init() {
         #if DEBUG
@@ -20,7 +21,7 @@ struct KafemanteiaApp: App {
     var body: some Scene {
         WindowGroup {
             Group {
-                if words.chosen { MainView().id(words.language) } else { LanguageView() }
+                if words.chosen { MainView(tab: $tab).id(words.language) } else { LanguageView() }
             }
             .environmentObject(words).environmentObject(wallet).environmentObject(shelf).environmentObject(reader)
             .environment(\.locale, Locale(identifier: words.language.rawValue))
