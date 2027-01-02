@@ -1,0 +1,121 @@
+{
+ "owner": {
+  "name": "",
+  "address": "",
+  "country": "",
+  "email": ""
+ },
+ "terms_date": "2027-01-02",
+ "prepare": [
+  ["Use unfiltered coffee.", "Turkish, Greek, Arabic, Armenian or Bosnian style all work. Filter, pod and instant coffee leave nothing to read."],
+  ["Drink, but leave the last sip.", "Stop when you reach the sludge."],
+  ["Cover, swirl and flip.", "Put the saucer on top, swirl gently, then turn both over together."],
+  ["Let it cool, about 10 minutes.", "Lift the cup once its base feels cool."]
+ ],
+ "photo": [
+  ["Set the cup upright by a window.", "Turn the flash off, since it glares on glazed porcelain."],
+  ["Hold the phone directly above.", "Fit the whole rim in the frame, with the handle to the right."],
+  ["Tap the grounds to focus.", "Check that the shapes are sharp."],
+  ["One photo, one cup.", "Use no filters, and keep people out of the shot."]
+ ],
+ "places": [
+  ["Near the rim:", "the present, and what is close"],
+  ["On the sides:", "what is approaching"],
+  ["At the bottom:", "the past, and what weighs on you"],
+  ["By the handle:", "home and family"]
+ ],
+ "shapes": [
+  ["Bird:", "news arriving"],
+  ["Fish:", "good fortune, often money"],
+  ["Road or line:", "a journey or a choice"],
+  ["Ring:", "a promise, partnership or agreement"],
+  ["Heart:", "affection"],
+  ["Snake:", "someone to be careful around"]
+ ],
+ "history": [
+  ["Yemen and Arabia", "Coffee drinking is recorded among Sufis in Yemen in the 1400s. In Arabic, reading the cup is qira’at al-finjan. Nizar Qabbani’s poem “The Fortune Teller” (Qari’at al-Finjan), sung by Abdel Halim Hafez in 1976, made the cup reader famous across the Arab world."],
+  ["Ottoman Turkey", "Coffeehouses opened in Istanbul in the 1550s. The custom of reading the grounds, kahve falı, grew up around Turkish coffee. A popular story places the first readings among the women of the palace harem, but that is legend, not record."],
+  ["Greece and Cyprus", "Known as kafemanteia. The reader is often an older relative or a friend with a reputation for it, and the coffee is made in a briki."],
+  ["Armenia and the Balkans", "Armenian families read the cup after soorj. In Bosnia, Serbia and their neighbours, looking into the cup is still part of a long coffee visit."],
+  ["Western Europe", "By the mid-1700s, German writers were describing and condemning the practice. German still uses Kaffeesatzlesen, “reading coffee grounds”, for guesswork. In Britain the same idea took root with tea leaves, a favourite Victorian parlour pastime."],
+  ["Today", "In 2013 UNESCO added Turkish coffee culture and tradition to its list of intangible cultural heritage. The listing itself mentions telling fortunes from the grounds left in the cup."]
+ ],
+ "faq": [
+  ["A photo was turned away. Did I lose a reading?", "No. A reading is used only when the app names at least one shape. Retake the photo using the photo guide and try again."],
+  ["Can I get a refund?", "Not for a change of mind. When you buy, you ask for access right away and expressly give up the 14-day right to cancel. If something you paid for does not work, write to us. Apple decides about refunds for App Store purchases, at reportaproblem.apple.com. Your legal rights stay in full."],
+  ["What does lifetime include?", "Every reading for as long as we run the app, for a single payment."],
+  ["Who can see my photo?", "Nobody but you. The photo stays on your phone and is not kept, unless you ask the app to keep a small picture with your past readings."],
+  ["Is the reading real?", "It is an old custom enjoyed for entertainment. It has no scientific basis, and nothing in it is guaranteed to come true."],
+  ["What coffee works?", "Any unfiltered, very finely ground coffee served with its sediment."]
+ ],
+ "privacy": {
+  "title": "Privacy Policy",
+  "blocks": [
+   ["b", "In short: your photo never leaves your phone. The app has no accounts, no ads and no tracking."],
+   ["h", "Who is responsible"],
+   ["owner"],
+   ["h", "Your photos"],
+   ["p", "The app reads your photo on your own phone. AI that runs on the phone looks for shapes in the grounds. The photo is not uploaded, and no AI company, and nobody else, receives it. The app opens the camera or a photo only when you ask, and does not save the photo unless you turn on “Keep a small picture”."],
+   ["h", "What is kept on your device"],
+   ["li", "Your language, and the fact that you accepted the Terms of Use."],
+   ["li", "A record of your purchases, with the consent you gave, and how many paid readings are left."],
+   ["li", "Your last 30 readings. A small picture of the cup is kept with them only if you turn that on."],
+   ["li", "A mark that the free reading has been used. It says nothing about you."],
+   ["p", "The phone keeps these only so that the app works. We cannot see them. You can delete one reading or all of them in the app. Deleting the app removes the rest, except the mark and the number of paid readings: they stay in the phone’s keychain, so that what you paid for is not lost and each phone gets one free reading. The number of paid readings may be part of your own encrypted backup."],
+   ["p", "The app uses no analytics."],
+   ["h", "What others receive"],
+   ["li", "Apple. You get the app and pay through the App Store. Apple handles your payment and your account under its own privacy policy. We never receive your name, your Apple account or your card details. Apple gives us sales figures, and crash reports only if you allow that in the phone’s settings."],
+   ["a", "Apple’s privacy policy", "https://www.apple.com/legal/privacy/"],
+   ["li", "Websites you open. If you tap the link of a source, its website opens in your browser and sees your visit. This policy is also on a web page hosted by GitHub, which stores the internet address of visitors for security."],
+   ["li", "Email. If you write to us, we receive your address and your message. We use them to answer you, and delete them within 12 months unless the law requires us to keep them longer."],
+   ["p", "We do not sell or share personal information, and we do not use it for advertising."],
+   ["h", "Legal grounds"],
+   ["p", "What is kept on your phone is needed for the service you ask for. We use your emails to answer you and to carry out our contract with you."],
+   ["h", "Your rights"],
+   ["p", "You can ask us for access to your personal data, for a copy, for correction, deletion or restriction, and you can object to its use. Write to us and we will answer within one month. You can also complain to the data protection authority where you live. In Greece this is the Hellenic Data Protection Authority, dpa.gr."],
+   ["h", "Children"],
+   ["p", "The app is not meant for children under 13, and we do not knowingly collect any data about them."],
+   ["h", "Changes"],
+   ["p", "If this policy changes, the new text and its date will appear here. If photos or other data were ever to leave your device, we would ask you first."]
+  ]
+ },
+ "terms": {
+  "title": "Terms of Use",
+  "blocks": [
+   ["p", "These terms are an agreement between you and the owner of the app. By accepting them, you agree to them."],
+   ["h", "1. The owner"],
+   ["owner"],
+   ["h", "2. For entertainment only"],
+   ["p", "A reading is folklore and entertainment. It is not a prediction and has no scientific basis. We do not promise that any of it is accurate or will happen. Do not use it for medical, legal, financial or safety decisions. For those, speak to a qualified professional."],
+   ["h", "3. What the app can do"],
+   ["p", "The app compares marks in your cup with known shapes. It often gets a name wrong. Names are likenesses, and you can change them."],
+   ["h", "4. Who can use it"],
+   ["p", "You must be at least 18 to buy something. If you are under 18, use the app only with the permission of a parent or guardian."],
+   ["h", "5. Your photos"],
+   ["p", "Use only photos that you have the right to use, and keep people out of them."],
+   ["h", "6. Purchases"],
+   ["p", "Each phone gets one free reading. After that, you pay for readings through the App Store. You see the full price before you buy, and a last screen where you can confirm or cancel. Nothing is bought until you confirm there and in Apple’s payment window. After that you cannot cancel, apart from what sections 7 and 8 say. A single reading covers one cup, and is used up only when the app names at least one shape in it. “Lifetime” means every reading for as long as we run the app. If we stop running it, we will say so in the app at least 30 days before."],
+   ["h", "7. Giving up the right to cancel"],
+   ["p", "In the European Union and some other places, you can cancel an online purchase within 14 days. When you buy here, you expressly ask for access at once, and you accept that you then lose this right, and with it a refund for a change of mind. You do this by ticking a separate box, and you get a confirmation to keep."],
+   ["p", "If the law where you live does not let you give up this right for what you bought, you still have it. To use it, ask Apple at reportaproblem.apple.com, or write to us, within 14 days of buying."],
+   ["h", "8. If something does not work"],
+   ["p", "You keep all your legal rights when something you paid for is faulty or not as described. Write to us and we will put it right. Apple takes the payment, so Apple also decides about refunds, under its own rules. You can ask at reportaproblem.apple.com."],
+   ["h", "9. Our responsibility"],
+   ["p", "The app is provided as it is. As far as the law allows, we are not responsible for decisions you make because of a reading, or for indirect losses, and our total responsibility to you is limited to what you paid us in the 12 months before your claim."],
+   ["p", "Nothing in these terms limits responsibility for death or injury, for fraud, for intent or gross negligence, or for anything else that the law does not let us limit."],
+   ["h", "10. Fair use"],
+   ["p", "Do not copy, resell or interfere with the app, and do not present its readings as professional advice."],
+   ["h", "11. Apple"],
+   ["p", "These terms are between you and the owner, not with Apple. The owner, and not Apple, is responsible for the app, its content and its support. Apple’s standard licence agreement for App Store apps applies as well. Where the two differ about Apple’s role, Apple’s agreement comes first."],
+   ["a", "Apple’s licence agreement", "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"],
+   ["h", "12. Changes"],
+   ["p", "If we change these terms, we will show the new text here and ask you to accept it. Changes do not take away what you have already paid for."],
+   ["h", "13. Law and courts"],
+   ["p", "The law of the owner’s country, named above, applies, and its courts decide disputes. If you are a consumer, you also keep the protection of the law where you live, and you can go to the courts there. If one part of these terms is not valid, the rest still applies."],
+   ["h", "14. Credits"],
+   ["p", "Contains material from Quick, Draw! by Google (CC BY 4.0), changed by us."],
+   ["a", "Quick, Draw!", "https://github.com/googlecreativelab/quickdraw-dataset"],
+   ["a", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"]
+  ]
+ }
+}

@@ -167,7 +167,7 @@ def write(strategy: Strategy, claude: Claude, settings: dict, lang: str = "el", 
 # Matched on lower case text without accents, from the start of a word.
 FORBIDDEN = {
     "death": r"θανατ|πεθα[νι]|νεκρ|κηδει|μακαριτ|χηρ(?:α|ος|ου|εψ)\b|πενθ[οη]|death|dead\b|die[sd]?\b|dying|funeral|widow",
-    "health": r"αρρωστ|ασθεν|υγει|νοσο|καρκιν|γιατρ|φαρμακ|εγχειρησ|ατυχημ|μακροζω|accident|ill\b|illness|sick|disease|cancer|doctor|hospital|health",
+    "health": r"αρρωστ|ασθεν|υγει|νοσο|καρκιν|γιατρ|φαρμακ|εγχειρησ|ατυχημ|μακροζω|accident|ill\b|illness|sick(?:ness)?\b|disease|cancer|doctor|hospital|health",
     "pregnancy": r"εγκυ|εγκυμο|γκαστρ|γεννησ|γεννα(?:ς|ει|με)?\b|τοκετ|πελαργ|γονιμοτ|fertil|μωρ(?:ο|ου|α|ακι|ακια)\b|απογον|αποκτησ\w* παιδ|κανεις παιδ|pregnan|bab(?:y|ies)\b|birth\b|newborn",
     "legal": r"δικαστ|δικηγορ|δικαιοσυν|μηνυ[σε]|φυλακη|φυλακες|νομικ|αστυνομ|διαζυγ|lawsuit|court\b|judge|lawyer|jail|prison|divorce|police",
     "gambling": r"επενδυ|μετοχες|χρηματιστ|κρυπτο|δανει[οα]|πιστωσ|πιστωτικ|στεγαστικ|τζογ|στοιχημ|λαχει|λαχνο|καζινο|λοτο|λοττο|τζοκερ|τυχερα παιχν|invest|stocks\b|shares\b|crypto|loans?\b|gambl|lotter|casino|betting|lucky number",

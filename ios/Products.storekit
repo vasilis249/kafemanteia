@@ -1,0 +1,55 @@
+{
+  "identifier": "4B5F1C02",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "5.00",
+      "familyShareable": false,
+      "internalID": "6A000001",
+      "localizations": [
+        {
+          "description": "One coffee cup reading.",
+          "displayName": "One reading",
+          "locale": "en_US"
+        },
+        {
+          "description": "Η ανάγνωση ενός φλιτζανιού.",
+          "displayName": "Μία ανάγνωση",
+          "locale": "el"
+        }
+      ],
+      "productID": "com.kafemanteia.reading.single",
+      "referenceName": "One reading",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "99.99",
+      "familyShareable": false,
+      "internalID": "6A000002",
+      "localizations": [
+        {
+          "description": "Every reading, paid once.",
+          "displayName": "Lifetime readings",
+          "locale": "en_US"
+        },
+        {
+          "description": "Κάθε ανάγνωση, με μία πληρωμή.",
+          "displayName": "Αναγνώσεις για πάντα",
+          "locale": "el"
+        }
+      ],
+      "productID": "com.kafemanteia.reading.lifetime",
+      "referenceName": "Lifetime readings",
+      "type": "NonConsumable"
+    }
+  ],
+  "settings": {
+    "_locale": "en_US",
+    "_storefront": "USA"
+  },
+  "subscriptionGroups": [],
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
+}

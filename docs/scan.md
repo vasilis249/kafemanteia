@@ -1,18 +1,21 @@
-# The page without a key
+# The scanner without a key
 
-`scan/index.html` reads a cup inside the browser. No API key, no server, no upload. For entertainment only.
+The code in `scan/` reads a cup inside the browser, for the customer page in `app/`. The iPhone app in `ios/` uses the same
+steps: `See.swift` is `see.js` in Swift, and `tell.js` runs as it is. No API key, no server, no upload. For entertainment only.
 
 ## How it works
 
 1. **The cup.** It finds the rim as a circle. The person can move it and marks where the handle is.
-2. **The grounds.** It separates grounds from china and evens out shadows.
-3. **The figures.** It goes over the cup at four sizes, upright and turned towards the rim, looking at dark figures and at
+2. **Is it readable?** Photos that are too dark, blurred or show no coffee are turned away. Limits: `[scan]` in `config.toml`.
+   They were set on the rendered example cup, not on real photos.
+3. **The grounds.** It separates grounds from china and evens out shadows.
+4. **The figures.** It goes over the cup at four sizes, upright and turned towards the rim, looking at dark figures and at
    white gaps. A small network (263,000 numbers, 256 KB) compares each spot with 54 figures or "nothing".
-4. **Naming or asking.** A likeness of at least 0.35 gets a name. Otherwise the page shows up to five marks that stand
+5. **Naming or asking.** A likeness of at least 0.35 gets a name. Otherwise the page shows up to five marks that stand
    out and asks what they look like. It never forces a name.
-5. **The meaning.** `tell.js` follows the same rules as `strategy.py`. A test compares the two on 150 random cups.
-6. **The text.** Fixed lines from `voice.json`, marked `editorial`: they only reword the sourced meanings. For symbols
-   without a line, the page quotes the source.
+6. **The meaning.** `tell.js` follows the same rules as `strategy.py`. A test compares the two on 150 random cups.
+7. **The text.** Fixed lines from `voice.json` and `voice_en.json`, marked `editorial`: they only reword the sourced meanings. For symbols
+   without a line, the page quotes the source. The English of the quotes is our translation (`meanings_en.json`).
 
 The person can change any name, choose from all 191 symbols, or tap a spot the page missed.
 
@@ -33,6 +36,7 @@ So about every second name is wrong. The page says so by showing how strong each
 What this does not tell us:
 
 - **The figures were drawn, not poured.** They are doodles by people, made to look like grounds. Real shapes are vaguer.
+- **The example cup.** It was drawn with a bird and a ring. The page names them a boat and a crescent.
 - **One real cup.** We have a single real photo. The page named nothing in it and asked about five marks. One cup is
   not a measurement.
 - "Right" means the figure we hid. In a real cup two people may see different things in the same spot.

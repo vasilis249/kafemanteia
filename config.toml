@@ -21,6 +21,12 @@ min_sharpness = 60     # variance of the Laplacian in the sharpest parts of the 
 max_edge_px = 2576         # the model's own image limits; larger photos are shrunk before sending
 max_visual_tokens = 4784
 
+# The page that reads in the browser turns a photo away below these. PROVISIONAL, and low on purpose: a good cup must pass.
+[scan]
+min_light = 70         # 0-255, brightness of the brightest tenth inside the rim
+min_sharpness = 3.0    # fine detail as a share of the contrast, in percent; the example cup has 14
+min_coffee = 0.02      # share of the cup that has the colour of coffee
+
 [detection]
 runs = 3             # vision runs per cup
 min_runs = 2         # keep a shape only if at least this many runs found it

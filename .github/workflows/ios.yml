@@ -1,0 +1,64 @@
+# Builds the iPhone app on a Mac and goes through it in the simulator. Needs no Apple account and uploads nothing to Apple.
+name: iPhone app
+on:
+  push:
+    paths: ["ios/**", "scan/**", ".github/workflows/ios.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    working-directory: ios
+    shell: bash
+jobs:
+  simulator:
+    name: iPhone
+    runs-on: macos-26
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: parts, only: KafemanteiaTests }
+          - { name: walk, only: KafemanteiaUITests }
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build for a real iPhone, unsigned
+        if: matrix.name == 'parts'
+        run: |
+          set -o pipefail
+          xcodebuild build -project Kafemanteia.xcodeproj -scheme Kafemanteia -configuration Release -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/phone" CODE_SIGNING_ALLOWED=NO 2>&1 | grep -E "error:|warning:|BUILD" | sort -u
+      # iOS 26.2, because Apple's test shop gives no products on the 26.5 simulator
+      - name: Try it in the simulator
+        if: always()
+        run: |
+          set -o pipefail
+          id=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; ok=[k for k in sorted(d) if 'iOS-26-2' in k and d[k]] or [k for k in sorted(d) if 'iOS' in k and d[k]]; print(ok[-1], file=sys.stderr); print([x['udid'] for x in d[ok[-1]] if x['name'].startswith('iPhone')][-1])")
+          xcrun simctl boot "$id"
+          xcodebuild test -project Kafemanteia.xcodeproj -scheme Kafemanteia -destination "id=$id" -only-testing:${{ matrix.only }} -parallel-testing-enabled NO -derivedDataPath "$RUNNER_TEMP/sim" -resultBundlePath "$RUNNER_TEMP/result.xcresult" 2>&1 | tee "$RUNNER_TEMP/test.log" | grep -E "error:|Test Case|TEST|SECONDS"
+      - name: Collect the pictures
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"; cp "$RUNNER_TEMP/test.log" "$RUNNER_TEMP/out/" || true
+          xcrun xcresulttool export attachments --path "$RUNNER_TEMP/result.xcresult" --output-path "$RUNNER_TEMP/out/pictures" || true
+          echo "::group::Small copies of the pictures"
+          python3 - "$RUNNER_TEMP/out/pictures" <<'PY'
+          import base64, json, pathlib, subprocess, sys
+          folder = pathlib.Path(sys.argv[1])
+          for test in json.loads((folder / "manifest.json").read_text()) if (folder / "manifest.json").exists() else []:
+              for a in test["attachments"]:
+                  name = a["suggestedHumanReadableName"].split("_")[0]
+                  if name[:2].isdigit():
+                      subprocess.run(["sips", "-s", "format", "jpeg", "-s", "formatOptions", "55", "--resampleWidth", "440", str(folder / a["exportedFileName"]), "--out", "/tmp/small.jpg"], stdout=subprocess.DEVNULL)
+                      print("PICTURE", name, base64.b64encode(pathlib.Path("/tmp/small.jpg").read_bytes()).decode())
+          PY
+          echo "::endgroup::"
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: iphone-app-${{ matrix.name }}
+          path: ${{ runner.temp }}/out
+          retention-days: 14
