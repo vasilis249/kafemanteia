@@ -13,7 +13,7 @@ final class KafemanteiaUITests: XCTestCase {
         app.launchArguments = ["-fresh"]
     }
 
-    override func tearDown() { keep("99-end-\(app.launchArguments.count)") }
+    override func tearDown() { keep(self.name.contains("Free") ? "98-end-free" : "99-end-greek") }
     private func keep(_ name: String) { let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot()); a.name = name; a.lifetime = .keepAlways; add(a) }
     private func thing(_ id: String) -> XCUIElement { app.descendants(matching: .any).matching(identifier: id).firstMatch }
     private func tap(_ id: String, file: StaticString = #filePath, line: UInt = #line) {
